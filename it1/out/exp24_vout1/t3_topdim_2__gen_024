@@ -1,0 +1,111 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_topdim_2__gen_024
+% SZS output start Proof for t3_topdim_2__gen_024
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t3_topdim_2__gen_024',i_0_73)).
+fof(f15,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk4_1(X0))) )),
+  file('t3_topdim_2__gen_024',i_0_66)).
+fof(f16,axiom,(
+  ( ! [X0] : (v1_card_1(k1_card_1(X0))) )),
+  file('t3_topdim_2__gen_024',i_0_36)).
+fof(f31,axiom,(
+  ~v1_finset_1(k4_ordinal1)),
+  file('t3_topdim_2__gen_024',i_0_59)).
+fof(f40,axiom,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_xboole_0(X0)) )),
+  file('t3_topdim_2__gen_024',i_0_5)).
+fof(f56,axiom,(
+  ( ! [X0] : (~v1_finset_1(k1_card_1(X0)) | v1_finset_1(X0)) )),
+  file('t3_topdim_2__gen_024',i_0_61)).
+fof(f202,axiom,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0)) )),
+  file('t3_topdim_2__gen_024',t3_topdim_2__gen_020)).
+fof(f203,plain,(
+  ( ! [X0] : (t3_topdim_2__gen_020 <=> (v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0))) )),
+  inference(claim_definition,[],[f202])).
+fof(f232,plain,(
+  ! [X0] : (t3_topdim_2__gen_020 <=> (v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0)))),
+  inference(closure,[],[f203])).
+fof(f284,plain,(
+  ! [X0] : ((t3_topdim_2__gen_020 | (~v1_finset_1(X0) & v1_card_1(X0) & v1_card_1(X0))) & ((v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0)) | ~t3_topdim_2__gen_020))),
+  inference(nnf_transformation,[],[f232])).
+fof(f285,plain,(
+  ! [X0] : ((t3_topdim_2__gen_020 | (~v1_finset_1(X0) & v1_card_1(X0) & v1_card_1(X0))) & (v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0) | ~t3_topdim_2__gen_020))),
+  inference(flattening,[],[f284])).
+fof(f362,plain,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(X0) | ~v1_card_1(X0) | ~t3_topdim_2__gen_020) )),
+  inference(cnf_transformation,[],[f285])).
+fof(f365,plain,(
+  ( ! [X0] : (t3_topdim_2__gen_020 | ~v1_finset_1(X0)) )),
+  inference(cnf_transformation,[],[f285])).
+fof(f392,plain,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(X0) | ~t3_topdim_2__gen_020) )),
+  inference(duplicate_literal_removal,[],[f362])).
+fof(f460,definition,(
+  spl0_15 <=> t3_topdim_2__gen_020),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f464,definition,(
+  spl0_16 <=> ! [X0] : (v1_finset_1(X0) | ~v1_card_1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f465,plain,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(X0)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f464])).
+fof(f466,plain,(
+  ~spl0_15 | spl0_16),
+  inference(avatar_split_clause,[],[f392,f464,f460])).
+fof(f473,definition,(
+  spl0_18 <=> ! [X0] : ~v1_finset_1(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f474,plain,(
+  ( ! [X0] : (~v1_finset_1(X0)) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f473])).
+fof(f475,plain,(
+  spl0_18 | spl0_15),
+  inference(avatar_split_clause,[],[f365,f460,f473])).
+fof(f762,plain,(
+  ~v1_finset_1(k5_numbers)),
+  inference(backward_demodulation,[],[f31,f1])).
+fof(f768,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_18),
+  inference(backward_subsumption_resolution,[],[f40,f474])).
+fof(f819,plain,(
+  $false | ~spl0_18),
+  inference(backward_subsumption_resolution,[],[f15,f768])).
+fof(f830,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f819])).
+fof(f8595,plain,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(k1_card_1(X0))) ) | ~spl0_16),
+  inference(resolution,[],[f56,f465])).
+fof(f8599,plain,(
+  ( ! [X0] : (v1_finset_1(X0)) ) | ~spl0_16),
+  inference(forward_subsumption_resolution,[],[f8595,f16])).
+fof(f8618,plain,(
+  $false | ~spl0_16),
+  inference(backward_subsumption_resolution,[],[f762,f8599])).
+fof(f8637,plain,(
+  ~spl0_16),
+  inference(avatar_contradiction_clause,[],[f8618])).
+cnf(s30, plain, ~spl0_15 | spl0_16, inference(sat_conversion,[],[f466])).
+cnf(s36, plain, spl0_15 | spl0_18, inference(sat_conversion,[],[f475])).
+cnf(s360, plain, ~spl0_18, inference(sat_conversion,[],[f830])).
+cnf(s3203, plain, ~spl0_16, inference(sat_conversion,[],[f8637])).
+cnf(s3353, plain, spl0_15, inference(rat,[],[s36,s360])).
+cnf(s3354, plain, $false, inference(rat,[],[s30,s3203,s3353])).
+fof(f8706,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s3354])).
+% SZS output end Proof for t3_topdim_2__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.340 s
+% Peak memory usage: 153 MB
+% Instructions burned: 1867 (million)
+% ------------------------------
+% ------------------------------

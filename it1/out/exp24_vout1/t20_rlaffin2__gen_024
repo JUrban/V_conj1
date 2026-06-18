@@ -1,0 +1,85 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t20_rlaffin2__gen_024
+% SZS output start Proof for t20_rlaffin2__gen_024
+fof(f14,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t20_rlaffin2__gen_024',i_0_25)).
+fof(f23,axiom,(
+  ~v1_xboole_0(np__1)),
+  file('t20_rlaffin2__gen_024',i_0_38)).
+fof(f91,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)) )),
+  file('t20_rlaffin2__gen_024',t20_rlaffin2__gen_010)).
+fof(f92,plain,(
+  ( ! [X2,X0,X1] : (t20_rlaffin2__gen_010 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2))) )),
+  inference(claim_definition,[],[f91])).
+fof(f133,plain,(
+  ! [X2,X1,X0] : (t20_rlaffin2__gen_010 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)))),
+  inference(closure,[],[f92])).
+fof(f164,plain,(
+  ! [X2,X1,X0] : ((t20_rlaffin2__gen_010 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2))) & ((v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)) | ~t20_rlaffin2__gen_010))),
+  inference(nnf_transformation,[],[f133])).
+fof(f165,plain,(
+  ! [X2,X1,X0] : ((t20_rlaffin2__gen_010 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2))) & (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~t20_rlaffin2__gen_010))),
+  inference(flattening,[],[f164])).
+fof(f166,plain,(
+  ! [X0,X1,X2] : ((t20_rlaffin2__gen_010 | (~v1_xboole_0(X2) & v1_xboole_0(X1) & v1_xboole_0(X0))) & (v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t20_rlaffin2__gen_010))),
+  inference(rectify,[],[f165])).
+fof(f232,plain,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t20_rlaffin2__gen_010) )),
+  inference(cnf_transformation,[],[f166])).
+fof(f235,plain,(
+  ( ! [X2] : (t20_rlaffin2__gen_010 | ~v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f166])).
+fof(f288,plain,(
+  ( ! [X2,X0] : (v1_xboole_0(X2) | ~v1_xboole_0(X0) | ~t20_rlaffin2__gen_010) )),
+  inference(condensation,[],[f232])).
+fof(f433,definition,(
+  spl0_33 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f434,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f433])).
+fof(f441,definition,(
+  spl0_35 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f442,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_35),
+  inference(avatar_component_clause,[],[f441])).
+fof(f599,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~v1_xboole_0(X0)) )),
+  inference(global_subsumption,[],[f235,f288])).
+fof(f632,plain,(
+  spl0_33 | spl0_35),
+  inference(avatar_split_clause,[],[f599,f441,f433])).
+fof(f642,plain,(
+  $false | ~spl0_33),
+  inference(backward_subsumption_resolution,[],[f14,f434])).
+fof(f643,plain,(
+  ~spl0_33),
+  inference(avatar_contradiction_clause,[],[f642])).
+fof(f658,plain,(
+  $false | ~spl0_35),
+  inference(backward_subsumption_resolution,[],[f23,f442])).
+fof(f663,plain,(
+  ~spl0_35),
+  inference(avatar_contradiction_clause,[],[f658])).
+cnf(s228, plain, spl0_33 | spl0_35, inference(sat_conversion,[],[f632])).
+cnf(s251, plain, ~spl0_33, inference(sat_conversion,[],[f643])).
+cnf(s297, plain, ~spl0_35, inference(sat_conversion,[],[f663])).
+cnf(s305, plain, $false, inference(rat,[],[s228,s297,s251])).
+fof(f668,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s305])).
+% SZS output end Proof for t20_rlaffin2__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.137 s
+% Peak memory usage: 145 MB
+% Instructions burned: 843 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,91 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t71_zfmisc_1__gen_024
+% SZS output start Proof for t71_zfmisc_1__gen_024
+fof(f2,axiom,(
+  ( ! [X0,X1] : (k3_xboole_0(X0,X1) = k3_xboole_0(X1,X0)) )),
+  file('t71_zfmisc_1__gen_024',i_0_1)).
+fof(f4,negated_conjecture,(
+  k1_zfmisc_1(k3_xboole_0(esk3_0,esk4_0)) != k3_xboole_0(k1_zfmisc_1(esk3_0),k1_zfmisc_1(esk4_0))),
+  file('t71_zfmisc_1__gen_024',i_0_16)).
+fof(f44,axiom,(
+  ( ! [X0,X1] : (X0 = X1 | k1_zfmisc_1(X0) != X1) )),
+  file('t71_zfmisc_1__gen_024',t71_zfmisc_1__gen_009)).
+fof(f45,plain,(
+  ( ! [X0,X1] : (t71_zfmisc_1__gen_009 <=> (X0 = X1 | k1_zfmisc_1(X0) != X1)) )),
+  inference(claim_definition,[],[f44])).
+fof(f93,plain,(
+  ! [X1,X0] : (t71_zfmisc_1__gen_009 <=> (X0 = X1 | k1_zfmisc_1(X0) != X1))),
+  inference(closure,[],[f45])).
+fof(f134,plain,(
+  ! [X1,X0] : ((t71_zfmisc_1__gen_009 | (X0 != X1 & k1_zfmisc_1(X0) = X1)) & ((X0 = X1 | k1_zfmisc_1(X0) != X1) | ~t71_zfmisc_1__gen_009))),
+  inference(nnf_transformation,[],[f93])).
+fof(f135,plain,(
+  ! [X1,X0] : ((t71_zfmisc_1__gen_009 | (X0 != X1 & k1_zfmisc_1(X0) = X1)) & (X0 = X1 | k1_zfmisc_1(X0) != X1 | ~t71_zfmisc_1__gen_009))),
+  inference(flattening,[],[f134])).
+fof(f136,plain,(
+  ! [X0,X1] : ((t71_zfmisc_1__gen_009 | (X0 != X1 & k1_zfmisc_1(X1) = X0)) & (X0 = X1 | k1_zfmisc_1(X1) != X0 | ~t71_zfmisc_1__gen_009))),
+  inference(rectify,[],[f135])).
+fof(f193,plain,(
+  ( ! [X0,X1] : (X0 = X1 | k1_zfmisc_1(X1) != X0 | ~t71_zfmisc_1__gen_009) )),
+  inference(cnf_transformation,[],[f136])).
+fof(f195,plain,(
+  ( ! [X0,X1] : (t71_zfmisc_1__gen_009 | X0 != X1) )),
+  inference(cnf_transformation,[],[f136])).
+fof(f241,plain,(
+  t71_zfmisc_1__gen_009),
+  inference(equality_resolution,[],[f195])).
+fof(f242,plain,(
+  ( ! [X1] : (k1_zfmisc_1(X1) = X1 | ~t71_zfmisc_1__gen_009) )),
+  inference(equality_resolution,[],[f193])).
+fof(f442,definition,(
+  spl0_49 <=> t71_zfmisc_1__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_49])],[avatar_definition])).
+fof(f446,definition,(
+  spl0_50 <=> ! [X1] : k1_zfmisc_1(X1) = X1),
+  introduced(definition,[new_symbols(naming,[spl0_50])],[avatar_definition])).
+fof(f447,plain,(
+  ( ! [X1] : (k1_zfmisc_1(X1) = X1) ) | ~spl0_50),
+  inference(avatar_component_clause,[],[f446])).
+fof(f448,plain,(
+  ~spl0_49 | spl0_50),
+  inference(avatar_split_clause,[],[f242,f446,f442])).
+fof(f450,plain,(
+  spl0_49),
+  inference(avatar_split_clause,[],[f241,f442])).
+fof(f644,plain,(
+  k1_zfmisc_1(k3_xboole_0(esk3_0,esk4_0)) != k3_xboole_0(k1_zfmisc_1(esk3_0),esk4_0) | ~spl0_50),
+  inference(forward_demodulation,[],[f4,f447])).
+fof(f652,plain,(
+  k1_zfmisc_1(k3_xboole_0(esk3_0,esk4_0)) != k3_xboole_0(esk4_0,k1_zfmisc_1(esk3_0)) | ~spl0_50),
+  inference(forward_demodulation,[],[f644,f2])).
+fof(f659,plain,(
+  k1_zfmisc_1(k3_xboole_0(esk3_0,esk4_0)) != k3_xboole_0(esk4_0,esk3_0) | ~spl0_50),
+  inference(forward_demodulation,[],[f652,f447])).
+fof(f662,plain,(
+  k3_xboole_0(esk3_0,esk4_0) != k1_zfmisc_1(k3_xboole_0(esk3_0,esk4_0)) | ~spl0_50),
+  inference(forward_demodulation,[],[f659,f2])).
+fof(f665,plain,(
+  $false | ~spl0_50),
+  inference(forward_subsumption_resolution,[],[f662,f447])).
+fof(f666,plain,(
+  ~spl0_50),
+  inference(avatar_contradiction_clause,[],[f665])).
+cnf(s76, plain, ~spl0_49 | spl0_50, inference(sat_conversion,[],[f448])).
+cnf(s80, plain, spl0_49, inference(sat_conversion,[],[f450])).
+cnf(s230, plain, ~spl0_50, inference(sat_conversion,[],[f666])).
+cnf(s235, plain, $false, inference(rat,[],[s76,s230,s80])).
+fof(f667,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s235])).
+% SZS output end Proof for t71_zfmisc_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.162 s
+% Peak memory usage: 144 MB
+% Instructions burned: 829 (million)
+% ------------------------------
+% ------------------------------

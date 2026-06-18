@@ -1,0 +1,249 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t51_trees_1__gen_024
+% SZS output start Proof for t51_trees_1__gen_024
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t51_trees_1__gen_024',i_0_31)).
+fof(f7,axiom,(
+  m1_subset_1(np__1,k5_numbers)),
+  file('t51_trees_1__gen_024',i_0_37)).
+fof(f10,axiom,(
+  ( ! [X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X1,X0)) )),
+  file('t51_trees_1__gen_024',i_0_6)).
+fof(f24,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t51_trees_1__gen_024',i_0_11)).
+fof(f25,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f24])).
+fof(f35,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X2,X3)) )),
+  file('t51_trees_1__gen_024',i_0_17)).
+fof(f36,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X2,X3) != X1) )),
+  inference(reorient_equations,[],[f35])).
+fof(f40,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | X3 != k2_tarski(X2,X1) | ~r2_hidden(X0,X3)) )),
+  file('t51_trees_1__gen_024',i_0_18)).
+fof(f41,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | k2_tarski(X2,X1) != X3 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f40])).
+fof(f53,axiom,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,esk4_2(X0,X1))) )),
+  file('t51_trees_1__gen_024',i_0_44)).
+fof(f66,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | k2_tarski(X2,X0) != k1_tarski(X1)) )),
+  file('t51_trees_1__gen_024',t51_trees_1__gen_001)).
+fof(f67,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | k1_tarski(X1) != k2_tarski(X2,X0)) )),
+  inference(reorient_equations,[],[f66])).
+fof(f68,plain,(
+  ( ! [X2,X0,X1] : (t51_trees_1__gen_001 <=> (r2_hidden(X0,X1) | k2_tarski(X2,X0) != k1_tarski(X1))) )),
+  inference(claim_definition,[],[f67])).
+fof(f81,axiom,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t51_trees_1__gen_024',t51_trees_1__gen_007)).
+fof(f82,plain,(
+  ( ! [X2,X0,X1] : (t51_trees_1__gen_007 <=> (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f81])).
+fof(f123,plain,(
+  ! [X2,X1,X0] : (t51_trees_1__gen_001 <=> (r2_hidden(X0,X1) | k2_tarski(X2,X0) != k1_tarski(X1)))),
+  inference(closure,[],[f68])).
+fof(f129,plain,(
+  ! [X2,X1,X0] : (t51_trees_1__gen_007 <=> (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f82])).
+fof(f145,plain,(
+  ! [X2,X1,X0] : ((t51_trees_1__gen_001 | (~r2_hidden(X0,X1) & k1_tarski(X1) = k2_tarski(X2,X0))) & ((r2_hidden(X0,X1) | k2_tarski(X2,X0) != k1_tarski(X1)) | ~t51_trees_1__gen_001))),
+  inference(nnf_transformation,[],[f123])).
+fof(f146,plain,(
+  ! [X2,X1,X0] : ((t51_trees_1__gen_001 | (~r2_hidden(X0,X1) & k1_tarski(X1) = k2_tarski(X2,X0))) & (r2_hidden(X0,X1) | k2_tarski(X2,X0) != k1_tarski(X1) | ~t51_trees_1__gen_001))),
+  inference(flattening,[],[f145])).
+fof(f147,plain,(
+  ! [X0,X1,X2] : ((t51_trees_1__gen_001 | (~r2_hidden(X2,X1) & k1_tarski(X1) = k2_tarski(X0,X2))) & (r2_hidden(X2,X1) | k1_tarski(X1) != k2_tarski(X0,X2) | ~t51_trees_1__gen_001))),
+  inference(rectify,[],[f146])).
+fof(f160,plain,(
+  ! [X2,X1,X0] : ((t51_trees_1__gen_007 | (k2_tarski(X0,X1) != k2_tarski(X2,X1) & m1_subset_1(X0,k5_numbers))) & ((k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X0,k5_numbers)) | ~t51_trees_1__gen_007))),
+  inference(nnf_transformation,[],[f129])).
+fof(f161,plain,(
+  ! [X2,X1,X0] : ((t51_trees_1__gen_007 | (k2_tarski(X0,X1) != k2_tarski(X2,X1) & m1_subset_1(X0,k5_numbers))) & (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X0,k5_numbers) | ~t51_trees_1__gen_007))),
+  inference(flattening,[],[f160])).
+fof(f162,plain,(
+  ! [X0,X1,X2] : ((t51_trees_1__gen_007 | (k2_tarski(X0,X1) != k2_tarski(X2,X1) & m1_subset_1(X2,k5_numbers))) & (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X2,k5_numbers) | ~t51_trees_1__gen_007))),
+  inference(rectify,[],[f161])).
+fof(f198,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | k1_tarski(X1) != k2_tarski(X0,X2) | ~t51_trees_1__gen_001) )),
+  inference(cnf_transformation,[],[f147])).
+fof(f200,plain,(
+  ( ! [X2,X1] : (t51_trees_1__gen_001 | ~r2_hidden(X2,X1)) )),
+  inference(cnf_transformation,[],[f147])).
+fof(f216,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X2,k5_numbers) | ~t51_trees_1__gen_007) )),
+  inference(cnf_transformation,[],[f162])).
+fof(f218,plain,(
+  ( ! [X2,X0,X1] : (t51_trees_1__gen_007 | k2_tarski(X0,X1) != k2_tarski(X2,X1)) )),
+  inference(cnf_transformation,[],[f162])).
+fof(f272,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f25])).
+fof(f273,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f272])).
+fof(f277,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X2,X3) != X1) )),
+  inference(equality_resolution,[],[f36])).
+fof(f278,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X2,X3))) )),
+  inference(equality_resolution,[],[f277])).
+fof(f279,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,k2_tarski(X2,X1)) | X0 = X2 | X0 = X1) )),
+  inference(equality_resolution,[],[f41])).
+fof(f522,definition,(
+  spl0_55 <=> t51_trees_1__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_55])],[avatar_definition])).
+fof(f526,definition,(
+  spl0_56 <=> ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X2,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_56])],[avatar_definition])).
+fof(f527,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X2,k5_numbers)) ) | ~spl0_56),
+  inference(avatar_component_clause,[],[f526])).
+fof(f528,plain,(
+  ~spl0_55 | spl0_56),
+  inference(avatar_split_clause,[],[f216,f526,f522])).
+fof(f531,definition,(
+  spl0_57 <=> ! [X2,X0,X1] : k2_tarski(X0,X1) != k2_tarski(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_57])],[avatar_definition])).
+fof(f532,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) != k2_tarski(X2,X1)) ) | ~spl0_57),
+  inference(avatar_component_clause,[],[f531])).
+fof(f533,plain,(
+  spl0_57 | spl0_55),
+  inference(avatar_split_clause,[],[f218,f522,f531])).
+fof(f600,definition,(
+  spl0_73 <=> t51_trees_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_73])],[avatar_definition])).
+fof(f604,definition,(
+  spl0_74 <=> ! [X2,X0,X1] : (r2_hidden(X2,X1) | k1_tarski(X1) != k2_tarski(X0,X2))),
+  introduced(definition,[new_symbols(naming,[spl0_74])],[avatar_definition])).
+fof(f605,plain,(
+  ( ! [X2,X0,X1] : (k1_tarski(X1) != k2_tarski(X0,X2) | r2_hidden(X2,X1)) ) | ~spl0_74),
+  inference(avatar_component_clause,[],[f604])).
+fof(f606,plain,(
+  ~spl0_73 | spl0_74),
+  inference(avatar_split_clause,[],[f198,f604,f600])).
+fof(f612,definition,(
+  spl0_76 <=> ! [X2,X1] : ~r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_76])],[avatar_definition])).
+fof(f613,plain,(
+  ( ! [X2,X1] : (~r2_hidden(X2,X1)) ) | ~spl0_76),
+  inference(avatar_component_clause,[],[f612])).
+fof(f614,plain,(
+  spl0_76 | spl0_73),
+  inference(avatar_split_clause,[],[f200,f600,f612])).
+fof(f618,plain,(
+  m1_subset_1(np__1,k4_ordinal1)),
+  inference(backward_demodulation,[],[f7,f1])).
+fof(f631,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X2,k4_ordinal1)) ) | ~spl0_56),
+  inference(forward_demodulation,[],[f527,f1])).
+fof(f687,definition,(
+  spl0_81 <=> ! [X1] : ~m1_subset_1(X1,k4_ordinal1)),
+  introduced(definition,[new_symbols(naming,[spl0_81])],[avatar_definition])).
+fof(f688,plain,(
+  ( ! [X1] : (~m1_subset_1(X1,k4_ordinal1)) ) | ~spl0_81),
+  inference(avatar_component_clause,[],[f687])).
+fof(f770,plain,(
+  $false | ~spl0_76),
+  inference(backward_subsumption_resolution,[],[f273,f613])).
+fof(f783,plain,(
+  ~spl0_76),
+  inference(avatar_contradiction_clause,[],[f770])).
+fof(f1020,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) != k1_tarski(X2) | r2_hidden(X0,X2)) ) | ~spl0_74),
+  inference(superposition,[],[f605,f10])).
+fof(f1231,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) != k2_tarski(X2,X0)) ) | ~spl0_57),
+  inference(superposition,[],[f532,f10])).
+fof(f1234,plain,(
+  $false | ~spl0_57),
+  inference(backward_subsumption_resolution,[],[f10,f1231])).
+fof(f1235,plain,(
+  ~spl0_57),
+  inference(avatar_contradiction_clause,[],[f1234])).
+fof(f1338,plain,(
+  $false | ~spl0_81),
+  inference(backward_subsumption_resolution,[],[f618,f688])).
+fof(f1341,plain,(
+  ~spl0_81),
+  inference(avatar_contradiction_clause,[],[f1338])).
+fof(f1453,plain,(
+  ( ! [X2,X3,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X3,k4_ordinal1) | ~m1_subset_1(X3,k4_ordinal1)) ) | ~spl0_56),
+  inference(superposition,[],[f631,f631])).
+fof(f1490,plain,(
+  ( ! [X2,X3,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1) | ~m1_subset_1(X3,k4_ordinal1)) ) | ~spl0_56),
+  inference(duplicate_literal_removal,[],[f1453])).
+fof(f1498,definition,(
+  spl0_102 <=> ! [X2,X0,X1] : k2_tarski(X0,X1) = k2_tarski(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_102])],[avatar_definition])).
+fof(f1499,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = k2_tarski(X2,X1)) ) | ~spl0_102),
+  inference(avatar_component_clause,[],[f1498])).
+fof(f1500,plain,(
+  spl0_81 | spl0_102 | ~spl0_56),
+  inference(avatar_split_clause,[],[f1490,f526,f1498,f687])).
+fof(f2001,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k2_tarski(X0,X1))) ) | ~spl0_102),
+  inference(superposition,[],[f278,f1499])).
+fof(f2002,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X2,k2_tarski(X0,X1)) | X2 = X3 | X1 = X2) ) | ~spl0_102),
+  inference(superposition,[],[f279,f1499])).
+fof(f2010,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k2_tarski(X0,X1)) | X1 = X2) ) | ~spl0_102),
+  inference(condensation,[],[f2002])).
+fof(f2012,plain,(
+  ( ! [X2,X1] : (X1 = X2) ) | ~spl0_102),
+  inference(backward_subsumption_resolution,[],[f2010,f2001])).
+fof(f2033,plain,(
+  ( ! [X2,X0] : (r2_hidden(X0,X2)) ) | (~spl0_74 | ~spl0_102)),
+  inference(backward_subsumption_resolution,[],[f1020,f2012])).
+fof(f2075,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X2,esk4_2(X0,X1))) ) | (~spl0_74 | ~spl0_102)),
+  inference(backward_subsumption_resolution,[],[f53,f2033])).
+fof(f2096,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,esk4_2(X0,X1))) ) | (~spl0_74 | ~spl0_102)),
+  inference(forward_subsumption_resolution,[],[f2075,f2033])).
+fof(f2099,plain,(
+  $false | (~spl0_74 | ~spl0_102)),
+  inference(forward_subsumption_resolution,[],[f2096,f2033])).
+fof(f2100,plain,(
+  ~spl0_74 | ~spl0_102),
+  inference(avatar_contradiction_clause,[],[f2099])).
+cnf(s102, plain, ~spl0_55 | spl0_56, inference(sat_conversion,[],[f528])).
+cnf(s106, plain, spl0_55 | spl0_57, inference(sat_conversion,[],[f533])).
+cnf(s138, plain, ~spl0_73 | spl0_74, inference(sat_conversion,[],[f606])).
+cnf(s142, plain, spl0_73 | spl0_76, inference(sat_conversion,[],[f614])).
+cnf(s309, plain, ~spl0_76, inference(sat_conversion,[],[f783])).
+cnf(s698, plain, ~spl0_57, inference(sat_conversion,[],[f1235])).
+cnf(s735, plain, ~spl0_81, inference(sat_conversion,[],[f1341])).
+cnf(s876, plain, ~spl0_56 | spl0_81 | spl0_102, inference(sat_conversion,[],[f1500])).
+cnf(s1224, plain, ~spl0_74 | ~spl0_102, inference(sat_conversion,[],[f2100])).
+cnf(s1235, plain, spl0_73, inference(rat,[],[s142,s309])).
+cnf(s1236, plain, spl0_74, inference(rat,[],[s138,s1235])).
+cnf(s1237, plain, ~spl0_102, inference(rat,[],[s1224,s1236])).
+cnf(s1239, plain, ~spl0_56, inference(rat,[],[s876,s735,s1237])).
+cnf(s1247, plain, spl0_55, inference(rat,[],[s106,s698])).
+cnf(s1248, plain, $false, inference(rat,[],[s102,s1239,s1247])).
+fof(f2101,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1248])).
+% SZS output end Proof for t51_trees_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.207 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1120 (million)
+% ------------------------------
+% ------------------------------

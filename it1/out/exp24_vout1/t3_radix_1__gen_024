@@ -1,0 +1,138 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_radix_1__gen_024
+% SZS output start Proof for t3_radix_1__gen_024
+fof(f2,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t3_radix_1__gen_024',i_0_22)).
+fof(f6,negated_conjecture,(
+  v7_ordinal1(esk4_0)),
+  file('t3_radix_1__gen_024',i_0_30)).
+fof(f8,negated_conjecture,(
+  esk2_0 != k6_numbers),
+  file('t3_radix_1__gen_024',i_0_29)).
+fof(f9,plain,(
+  k6_numbers != esk2_0),
+  inference(reorient_equations,[],[f8])).
+fof(f53,axiom,(
+  ( ! [X0] : (k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0)) )),
+  file('t3_radix_1__gen_024',t3_radix_1__gen_003)).
+fof(f54,plain,(
+  ( ! [X0] : (t3_radix_1__gen_003 <=> (k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f53])).
+fof(f66,axiom,(
+  ( ! [X0] : (esk2_0 = k6_numbers | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0)) )),
+  file('t3_radix_1__gen_024',t3_radix_1__gen_009)).
+fof(f67,plain,(
+  ( ! [X0] : (k6_numbers = esk2_0 | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0)) )),
+  inference(reorient_equations,[],[f66])).
+fof(f68,plain,(
+  ( ! [X0] : (t3_radix_1__gen_009 <=> (esk2_0 = k6_numbers | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f67])).
+fof(f114,plain,(
+  ! [X0] : (t3_radix_1__gen_003 <=> (k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f54])).
+fof(f120,plain,(
+  ! [X0] : (t3_radix_1__gen_009 <=> (esk2_0 = k6_numbers | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f68])).
+fof(f140,plain,(
+  ! [X0] : ((t3_radix_1__gen_003 | (k6_numbers != X0 & k6_numbers != X0 & v7_ordinal1(X0))) & ((k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0)) | ~t3_radix_1__gen_003))),
+  inference(nnf_transformation,[],[f114])).
+fof(f141,plain,(
+  ! [X0] : ((t3_radix_1__gen_003 | (k6_numbers != X0 & k6_numbers != X0 & v7_ordinal1(X0))) & (k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_003))),
+  inference(flattening,[],[f140])).
+fof(f153,plain,(
+  ! [X0] : ((t3_radix_1__gen_009 | (k6_numbers != esk2_0 & esk2_0 != X0 & esk2_0 != X0 & v7_ordinal1(X0))) & ((esk2_0 = k6_numbers | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0)) | ~t3_radix_1__gen_009))),
+  inference(nnf_transformation,[],[f120])).
+fof(f154,plain,(
+  ! [X0] : ((t3_radix_1__gen_009 | (k6_numbers != esk2_0 & esk2_0 != X0 & esk2_0 != X0 & v7_ordinal1(X0))) & (esk2_0 = k6_numbers | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_009))),
+  inference(flattening,[],[f153])).
+fof(f203,plain,(
+  ( ! [X0] : (k6_numbers = X0 | k6_numbers = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_003) )),
+  inference(cnf_transformation,[],[f141])).
+fof(f206,plain,(
+  ( ! [X0] : (t3_radix_1__gen_003 | k6_numbers != X0) )),
+  inference(cnf_transformation,[],[f141])).
+fof(f231,plain,(
+  ( ! [X0] : (k6_numbers = esk2_0 | esk2_0 = X0 | esk2_0 = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_009) )),
+  inference(cnf_transformation,[],[f154])).
+fof(f233,plain,(
+  ( ! [X0] : (t3_radix_1__gen_009 | esk2_0 != X0) )),
+  inference(cnf_transformation,[],[f154])).
+fof(f327,plain,(
+  t3_radix_1__gen_003),
+  inference(equality_resolution,[],[f206])).
+fof(f335,plain,(
+  t3_radix_1__gen_009),
+  inference(equality_resolution,[],[f233])).
+fof(f353,plain,(
+  ( ! [X0] : (k6_numbers = esk2_0 | esk2_0 = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_009) )),
+  inference(duplicate_literal_removal,[],[f231])).
+fof(f357,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v7_ordinal1(X0) | ~t3_radix_1__gen_003) )),
+  inference(duplicate_literal_removal,[],[f203])).
+fof(f378,definition,(
+  spl0_5 <=> k6_numbers = esk2_0),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f379,plain,(
+  k6_numbers != esk2_0 | spl0_5),
+  inference(avatar_component_clause,[],[f378])).
+fof(f581,definition,(
+  spl0_42 <=> t3_radix_1__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_42])],[avatar_definition])).
+fof(f585,definition,(
+  spl0_43 <=> ! [X0] : (esk2_0 = X0 | ~v7_ordinal1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_43])],[avatar_definition])).
+fof(f586,plain,(
+  ( ! [X0] : (esk2_0 = X0 | ~v7_ordinal1(X0)) ) | ~spl0_43),
+  inference(avatar_component_clause,[],[f585])).
+fof(f587,plain,(
+  ~spl0_42 | spl0_43 | spl0_5),
+  inference(avatar_split_clause,[],[f353,f378,f585,f581])).
+fof(f589,plain,(
+  spl0_42),
+  inference(avatar_split_clause,[],[f335,f581])).
+fof(f662,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v7_ordinal1(X0)) )),
+  inference(global_subsumption,[],[f327,f357])).
+fof(f692,plain,(
+  ~spl0_5),
+  inference(avatar_split_clause,[],[f9,f378])).
+fof(f701,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v7_ordinal1(X0)) )),
+  inference(forward_demodulation,[],[f662,f2])).
+fof(f708,plain,(
+  k1_xboole_0 != esk2_0 | spl0_5),
+  inference(forward_demodulation,[],[f379,f2])).
+fof(f730,plain,(
+  ( ! [X0] : (k1_xboole_0 != X0 | ~v7_ordinal1(X0)) ) | (spl0_5 | ~spl0_43)),
+  inference(superposition,[],[f708,f586])).
+fof(f731,plain,(
+  ( ! [X0] : (~v7_ordinal1(X0)) ) | (spl0_5 | ~spl0_43)),
+  inference(forward_subsumption_resolution,[],[f730,f701])).
+fof(f734,plain,(
+  $false | (spl0_5 | ~spl0_43)),
+  inference(backward_subsumption_resolution,[],[f6,f731])).
+fof(f738,plain,(
+  spl0_5 | ~spl0_43),
+  inference(avatar_contradiction_clause,[],[f734])).
+cnf(s150, plain, spl0_5 | ~spl0_42 | spl0_43, inference(sat_conversion,[],[f587])).
+cnf(s154, plain, spl0_42, inference(sat_conversion,[],[f589])).
+cnf(s247, plain, ~spl0_5, inference(sat_conversion,[],[f692])).
+cnf(s338, plain, spl0_5 | ~spl0_43, inference(sat_conversion,[],[f738])).
+cnf(s340, plain, ~spl0_43, inference(rat,[],[s338,s247])).
+cnf(s343, plain, $false, inference(rat,[],[s150,s340,s154,s247])).
+fof(f740,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s343])).
+% SZS output end Proof for t3_radix_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.151 s
+% Peak memory usage: 147 MB
+% Instructions burned: 889 (million)
+% ------------------------------
+% ------------------------------

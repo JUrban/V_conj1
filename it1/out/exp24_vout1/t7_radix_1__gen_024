@@ -1,0 +1,90 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t7_radix_1__gen_024
+% SZS output start Proof for t7_radix_1__gen_024
+fof(f1,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t7_radix_1__gen_024',i_0_26)).
+fof(f3,negated_conjecture,(
+  v1_int_1(esk4_0)),
+  file('t7_radix_1__gen_024',i_0_43)).
+fof(f4,negated_conjecture,(
+  v1_int_1(esk5_0)),
+  file('t7_radix_1__gen_024',i_0_42)).
+fof(f16,negated_conjecture,(
+  r1_xxreal_0(k6_numbers,esk5_0)),
+  file('t7_radix_1__gen_024',i_0_40)).
+fof(f18,negated_conjecture,(
+  ~r1_xxreal_0(esk4_0,k6_numbers)),
+  file('t7_radix_1__gen_024',i_0_39)).
+fof(f22,axiom,(
+  ( ! [X0] : (v1_xreal_0(X0) | ~v1_int_1(X0)) )),
+  file('t7_radix_1__gen_024',i_0_2)).
+fof(f84,axiom,(
+  ( ! [X0] : (k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0)) )),
+  file('t7_radix_1__gen_024',t7_radix_1__gen_017)).
+fof(f85,plain,(
+  ( ! [X0] : (t7_radix_1__gen_017 <=> (k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f84])).
+fof(f123,plain,(
+  ! [X0] : (t7_radix_1__gen_017 <=> (k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f85])).
+fof(f167,plain,(
+  ! [X0] : ((t7_radix_1__gen_017 | (k6_numbers != X0 & k6_numbers != X0 & v1_xreal_0(X0))) & ((k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0)) | ~t7_radix_1__gen_017))),
+  inference(nnf_transformation,[],[f123])).
+fof(f168,plain,(
+  ! [X0] : ((t7_radix_1__gen_017 | (k6_numbers != X0 & k6_numbers != X0 & v1_xreal_0(X0))) & (k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0) | ~t7_radix_1__gen_017))),
+  inference(flattening,[],[f167])).
+fof(f256,plain,(
+  ( ! [X0] : (k6_numbers = X0 | k6_numbers = X0 | ~v1_xreal_0(X0) | ~t7_radix_1__gen_017) )),
+  inference(cnf_transformation,[],[f168])).
+fof(f259,plain,(
+  ( ! [X0] : (t7_radix_1__gen_017 | k6_numbers != X0) )),
+  inference(cnf_transformation,[],[f168])).
+fof(f304,plain,(
+  t7_radix_1__gen_017),
+  inference(equality_resolution,[],[f259])).
+fof(f308,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v1_xreal_0(X0) | ~t7_radix_1__gen_017) )),
+  inference(duplicate_literal_removal,[],[f256])).
+fof(f489,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v1_xreal_0(X0)) )),
+  inference(global_subsumption,[],[f304,f308])).
+fof(f651,plain,(
+  r1_xxreal_0(k1_xboole_0,esk5_0)),
+  inference(backward_demodulation,[],[f16,f1])).
+fof(f652,plain,(
+  ~r1_xxreal_0(esk4_0,k1_xboole_0)),
+  inference(backward_demodulation,[],[f18,f1])).
+fof(f656,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xreal_0(X0)) )),
+  inference(forward_demodulation,[],[f489,f1])).
+fof(f896,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_int_1(X0)) )),
+  inference(global_subsumption,[],[f22,f656])).
+fof(f965,plain,(
+  ( ! [X0] : (~r1_xxreal_0(esk4_0,X0) | ~v1_int_1(X0)) )),
+  inference(superposition,[],[f652,f896])).
+fof(f972,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,esk5_0) | ~v1_int_1(X0)) )),
+  inference(superposition,[],[f651,f896])).
+fof(f993,plain,(
+  ~v1_int_1(esk5_0) | ~v1_int_1(esk4_0)),
+  inference(resolution,[],[f965,f972])).
+fof(f994,plain,(
+  ~v1_int_1(esk4_0)),
+  inference(forward_subsumption_resolution,[],[f993,f4])).
+fof(f995,plain,(
+  $false),
+  inference(forward_subsumption_resolution,[],[f994,f3])).
+% SZS output end Proof for t7_radix_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.167 s
+% Peak memory usage: 146 MB
+% Instructions burned: 942 (million)
+% ------------------------------
+% ------------------------------

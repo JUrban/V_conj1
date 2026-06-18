@@ -1,0 +1,155 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t73_matrixr2__gen_024
+% SZS output start Proof for t73_matrixr2__gen_024
+fof(f1,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t73_matrixr2__gen_024',i_0_50)).
+fof(f2,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t73_matrixr2__gen_024',i_0_51)).
+fof(f8,axiom,(
+  v6_membered(k4_ordinal1)),
+  file('t73_matrixr2__gen_024',i_0_28)).
+fof(f30,negated_conjecture,(
+  m1_subset_1(esk1_0,k5_numbers)),
+  file('t73_matrixr2__gen_024',i_0_67)).
+fof(f42,negated_conjecture,(
+  ~r1_xxreal_0(esk1_0,k6_numbers)),
+  file('t73_matrixr2__gen_024',i_0_66)).
+fof(f52,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v6_membered(X1) | v7_ordinal1(X0)) )),
+  file('t73_matrixr2__gen_024',i_0_2)).
+fof(f57,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | r1_xxreal_0(k1_nat_1(X1,np__1),X0) | ~v7_ordinal1(X0) | ~v7_ordinal1(X1)) )),
+  file('t73_matrixr2__gen_024',i_0_62)).
+fof(f115,axiom,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0)) )),
+  file('t73_matrixr2__gen_024',t73_matrixr2__gen_021)).
+fof(f116,plain,(
+  ( ! [X0] : (t73_matrixr2__gen_021 <=> (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f115])).
+fof(f143,plain,(
+  ! [X0] : (t73_matrixr2__gen_021 <=> (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f116])).
+fof(f196,plain,(
+  ! [X0] : ((t73_matrixr2__gen_021 | (~r1_xxreal_0(X0,k6_numbers) & v7_ordinal1(X0))) & ((r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0)) | ~t73_matrixr2__gen_021))),
+  inference(nnf_transformation,[],[f143])).
+fof(f197,plain,(
+  ! [X0] : ((t73_matrixr2__gen_021 | (~r1_xxreal_0(X0,k6_numbers) & v7_ordinal1(X0))) & (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0) | ~t73_matrixr2__gen_021))),
+  inference(flattening,[],[f196])).
+fof(f281,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0) | ~t73_matrixr2__gen_021) )),
+  inference(cnf_transformation,[],[f197])).
+fof(f282,plain,(
+  ( ! [X0] : (t73_matrixr2__gen_021 | v7_ordinal1(X0)) )),
+  inference(cnf_transformation,[],[f197])).
+fof(f283,plain,(
+  ( ! [X0] : (t73_matrixr2__gen_021 | ~r1_xxreal_0(X0,k6_numbers)) )),
+  inference(cnf_transformation,[],[f197])).
+fof(f357,definition,(
+  spl0_14 <=> t73_matrixr2__gen_021),
+  introduced(definition,[new_symbols(naming,[spl0_14])],[avatar_definition])).
+fof(f361,definition,(
+  spl0_15 <=> ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f362,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v7_ordinal1(X0)) ) | ~spl0_15),
+  inference(avatar_component_clause,[],[f361])).
+fof(f363,plain,(
+  ~spl0_14 | spl0_15),
+  inference(avatar_split_clause,[],[f281,f361,f357])).
+fof(f365,definition,(
+  spl0_16 <=> ! [X0] : v7_ordinal1(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f366,plain,(
+  ( ! [X0] : (v7_ordinal1(X0)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f365])).
+fof(f367,plain,(
+  spl0_16 | spl0_14),
+  inference(avatar_split_clause,[],[f282,f357,f365])).
+fof(f369,definition,(
+  spl0_17 <=> ! [X0] : ~r1_xxreal_0(X0,k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f370,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,k6_numbers)) ) | ~spl0_17),
+  inference(avatar_component_clause,[],[f369])).
+fof(f371,plain,(
+  spl0_17 | spl0_14),
+  inference(avatar_split_clause,[],[f283,f357,f369])).
+fof(f390,definition,(
+  spl0_22 <=> m1_subset_1(esk1_0,k5_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f391,plain,(
+  m1_subset_1(esk1_0,k5_numbers) | ~spl0_22),
+  inference(avatar_component_clause,[],[f390])).
+fof(f652,plain,(
+  spl0_22),
+  inference(avatar_split_clause,[],[f30,f390])).
+fof(f654,plain,(
+  ~r1_xxreal_0(esk1_0,k1_xboole_0)),
+  inference(backward_demodulation,[],[f42,f2])).
+fof(f674,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | r1_xxreal_0(k1_nat_1(X1,np__1),X0) | ~v7_ordinal1(X1)) ) | ~spl0_16),
+  inference(backward_subsumption_resolution,[],[f57,f366])).
+fof(f682,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,k1_xboole_0)) ) | ~spl0_17),
+  inference(forward_demodulation,[],[f370,f2])).
+fof(f708,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(k1_nat_1(X1,np__1),X0) | r1_xxreal_0(X0,X1)) ) | ~spl0_16),
+  inference(forward_subsumption_resolution,[],[f674,f366])).
+fof(f805,plain,(
+  ( ! [X0] : (r1_xxreal_0(k1_xboole_0,X0)) ) | (~spl0_16 | ~spl0_17)),
+  inference(resolution,[],[f708,f682])).
+fof(f861,plain,(
+  $false | (~spl0_16 | ~spl0_17)),
+  inference(resolution,[],[f805,f682])).
+fof(f862,plain,(
+  ~spl0_16 | ~spl0_17),
+  inference(avatar_contradiction_clause,[],[f861])).
+fof(f863,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k1_xboole_0) | ~v7_ordinal1(X0)) ) | ~spl0_15),
+  inference(forward_demodulation,[],[f362,f2])).
+fof(f900,plain,(
+  m1_subset_1(esk1_0,k4_ordinal1) | ~spl0_22),
+  inference(forward_demodulation,[],[f391,f1])).
+fof(f988,plain,(
+  ~v7_ordinal1(esk1_0) | ~spl0_15),
+  inference(resolution,[],[f863,f654])).
+fof(f1352,plain,(
+  ~v6_membered(k4_ordinal1) | v7_ordinal1(esk1_0) | ~spl0_22),
+  inference(resolution,[],[f52,f900])).
+fof(f1353,plain,(
+  v7_ordinal1(esk1_0) | ~spl0_22),
+  inference(forward_subsumption_resolution,[],[f1352,f8])).
+fof(f1355,plain,(
+  $false | (~spl0_15 | ~spl0_22)),
+  inference(forward_subsumption_resolution,[],[f1353,f988])).
+fof(f1356,plain,(
+  ~spl0_15 | ~spl0_22),
+  inference(avatar_contradiction_clause,[],[f1355])).
+cnf(s30, plain, ~spl0_14 | spl0_15, inference(sat_conversion,[],[f363])).
+cnf(s32, plain, spl0_14 | spl0_16, inference(sat_conversion,[],[f367])).
+cnf(s34, plain, spl0_14 | spl0_17, inference(sat_conversion,[],[f371])).
+cnf(s218, plain, spl0_22, inference(sat_conversion,[],[f652])).
+cnf(s375, plain, ~spl0_16 | ~spl0_17, inference(sat_conversion,[],[f862])).
+cnf(s661, plain, ~spl0_15 | ~spl0_22, inference(sat_conversion,[],[f1356])).
+cnf(s670, plain, ~spl0_15, inference(rat,[],[s661,s218])).
+cnf(s673, plain, ~spl0_14, inference(rat,[],[s30,s670])).
+cnf(s674, plain, spl0_17, inference(rat,[],[s34,s673])).
+cnf(s675, plain, spl0_16, inference(rat,[],[s32,s673])).
+cnf(s676, plain, $false, inference(rat,[],[s375,s674,s675])).
+fof(f1359,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s676])).
+% SZS output end Proof for t73_matrixr2__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.193 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1029 (million)
+% ------------------------------
+% ------------------------------

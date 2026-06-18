@@ -1,0 +1,140 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t37_matrix_9__gen_024
+% SZS output start Proof for t37_matrix_9__gen_024
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t37_matrix_9__gen_024',i_0_61)).
+fof(f2,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t37_matrix_9__gen_024',i_0_45)).
+fof(f32,axiom,(
+  ~v1_xboole_0(k4_ordinal1)),
+  file('t37_matrix_9__gen_024',i_0_51)).
+fof(f142,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t37_matrix_9__gen_024',t37_matrix_9__gen_008)).
+fof(f143,plain,(
+  ( ! [X0] : (t37_matrix_9__gen_008 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f142])).
+fof(f146,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | m1_subset_1(X1,X0)) )),
+  file('t37_matrix_9__gen_024',t37_matrix_9__gen_010)).
+fof(f147,plain,(
+  ( ! [X0,X1] : (t37_matrix_9__gen_010 <=> (v1_xboole_0(X0) | m1_subset_1(X1,X0))) )),
+  inference(claim_definition,[],[f146])).
+fof(f186,plain,(
+  ! [X0] : (t37_matrix_9__gen_008 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f143])).
+fof(f188,plain,(
+  ! [X1,X0] : (t37_matrix_9__gen_010 <=> (v1_xboole_0(X0) | m1_subset_1(X1,X0)))),
+  inference(closure,[],[f147])).
+fof(f221,plain,(
+  ! [X0] : ((t37_matrix_9__gen_008 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & ((v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t37_matrix_9__gen_008))),
+  inference(nnf_transformation,[],[f186])).
+fof(f222,plain,(
+  ! [X0] : ((t37_matrix_9__gen_008 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t37_matrix_9__gen_008))),
+  inference(flattening,[],[f221])).
+fof(f224,plain,(
+  ! [X1,X0] : ((t37_matrix_9__gen_010 | (~v1_xboole_0(X0) & ~m1_subset_1(X1,X0))) & ((v1_xboole_0(X0) | m1_subset_1(X1,X0)) | ~t37_matrix_9__gen_010))),
+  inference(nnf_transformation,[],[f188])).
+fof(f225,plain,(
+  ! [X1,X0] : ((t37_matrix_9__gen_010 | (~v1_xboole_0(X0) & ~m1_subset_1(X1,X0))) & (v1_xboole_0(X0) | m1_subset_1(X1,X0) | ~t37_matrix_9__gen_010))),
+  inference(flattening,[],[f224])).
+fof(f226,plain,(
+  ! [X0,X1] : ((t37_matrix_9__gen_010 | (~v1_xboole_0(X1) & ~m1_subset_1(X0,X1))) & (v1_xboole_0(X1) | m1_subset_1(X0,X1) | ~t37_matrix_9__gen_010))),
+  inference(rectify,[],[f225])).
+fof(f289,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t37_matrix_9__gen_008) )),
+  inference(cnf_transformation,[],[f222])).
+fof(f291,plain,(
+  ( ! [X0] : (t37_matrix_9__gen_008 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f222])).
+fof(f294,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | m1_subset_1(X0,X1) | ~t37_matrix_9__gen_010) )),
+  inference(cnf_transformation,[],[f226])).
+fof(f296,plain,(
+  ( ! [X1] : (t37_matrix_9__gen_010 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f226])).
+fof(f640,definition,(
+  spl0_58 <=> t37_matrix_9__gen_010),
+  introduced(definition,[new_symbols(naming,[spl0_58])],[avatar_definition])).
+fof(f644,definition,(
+  spl0_59 <=> ! [X0,X1] : (v1_xboole_0(X1) | m1_subset_1(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_59])],[avatar_definition])).
+fof(f645,plain,(
+  ( ! [X0,X1] : (m1_subset_1(X0,X1) | v1_xboole_0(X1)) ) | ~spl0_59),
+  inference(avatar_component_clause,[],[f644])).
+fof(f646,plain,(
+  ~spl0_58 | spl0_59),
+  inference(avatar_split_clause,[],[f294,f644,f640])).
+fof(f652,definition,(
+  spl0_61 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_61])],[avatar_definition])).
+fof(f653,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_61),
+  inference(avatar_component_clause,[],[f652])).
+fof(f654,plain,(
+  spl0_61 | spl0_58),
+  inference(avatar_split_clause,[],[f296,f640,f652])).
+fof(f665,definition,(
+  spl0_64 <=> t37_matrix_9__gen_008),
+  introduced(definition,[new_symbols(naming,[spl0_64])],[avatar_definition])).
+fof(f669,definition,(
+  spl0_65 <=> ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_65])],[avatar_definition])).
+fof(f670,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) ) | ~spl0_65),
+  inference(avatar_component_clause,[],[f669])).
+fof(f671,plain,(
+  ~spl0_64 | spl0_65),
+  inference(avatar_split_clause,[],[f289,f669,f665])).
+fof(f673,plain,(
+  spl0_61 | spl0_64),
+  inference(avatar_split_clause,[],[f291,f665,f652])).
+fof(f884,plain,(
+  $false | ~spl0_61),
+  inference(backward_subsumption_resolution,[],[f2,f653])).
+fof(f885,plain,(
+  ~spl0_61),
+  inference(avatar_contradiction_clause,[],[f884])).
+fof(f999,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0)) ) | ~spl0_65),
+  inference(forward_demodulation,[],[f670,f1])).
+fof(f1232,plain,(
+  ( ! [X0] : (v1_xboole_0(k4_ordinal1) | v1_xboole_0(X0)) ) | (~spl0_59 | ~spl0_65)),
+  inference(resolution,[],[f645,f999])).
+fof(f1233,plain,(
+  v1_xboole_0(k4_ordinal1) | (~spl0_59 | ~spl0_65)),
+  inference(condensation,[],[f1232])).
+fof(f1234,plain,(
+  $false | (~spl0_59 | ~spl0_65)),
+  inference(forward_subsumption_resolution,[],[f1233,f32])).
+fof(f1235,plain,(
+  ~spl0_59 | ~spl0_65),
+  inference(avatar_contradiction_clause,[],[f1234])).
+cnf(s130, plain, ~spl0_58 | spl0_59, inference(sat_conversion,[],[f646])).
+cnf(s134, plain, spl0_58 | spl0_61, inference(sat_conversion,[],[f654])).
+cnf(s140, plain, ~spl0_64 | spl0_65, inference(sat_conversion,[],[f671])).
+cnf(s144, plain, spl0_61 | spl0_64, inference(sat_conversion,[],[f673])).
+cnf(s326, plain, ~spl0_61, inference(sat_conversion,[],[f885])).
+cnf(s608, plain, ~spl0_59 | ~spl0_65, inference(sat_conversion,[],[f1235])).
+cnf(s616, plain, spl0_64, inference(rat,[],[s144,s326])).
+cnf(s617, plain, spl0_65, inference(rat,[],[s140,s616])).
+cnf(s618, plain, ~spl0_59, inference(rat,[],[s608,s617])).
+cnf(s626, plain, spl0_58, inference(rat,[],[s134,s326])).
+cnf(s627, plain, $false, inference(rat,[],[s130,s618,s626])).
+fof(f1236,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s627])).
+% SZS output end Proof for t37_matrix_9__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.282 s
+% Peak memory usage: 147 MB
+% Instructions burned: 990 (million)
+% ------------------------------
+% ------------------------------

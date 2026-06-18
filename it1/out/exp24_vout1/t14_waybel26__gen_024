@@ -1,0 +1,109 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t14_waybel26__gen_024
+% SZS output start Proof for t14_waybel26__gen_024
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t14_waybel26__gen_024',i_0_51)).
+fof(f17,negated_conjecture,(
+  k2_waybel26(esk8_0,esk7_0,esk11_0,k7_relset_1(u1_struct_0(k1_waybel26(esk9_0,esk7_0)),u1_struct_0(k1_waybel26(esk8_0,esk7_0)),k4_waybel26(esk7_0,esk8_0,esk9_0,esk10_0),esk12_0)) != k2_waybel26(esk9_0,esk7_0,k3_funct_2(u1_struct_0(esk8_0),u1_struct_0(esk9_0),esk10_0,esk11_0),esk12_0)),
+  file('t14_waybel26__gen_024',i_0_75)).
+fof(f26,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t14_waybel26__gen_024',i_0_74)).
+fof(f114,axiom,(
+  ( ! [X0,X1] : (k1_xboole_0 = X0 | r2_hidden(k1_funct_1(esk10_0,X1),X1)) )),
+  file('t14_waybel26__gen_024',t14_waybel26__gen_003)).
+fof(f115,plain,(
+  ( ! [X0,X1] : (t14_waybel26__gen_003 <=> (k1_xboole_0 = X0 | r2_hidden(k1_funct_1(esk10_0,X1),X1))) )),
+  inference(claim_definition,[],[f114])).
+fof(f164,plain,(
+  ! [X1,X0] : (t14_waybel26__gen_003 <=> (k1_xboole_0 = X0 | r2_hidden(k1_funct_1(esk10_0,X1),X1)))),
+  inference(closure,[],[f115])).
+fof(f190,plain,(
+  ! [X1,X0] : ((t14_waybel26__gen_003 | (k1_xboole_0 != X0 & ~r2_hidden(k1_funct_1(esk10_0,X1),X1))) & ((k1_xboole_0 = X0 | r2_hidden(k1_funct_1(esk10_0,X1),X1)) | ~t14_waybel26__gen_003))),
+  inference(nnf_transformation,[],[f164])).
+fof(f191,plain,(
+  ! [X1,X0] : ((t14_waybel26__gen_003 | (k1_xboole_0 != X0 & ~r2_hidden(k1_funct_1(esk10_0,X1),X1))) & (k1_xboole_0 = X0 | r2_hidden(k1_funct_1(esk10_0,X1),X1) | ~t14_waybel26__gen_003))),
+  inference(flattening,[],[f190])).
+fof(f192,plain,(
+  ! [X0,X1] : ((t14_waybel26__gen_003 | (k1_xboole_0 != X1 & ~r2_hidden(k1_funct_1(esk10_0,X0),X0))) & (k1_xboole_0 = X1 | r2_hidden(k1_funct_1(esk10_0,X0),X0) | ~t14_waybel26__gen_003))),
+  inference(rectify,[],[f191])).
+fof(f256,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = X1 | r2_hidden(k1_funct_1(esk10_0,X0),X0) | ~t14_waybel26__gen_003) )),
+  inference(cnf_transformation,[],[f192])).
+fof(f258,plain,(
+  ( ! [X1] : (t14_waybel26__gen_003 | k1_xboole_0 != X1) )),
+  inference(cnf_transformation,[],[f192])).
+fof(f376,plain,(
+  t14_waybel26__gen_003),
+  inference(equality_resolution,[],[f258])).
+fof(f398,definition,(
+  spl0_3 <=> ! [X7] : k1_xboole_0 = X7),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f399,plain,(
+  ( ! [X7] : (k1_xboole_0 = X7) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f398])).
+fof(f422,definition,(
+  spl0_9 <=> ! [X5] : ~v1_xboole_0(X5)),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f423,plain,(
+  ( ! [X5] : (~v1_xboole_0(X5)) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f422])).
+fof(f764,definition,(
+  spl0_82 <=> t14_waybel26__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_82])],[avatar_definition])).
+fof(f768,definition,(
+  spl0_83 <=> ! [X0] : r2_hidden(k1_funct_1(esk10_0,X0),X0)),
+  introduced(definition,[new_symbols(naming,[spl0_83])],[avatar_definition])).
+fof(f769,plain,(
+  ( ! [X0] : (r2_hidden(k1_funct_1(esk10_0,X0),X0)) ) | ~spl0_83),
+  inference(avatar_component_clause,[],[f768])).
+fof(f770,plain,(
+  ~spl0_82 | spl0_83 | spl0_3),
+  inference(avatar_split_clause,[],[f256,f398,f768,f764])).
+fof(f775,plain,(
+  spl0_82),
+  inference(avatar_split_clause,[],[f376,f764])).
+fof(f843,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f1,f423])).
+fof(f844,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f843])).
+fof(f1028,plain,(
+  k1_xboole_0 != k2_waybel26(esk8_0,esk7_0,esk11_0,k7_relset_1(u1_struct_0(k1_waybel26(esk9_0,esk7_0)),u1_struct_0(k1_waybel26(esk8_0,esk7_0)),k4_waybel26(esk7_0,esk8_0,esk9_0,esk10_0),esk12_0)) | ~spl0_3),
+  inference(forward_demodulation,[],[f17,f399])).
+fof(f1050,plain,(
+  $false | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f1028,f399])).
+fof(f1051,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f1050])).
+fof(f2208,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_83),
+  inference(resolution,[],[f26,f769])).
+fof(f2215,plain,(
+  spl0_9 | ~spl0_83),
+  inference(avatar_split_clause,[],[f2208,f768,f422])).
+cnf(s216, plain, spl0_3 | ~spl0_82 | spl0_83, inference(sat_conversion,[],[f770])).
+cnf(s220, plain, spl0_82, inference(sat_conversion,[],[f775])).
+cnf(s322, plain, ~spl0_9, inference(sat_conversion,[],[f844])).
+cnf(s376, plain, ~spl0_3, inference(sat_conversion,[],[f1051])).
+cnf(s994, plain, spl0_9 | ~spl0_83, inference(sat_conversion,[],[f2215])).
+cnf(s1008, plain, ~spl0_83, inference(rat,[],[s994,s322])).
+cnf(s1011, plain, $false, inference(rat,[],[s216,s1008,s220,s376])).
+fof(f2225,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1011])).
+% SZS output end Proof for t14_waybel26__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.234 s
+% Peak memory usage: 149 MB
+% Instructions burned: 1232 (million)
+% ------------------------------
+% ------------------------------

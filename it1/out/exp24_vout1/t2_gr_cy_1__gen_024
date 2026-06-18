@@ -1,0 +1,105 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t2_gr_cy_1__gen_024
+% SZS output start Proof for t2_gr_cy_1__gen_024
+fof(f19,axiom,(
+  ( ! [X0] : (v1_xboole_0(k1_setwiseo(X0))) )),
+  file('t2_gr_cy_1__gen_024',i_0_44)).
+fof(f28,negated_conjecture,(
+  m2_finseq_1(esk10_0,k4_numbers)),
+  file('t2_gr_cy_1__gen_024',i_0_138)).
+fof(f48,axiom,(
+  ~v1_xboole_0(k4_numbers)),
+  file('t2_gr_cy_1__gen_024',i_0_81)).
+fof(f87,axiom,(
+  ( ! [X0,X1] : (m1_finseq_1(X0,X1) | ~m2_finseq_1(X0,X1)) )),
+  file('t2_gr_cy_1__gen_024',i_0_112)).
+fof(f88,axiom,(
+  ( ! [X0,X1] : (~m1_finseq_1(X0,X1) | m2_finseq_1(X0,X1)) )),
+  file('t2_gr_cy_1__gen_024',i_0_111)).
+fof(f183,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0)) )),
+  file('t2_gr_cy_1__gen_024',t2_gr_cy_1__gen_015)).
+fof(f184,plain,(
+  ( ! [X0] : (t2_gr_cy_1__gen_015 <=> (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0))) )),
+  inference(claim_definition,[],[f183])).
+fof(f217,plain,(
+  ! [X0] : (t2_gr_cy_1__gen_015 <=> (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0)))),
+  inference(closure,[],[f184])).
+fof(f254,plain,(
+  ! [X0] : ((t2_gr_cy_1__gen_015 | (~v1_xboole_0(X0) & m1_finseq_1(esk10_0,X0) & m2_finseq_1(esk10_0,X0) & m2_finseq_1(esk10_0,X0))) & ((v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0)) | ~t2_gr_cy_1__gen_015))),
+  inference(nnf_transformation,[],[f217])).
+fof(f255,plain,(
+  ! [X0] : ((t2_gr_cy_1__gen_015 | (~v1_xboole_0(X0) & m1_finseq_1(esk10_0,X0) & m2_finseq_1(esk10_0,X0) & m2_finseq_1(esk10_0,X0))) & (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~t2_gr_cy_1__gen_015))),
+  inference(flattening,[],[f254])).
+fof(f338,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~t2_gr_cy_1__gen_015) )),
+  inference(cnf_transformation,[],[f255])).
+fof(f342,plain,(
+  ( ! [X0] : (t2_gr_cy_1__gen_015 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f255])).
+fof(f390,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_finseq_1(esk10_0,X0) | ~m2_finseq_1(esk10_0,X0) | ~t2_gr_cy_1__gen_015) )),
+  inference(duplicate_literal_removal,[],[f338])).
+fof(f519,definition,(
+  spl0_28 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f520,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_28),
+  inference(avatar_component_clause,[],[f519])).
+fof(f550,definition,(
+  spl0_34 <=> t2_gr_cy_1__gen_015),
+  introduced(definition,[new_symbols(naming,[spl0_34])],[avatar_definition])).
+fof(f554,definition,(
+  spl0_35 <=> ! [X0] : (v1_xboole_0(X0) | ~m2_finseq_1(esk10_0,X0) | ~m1_finseq_1(esk10_0,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f555,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m2_finseq_1(esk10_0,X0) | ~m1_finseq_1(esk10_0,X0)) ) | ~spl0_35),
+  inference(avatar_component_clause,[],[f554])).
+fof(f556,plain,(
+  ~spl0_34 | spl0_35),
+  inference(avatar_split_clause,[],[f390,f554,f550])).
+fof(f566,plain,(
+  spl0_28 | spl0_34),
+  inference(avatar_split_clause,[],[f342,f550,f519])).
+fof(f876,plain,(
+  $false | ~spl0_28),
+  inference(backward_subsumption_resolution,[],[f19,f520])).
+fof(f879,plain,(
+  ~spl0_28),
+  inference(avatar_contradiction_clause,[],[f876])).
+fof(f1327,plain,(
+  ( ! [X0] : (~m1_finseq_1(esk10_0,X0) | v1_xboole_0(X0)) ) | ~spl0_35),
+  inference(forward_subsumption_resolution,[],[f555,f88])).
+fof(f1360,plain,(
+  ( ! [X0] : (~m2_finseq_1(esk10_0,X0) | v1_xboole_0(X0)) ) | ~spl0_35),
+  inference(resolution,[],[f1327,f87])).
+fof(f1361,plain,(
+  v1_xboole_0(k4_numbers) | ~spl0_35),
+  inference(resolution,[],[f1360,f28])).
+fof(f1363,plain,(
+  $false | ~spl0_35),
+  inference(forward_subsumption_resolution,[],[f1361,f48])).
+fof(f1364,plain,(
+  ~spl0_35),
+  inference(avatar_contradiction_clause,[],[f1363])).
+cnf(s78, plain, ~spl0_34 | spl0_35, inference(sat_conversion,[],[f556])).
+cnf(s86, plain, spl0_28 | spl0_34, inference(sat_conversion,[],[f566])).
+cnf(s389, plain, ~spl0_28, inference(sat_conversion,[],[f879])).
+cnf(s806, plain, ~spl0_35, inference(sat_conversion,[],[f1364])).
+cnf(s819, plain, spl0_34, inference(rat,[],[s86,s389])).
+cnf(s820, plain, $false, inference(rat,[],[s78,s806,s819])).
+fof(f1365,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s820])).
+% SZS output end Proof for t2_gr_cy_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.169 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1065 (million)
+% ------------------------------
+% ------------------------------

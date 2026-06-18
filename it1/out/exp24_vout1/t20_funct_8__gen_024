@@ -1,0 +1,90 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t20_funct_8__gen_024
+% SZS output start Proof for t20_funct_8__gen_024
+fof(f9,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(esk4_2(X0,X1))) )),
+  file('t20_funct_8__gen_024',i_0_72)).
+fof(f17,axiom,(
+  ~v1_xboole_0(k1_numbers)),
+  file('t20_funct_8__gen_024',i_0_56)).
+fof(f129,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)) )),
+  file('t20_funct_8__gen_024',t20_funct_8__gen_011)).
+fof(f130,plain,(
+  ( ! [X2,X0,X1] : (t20_funct_8__gen_011 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2))) )),
+  inference(claim_definition,[],[f129])).
+fof(f169,plain,(
+  ! [X2,X1,X0] : (t20_funct_8__gen_011 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)))),
+  inference(closure,[],[f130])).
+fof(f203,plain,(
+  ! [X2,X1,X0] : ((t20_funct_8__gen_011 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2))) & ((v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2)) | ~t20_funct_8__gen_011))),
+  inference(nnf_transformation,[],[f169])).
+fof(f204,plain,(
+  ! [X2,X1,X0] : ((t20_funct_8__gen_011 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2))) & (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~t20_funct_8__gen_011))),
+  inference(flattening,[],[f203])).
+fof(f205,plain,(
+  ! [X0,X1,X2] : ((t20_funct_8__gen_011 | (~v1_xboole_0(X2) & v1_xboole_0(X1) & v1_xboole_0(X0))) & (v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t20_funct_8__gen_011))),
+  inference(rectify,[],[f204])).
+fof(f273,plain,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t20_funct_8__gen_011) )),
+  inference(cnf_transformation,[],[f205])).
+fof(f276,plain,(
+  ( ! [X2] : (t20_funct_8__gen_011 | ~v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f205])).
+fof(f341,plain,(
+  ( ! [X2,X0] : (v1_xboole_0(X2) | ~v1_xboole_0(X0) | ~t20_funct_8__gen_011) )),
+  inference(condensation,[],[f273])).
+fof(f580,definition,(
+  spl0_53 <=> t20_funct_8__gen_011),
+  introduced(definition,[new_symbols(naming,[spl0_53])],[avatar_definition])).
+fof(f584,definition,(
+  spl0_54 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_54])],[avatar_definition])).
+fof(f585,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_54),
+  inference(avatar_component_clause,[],[f584])).
+fof(f587,definition,(
+  spl0_55 <=> ! [X2] : v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_55])],[avatar_definition])).
+fof(f588,plain,(
+  ( ! [X2] : (v1_xboole_0(X2)) ) | ~spl0_55),
+  inference(avatar_component_clause,[],[f587])).
+fof(f589,plain,(
+  ~spl0_53 | spl0_54 | spl0_55),
+  inference(avatar_split_clause,[],[f341,f587,f584,f580])).
+fof(f592,plain,(
+  spl0_54 | spl0_53),
+  inference(avatar_split_clause,[],[f276,f580,f584])).
+fof(f775,plain,(
+  $false | ~spl0_55),
+  inference(backward_subsumption_resolution,[],[f17,f588])).
+fof(f776,plain,(
+  ~spl0_55),
+  inference(avatar_contradiction_clause,[],[f775])).
+fof(f859,plain,(
+  $false | ~spl0_54),
+  inference(backward_subsumption_resolution,[],[f9,f585])).
+fof(f862,plain,(
+  ~spl0_54),
+  inference(avatar_contradiction_clause,[],[f859])).
+cnf(s126, plain, ~spl0_53 | spl0_54 | spl0_55, inference(sat_conversion,[],[f589])).
+cnf(s132, plain, spl0_53 | spl0_54, inference(sat_conversion,[],[f592])).
+cnf(s335, plain, ~spl0_55, inference(sat_conversion,[],[f776])).
+cnf(s392, plain, ~spl0_54, inference(sat_conversion,[],[f862])).
+cnf(s444, plain, spl0_53, inference(rat,[],[s132,s392])).
+cnf(s445, plain, $false, inference(rat,[],[s126,s335,s392,s444])).
+fof(f870,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s445])).
+% SZS output end Proof for t20_funct_8__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.154 s
+% Peak memory usage: 146 MB
+% Instructions burned: 857 (million)
+% ------------------------------
+% ------------------------------

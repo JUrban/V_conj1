@@ -1,0 +1,124 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_scmisort__gen_024
+% SZS output start Proof for t3_scmisort__gen_024
+fof(f16,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(esk8_2(X0,X1))) )),
+  file('t3_scmisort__gen_024',i_0_91)).
+fof(f28,axiom,(
+  ( ! [X0,X1] : (v1_relat_1(k2_zfmisc_1(X0,k1_tarski(X1)))) )),
+  file('t3_scmisort__gen_024',i_0_74)).
+fof(f29,axiom,(
+  ( ! [X0,X1] : (k9_xtuple_0(k2_zfmisc_1(X0,k1_tarski(X1))) = X0) )),
+  file('t3_scmisort__gen_024',i_0_104)).
+fof(f38,negated_conjecture,(
+  k4_sf_mastr(k1_funct_4(esk11_0,k2_zfmisc_1(k1_tarski(esk12_0),k1_tarski(esk13_0)))) != k4_sf_mastr(esk11_0)),
+  file('t3_scmisort__gen_024',i_0_118)).
+fof(f53,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t3_scmisort__gen_024',i_0_116)).
+fof(f144,axiom,(
+  ( ! [X0,X1] : (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)) )),
+  file('t3_scmisort__gen_024',t3_scmisort__gen_001)).
+fof(f145,plain,(
+  ( ! [X0,X1] : (t3_scmisort__gen_001 <=> (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0))) )),
+  inference(claim_definition,[],[f144])).
+fof(f201,plain,(
+  ! [X1,X0] : (t3_scmisort__gen_001 <=> (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)))),
+  inference(closure,[],[f145])).
+fof(f218,plain,(
+  ! [X1,X0] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X0) != X1 & ~r2_hidden(X1,k9_xtuple_0(X0)) & v1_relat_1(X0))) & ((k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)) | ~t3_scmisort__gen_001))),
+  inference(nnf_transformation,[],[f201])).
+fof(f219,plain,(
+  ! [X1,X0] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X0) != X1 & ~r2_hidden(X1,k9_xtuple_0(X0)) & v1_relat_1(X0))) & (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0) | ~t3_scmisort__gen_001))),
+  inference(flattening,[],[f218])).
+fof(f220,plain,(
+  ! [X0,X1] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X1) != X0 & ~r2_hidden(X0,k9_xtuple_0(X1)) & v1_relat_1(X1))) & (k4_sf_mastr(X1) = X0 | r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | ~t3_scmisort__gen_001))),
+  inference(rectify,[],[f219])).
+fof(f280,plain,(
+  ( ! [X0,X1] : (k4_sf_mastr(X1) = X0 | r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | ~t3_scmisort__gen_001) )),
+  inference(cnf_transformation,[],[f220])).
+fof(f283,plain,(
+  ( ! [X0,X1] : (t3_scmisort__gen_001 | k4_sf_mastr(X1) != X0) )),
+  inference(cnf_transformation,[],[f220])).
+fof(f409,plain,(
+  t3_scmisort__gen_001),
+  inference(equality_resolution,[],[f283])).
+fof(f765,definition,(
+  spl0_74 <=> t3_scmisort__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_74])],[avatar_definition])).
+fof(f769,definition,(
+  spl0_75 <=> ! [X0,X1] : (k4_sf_mastr(X1) = X0 | ~v1_relat_1(X1) | r2_hidden(X0,k9_xtuple_0(X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_75])],[avatar_definition])).
+fof(f770,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | k4_sf_mastr(X1) = X0) ) | ~spl0_75),
+  inference(avatar_component_clause,[],[f769])).
+fof(f771,plain,(
+  ~spl0_74 | spl0_75),
+  inference(avatar_split_clause,[],[f280,f769,f765])).
+fof(f774,plain,(
+  spl0_74),
+  inference(avatar_split_clause,[],[f409,f765])).
+fof(f1650,definition,(
+  spl0_118 <=> ! [X2,X0] : X0 = X2),
+  introduced(definition,[new_symbols(naming,[spl0_118])],[avatar_definition])).
+fof(f1651,plain,(
+  ( ! [X2,X0] : (X0 = X2) ) | ~spl0_118),
+  inference(avatar_component_clause,[],[f1650])).
+fof(f1658,definition,(
+  spl0_119 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_119])],[avatar_definition])).
+fof(f1659,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_119),
+  inference(avatar_component_clause,[],[f1658])).
+fof(f1735,plain,(
+  $false | ~spl0_118),
+  inference(backward_subsumption_resolution,[],[f38,f1651])).
+fof(f1776,plain,(
+  ~spl0_118),
+  inference(avatar_contradiction_clause,[],[f1735])).
+fof(f1806,plain,(
+  $false | ~spl0_119),
+  inference(backward_subsumption_resolution,[],[f16,f1659])).
+fof(f1809,plain,(
+  ~spl0_119),
+  inference(avatar_contradiction_clause,[],[f1806])).
+fof(f1913,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X1,X0) | ~v1_relat_1(k2_zfmisc_1(X0,k1_tarski(X2))) | k4_sf_mastr(k2_zfmisc_1(X0,k1_tarski(X2))) = X1) ) | ~spl0_75),
+  inference(superposition,[],[f770,f29])).
+fof(f1915,plain,(
+  ( ! [X2,X0,X1] : (k4_sf_mastr(k2_zfmisc_1(X0,k1_tarski(X2))) = X1 | r2_hidden(X1,X0)) ) | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f1913,f28])).
+fof(f1918,plain,(
+  ( ! [X3,X0,X1] : (r2_hidden(X3,X1) | X0 = X3 | r2_hidden(X0,X1)) ) | ~spl0_75),
+  inference(superposition,[],[f1915,f1915])).
+fof(f1950,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | r2_hidden(X0,X2) | ~v1_xboole_0(X2)) ) | ~spl0_75),
+  inference(resolution,[],[f1918,f53])).
+fof(f1953,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | ~v1_xboole_0(X2)) ) | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f1950,f53])).
+fof(f1954,plain,(
+  spl0_119 | spl0_118 | ~spl0_75),
+  inference(avatar_split_clause,[],[f1953,f769,f1650,f1658])).
+cnf(s198, plain, ~spl0_74 | spl0_75, inference(sat_conversion,[],[f771])).
+cnf(s204, plain, spl0_74, inference(sat_conversion,[],[f774])).
+cnf(s909, plain, ~spl0_118, inference(sat_conversion,[],[f1776])).
+cnf(s939, plain, ~spl0_119, inference(sat_conversion,[],[f1809])).
+cnf(s1137, plain, ~spl0_75 | spl0_118 | spl0_119, inference(sat_conversion,[],[f1954])).
+cnf(s1142, plain, ~spl0_75, inference(rat,[],[s1137,s939,s909])).
+cnf(s1143, plain, $false, inference(rat,[],[s198,s1142,s204])).
+fof(f1955,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1143])).
+% SZS output end Proof for t3_scmisort__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.215 s
+% Peak memory usage: 150 MB
+% Instructions burned: 1301 (million)
+% ------------------------------
+% ------------------------------

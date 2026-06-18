@@ -1,0 +1,117 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t40_ordinal3__gen_024
+% SZS output start Proof for t40_ordinal3__gen_024
+fof(f1,negated_conjecture,(
+  v3_ordinal1(esk11_0)),
+  file('t40_ordinal3__gen_024',i_0_74)).
+fof(f2,negated_conjecture,(
+  v3_ordinal1(esk12_0)),
+  file('t40_ordinal3__gen_024',i_0_73)).
+fof(f4,axiom,(
+  v1_xboole_0(np__0)),
+  file('t40_ordinal3__gen_024',i_0_35)).
+fof(f13,negated_conjecture,(
+  ~v4_ordinal1(k11_ordinal2(esk11_0,esk12_0))),
+  file('t40_ordinal3__gen_024',i_0_71)).
+fof(f27,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t40_ordinal3__gen_024',i_0_69)).
+fof(f29,axiom,(
+  ( ! [X0] : (v4_ordinal1(X0) | r2_hidden(esk9_1(X0),X0) | ~v3_ordinal1(X0)) )),
+  file('t40_ordinal3__gen_024',i_0_52)).
+fof(f36,axiom,(
+  ( ! [X0,X1] : (v3_ordinal1(k11_ordinal2(X0,X1)) | ~v3_ordinal1(X1) | ~v3_ordinal1(X0)) )),
+  file('t40_ordinal3__gen_024',i_0_20)).
+fof(f101,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~v3_ordinal1(X0)) )),
+  file('t40_ordinal3__gen_024',t40_ordinal3__gen_004)).
+fof(f102,plain,(
+  ( ! [X0,X1] : (t40_ordinal3__gen_004 <=> (v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~v3_ordinal1(X0))) )),
+  inference(claim_definition,[],[f101])).
+fof(f155,plain,(
+  ! [X1,X0] : (t40_ordinal3__gen_004 <=> (v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~v3_ordinal1(X0)))),
+  inference(closure,[],[f102])).
+fof(f187,plain,(
+  ! [X1,X0] : ((t40_ordinal3__gen_004 | (~v1_xboole_0(X0) & r2_hidden(X1,X0) & v3_ordinal1(X0))) & ((v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~v3_ordinal1(X0)) | ~t40_ordinal3__gen_004))),
+  inference(nnf_transformation,[],[f155])).
+fof(f188,plain,(
+  ! [X1,X0] : ((t40_ordinal3__gen_004 | (~v1_xboole_0(X0) & r2_hidden(X1,X0) & v3_ordinal1(X0))) & (v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~v3_ordinal1(X0) | ~t40_ordinal3__gen_004))),
+  inference(flattening,[],[f187])).
+fof(f189,plain,(
+  ! [X0,X1] : ((t40_ordinal3__gen_004 | (~v1_xboole_0(X1) & r2_hidden(X0,X1) & v3_ordinal1(X1))) & (v1_xboole_0(X1) | ~r2_hidden(X0,X1) | ~v3_ordinal1(X1) | ~t40_ordinal3__gen_004))),
+  inference(rectify,[],[f188])).
+fof(f261,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~r2_hidden(X0,X1) | ~v3_ordinal1(X1) | ~t40_ordinal3__gen_004) )),
+  inference(cnf_transformation,[],[f189])).
+fof(f264,plain,(
+  ( ! [X1] : (t40_ordinal3__gen_004 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f189])).
+fof(f713,definition,(
+  spl0_74 <=> t40_ordinal3__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_74])],[avatar_definition])).
+fof(f717,definition,(
+  spl0_75 <=> ! [X0,X1] : (v1_xboole_0(X1) | ~v3_ordinal1(X1) | ~r2_hidden(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_75])],[avatar_definition])).
+fof(f718,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~v3_ordinal1(X1) | ~r2_hidden(X0,X1)) ) | ~spl0_75),
+  inference(avatar_component_clause,[],[f717])).
+fof(f719,plain,(
+  ~spl0_74 | spl0_75),
+  inference(avatar_split_clause,[],[f261,f717,f713])).
+fof(f723,definition,(
+  spl0_76 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_76])],[avatar_definition])).
+fof(f724,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_76),
+  inference(avatar_component_clause,[],[f723])).
+fof(f725,plain,(
+  spl0_76 | spl0_74),
+  inference(avatar_split_clause,[],[f264,f713,f723])).
+fof(f835,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1) | ~v3_ordinal1(X1)) ) | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f718,f27])).
+fof(f958,plain,(
+  $false | ~spl0_76),
+  inference(backward_subsumption_resolution,[],[f4,f724])).
+fof(f960,plain,(
+  ~spl0_76),
+  inference(avatar_contradiction_clause,[],[f958])).
+fof(f1035,plain,(
+  ( ! [X0] : (v4_ordinal1(X0) | ~v3_ordinal1(X0)) ) | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f29,f835])).
+fof(f1149,plain,(
+  ~v3_ordinal1(k11_ordinal2(esk11_0,esk12_0)) | ~spl0_75),
+  inference(resolution,[],[f1035,f13])).
+fof(f1262,plain,(
+  ~v3_ordinal1(esk12_0) | ~v3_ordinal1(esk11_0) | ~spl0_75),
+  inference(resolution,[],[f36,f1149])).
+fof(f1266,plain,(
+  ~v3_ordinal1(esk11_0) | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f1262,f2])).
+fof(f1267,plain,(
+  $false | ~spl0_75),
+  inference(forward_subsumption_resolution,[],[f1266,f1])).
+fof(f1268,plain,(
+  ~spl0_75),
+  inference(avatar_contradiction_clause,[],[f1267])).
+cnf(s198, plain, ~spl0_74 | spl0_75, inference(sat_conversion,[],[f719])).
+cnf(s204, plain, spl0_74 | spl0_76, inference(sat_conversion,[],[f725])).
+cnf(s393, plain, ~spl0_76, inference(sat_conversion,[],[f960])).
+cnf(s623, plain, ~spl0_75, inference(sat_conversion,[],[f1268])).
+cnf(s625, plain, spl0_74, inference(rat,[],[s204,s393])).
+cnf(s626, plain, $false, inference(rat,[],[s198,s623,s625])).
+fof(f1269,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s626])).
+% SZS output end Proof for t40_ordinal3__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.177 s
+% Peak memory usage: 146 MB
+% Instructions burned: 1003 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,90 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t37_simplex1__gen_024
+% SZS output start Proof for t37_simplex1__gen_024
+fof(f2,negated_conjecture,(
+  v1_finset_1(esk7_0)),
+  file('t37_simplex1__gen_024',i_0_113)).
+fof(f13,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t37_simplex1__gen_024',i_0_70)).
+fof(f28,negated_conjecture,(
+  ~v1_xboole_0(esk7_0)),
+  file('t37_simplex1__gen_024',i_0_106)).
+fof(f190,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~v1_finset_1(X0)) )),
+  file('t37_simplex1__gen_024',t37_simplex1__gen_021)).
+fof(f191,plain,(
+  ( ! [X0] : (t37_simplex1__gen_021 <=> (v1_xboole_0(X0) | ~v1_finset_1(X0))) )),
+  inference(claim_definition,[],[f190])).
+fof(f219,plain,(
+  ! [X0] : (t37_simplex1__gen_021 <=> (v1_xboole_0(X0) | ~v1_finset_1(X0)))),
+  inference(closure,[],[f191])).
+fof(f281,plain,(
+  ! [X0] : ((t37_simplex1__gen_021 | (~v1_xboole_0(X0) & v1_finset_1(X0))) & ((v1_xboole_0(X0) | ~v1_finset_1(X0)) | ~t37_simplex1__gen_021))),
+  inference(nnf_transformation,[],[f219])).
+fof(f282,plain,(
+  ! [X0] : ((t37_simplex1__gen_021 | (~v1_xboole_0(X0) & v1_finset_1(X0))) & (v1_xboole_0(X0) | ~v1_finset_1(X0) | ~t37_simplex1__gen_021))),
+  inference(flattening,[],[f281])).
+fof(f411,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~v1_finset_1(X0) | ~t37_simplex1__gen_021) )),
+  inference(cnf_transformation,[],[f282])).
+fof(f413,plain,(
+  ( ! [X0] : (t37_simplex1__gen_021 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f282])).
+fof(f525,definition,(
+  spl0_18 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f526,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f525])).
+fof(f533,definition,(
+  spl0_20 <=> t37_simplex1__gen_021),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f537,definition,(
+  spl0_21 <=> ! [X0] : (v1_xboole_0(X0) | ~v1_finset_1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f538,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~v1_finset_1(X0)) ) | ~spl0_21),
+  inference(avatar_component_clause,[],[f537])).
+fof(f539,plain,(
+  ~spl0_20 | spl0_21),
+  inference(avatar_split_clause,[],[f411,f537,f533])).
+fof(f544,plain,(
+  spl0_18 | spl0_20),
+  inference(avatar_split_clause,[],[f413,f533,f525])).
+fof(f1113,plain,(
+  $false | ~spl0_18),
+  inference(backward_subsumption_resolution,[],[f13,f526])).
+fof(f1116,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f1113])).
+fof(f1392,plain,(
+  ~v1_finset_1(esk7_0) | ~spl0_21),
+  inference(resolution,[],[f538,f28])).
+fof(f1393,plain,(
+  $false | ~spl0_21),
+  inference(forward_subsumption_resolution,[],[f1392,f2])).
+fof(f1394,plain,(
+  ~spl0_21),
+  inference(avatar_contradiction_clause,[],[f1393])).
+cnf(s48, plain, ~spl0_20 | spl0_21, inference(sat_conversion,[],[f539])).
+cnf(s52, plain, spl0_18 | spl0_20, inference(sat_conversion,[],[f544])).
+cnf(s516, plain, ~spl0_18, inference(sat_conversion,[],[f1116])).
+cnf(s807, plain, ~spl0_21, inference(sat_conversion,[],[f1394])).
+cnf(s817, plain, spl0_20, inference(rat,[],[s52,s516])).
+cnf(s818, plain, $false, inference(rat,[],[s48,s807,s817])).
+fof(f1395,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s818])).
+% SZS output end Proof for t37_simplex1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.183 s
+% Peak memory usage: 149 MB
+% Instructions burned: 986 (million)
+% ------------------------------
+% ------------------------------

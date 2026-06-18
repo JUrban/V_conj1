@@ -1,0 +1,88 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t11_matrtop3__gen_024
+% SZS output start Proof for t11_matrtop3__gen_024
+fof(f1,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t11_matrtop3__gen_024',i_0_105)).
+fof(f8,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t11_matrtop3__gen_024',i_0_65)).
+fof(f37,axiom,(
+  ~v1_xboole_0(k1_numbers)),
+  file('t11_matrtop3__gen_024',i_0_64)).
+fof(f147,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1)) )),
+  file('t11_matrtop3__gen_024',t11_matrtop3__gen_011)).
+fof(f148,plain,(
+  ( ! [X0,X1] : (t11_matrtop3__gen_011 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1))) )),
+  inference(claim_definition,[],[f147])).
+fof(f187,plain,(
+  ! [X1,X0] : (t11_matrtop3__gen_011 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1)))),
+  inference(closure,[],[f148])).
+fof(f226,plain,(
+  ! [X1,X0] : ((t11_matrtop3__gen_011 | (~v1_xboole_0(X0) & v1_xboole_0(X1))) & ((v1_xboole_0(X0) | ~v1_xboole_0(X1)) | ~t11_matrtop3__gen_011))),
+  inference(nnf_transformation,[],[f187])).
+fof(f227,plain,(
+  ! [X1,X0] : ((t11_matrtop3__gen_011 | (~v1_xboole_0(X0) & v1_xboole_0(X1))) & (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~t11_matrtop3__gen_011))),
+  inference(flattening,[],[f226])).
+fof(f228,plain,(
+  ! [X0,X1] : ((t11_matrtop3__gen_011 | (~v1_xboole_0(X1) & v1_xboole_0(X0))) & (v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t11_matrtop3__gen_011))),
+  inference(rectify,[],[f227])).
+fof(f307,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t11_matrtop3__gen_011) )),
+  inference(cnf_transformation,[],[f228])).
+fof(f309,plain,(
+  ( ! [X1] : (t11_matrtop3__gen_011 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f228])).
+fof(f613,definition,(
+  spl0_57 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_57])],[avatar_definition])).
+fof(f614,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_57),
+  inference(avatar_component_clause,[],[f613])).
+fof(f616,definition,(
+  spl0_58 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_58])],[avatar_definition])).
+fof(f617,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_58),
+  inference(avatar_component_clause,[],[f616])).
+fof(f784,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1)) )),
+  inference(global_subsumption,[],[f309,f307])).
+fof(f786,plain,(
+  v1_xboole_0(k6_numbers)),
+  inference(backward_demodulation,[],[f8,f1])).
+fof(f790,plain,(
+  spl0_57 | spl0_58),
+  inference(avatar_split_clause,[],[f784,f616,f613])).
+fof(f826,plain,(
+  $false | ~spl0_57),
+  inference(backward_subsumption_resolution,[],[f786,f614])).
+fof(f828,plain,(
+  ~spl0_57),
+  inference(avatar_contradiction_clause,[],[f826])).
+fof(f853,plain,(
+  $false | ~spl0_58),
+  inference(backward_subsumption_resolution,[],[f37,f617])).
+fof(f854,plain,(
+  ~spl0_58),
+  inference(avatar_contradiction_clause,[],[f853])).
+cnf(s304, plain, spl0_57 | spl0_58, inference(sat_conversion,[],[f790])).
+cnf(s332, plain, ~spl0_57, inference(sat_conversion,[],[f828])).
+cnf(s390, plain, ~spl0_58, inference(sat_conversion,[],[f854])).
+cnf(s418, plain, $false, inference(rat,[],[s304,s390,s332])).
+fof(f970,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s418])).
+% SZS output end Proof for t11_matrtop3__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.161 s
+% Peak memory usage: 147 MB
+% Instructions burned: 867 (million)
+% ------------------------------
+% ------------------------------

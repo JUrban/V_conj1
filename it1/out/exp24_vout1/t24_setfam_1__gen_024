@@ -1,0 +1,170 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t24_setfam_1__gen_024
+% SZS output start Proof for t24_setfam_1__gen_024
+fof(f1,axiom,(
+  o_0_0_xboole_0 = k1_xboole_0),
+  file('t24_setfam_1__gen_024',i_0_17)).
+fof(f5,axiom,(
+  ( ! [X0,X1] : (k2_setfam_1(X0,X1) = k2_setfam_1(X1,X0)) )),
+  file('t24_setfam_1__gen_024',i_0_1)).
+fof(f8,negated_conjecture,(
+  k1_setfam_1(k2_setfam_1(k1_tarski(esk12_0),esk13_0)) != k2_xboole_0(esk12_0,k1_setfam_1(esk13_0))),
+  file('t24_setfam_1__gen_024',i_0_41)).
+fof(f13,axiom,(
+  ( ! [X0,X1] : (X0 = k1_xboole_0 | X1 != k1_xboole_0 | X0 != k1_setfam_1(X1)) )),
+  file('t24_setfam_1__gen_024',i_0_6)).
+fof(f14,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = X0 | k1_xboole_0 != X1 | k1_setfam_1(X1) != X0) )),
+  inference(reorient_equations,[],[f13])).
+fof(f83,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k2_setfam_1(X2,X0) != X1) )),
+  file('t24_setfam_1__gen_024',t24_setfam_1__gen_006)).
+fof(f84,plain,(
+  ( ! [X2,X0,X1] : (t24_setfam_1__gen_006 <=> (X0 = X1 | k2_setfam_1(X2,X0) != X1)) )),
+  inference(claim_definition,[],[f83])).
+fof(f102,axiom,(
+  ( ! [X0,X1] : (k2_setfam_1(X0,k1_setfam_1(X1)) = X1 | k2_setfam_1(X0,k1_setfam_1(X1)) != X0) )),
+  file('t24_setfam_1__gen_024',t24_setfam_1__gen_015)).
+fof(f103,plain,(
+  ( ! [X0,X1] : (t24_setfam_1__gen_015 <=> (k2_setfam_1(X0,k1_setfam_1(X1)) = X1 | k2_setfam_1(X0,k1_setfam_1(X1)) != X0)) )),
+  inference(claim_definition,[],[f102])).
+fof(f133,plain,(
+  ! [X2,X1,X0] : (t24_setfam_1__gen_006 <=> (X0 = X1 | k2_setfam_1(X2,X0) != X1))),
+  inference(closure,[],[f84])).
+fof(f142,plain,(
+  ! [X1,X0] : (t24_setfam_1__gen_015 <=> (k2_setfam_1(X0,k1_setfam_1(X1)) = X1 | k2_setfam_1(X0,k1_setfam_1(X1)) != X0))),
+  inference(closure,[],[f103])).
+fof(f165,plain,(
+  ! [X2,X1,X0] : ((t24_setfam_1__gen_006 | (X0 != X1 & k2_setfam_1(X2,X0) = X1)) & ((X0 = X1 | k2_setfam_1(X2,X0) != X1) | ~t24_setfam_1__gen_006))),
+  inference(nnf_transformation,[],[f133])).
+fof(f166,plain,(
+  ! [X2,X1,X0] : ((t24_setfam_1__gen_006 | (X0 != X1 & k2_setfam_1(X2,X0) = X1)) & (X0 = X1 | k2_setfam_1(X2,X0) != X1 | ~t24_setfam_1__gen_006))),
+  inference(flattening,[],[f165])).
+fof(f167,plain,(
+  ! [X0,X1,X2] : ((t24_setfam_1__gen_006 | (X1 != X2 & k2_setfam_1(X0,X2) = X1)) & (X1 = X2 | k2_setfam_1(X0,X2) != X1 | ~t24_setfam_1__gen_006))),
+  inference(rectify,[],[f166])).
+fof(f191,plain,(
+  ! [X1,X0] : ((t24_setfam_1__gen_015 | (k2_setfam_1(X0,k1_setfam_1(X1)) != X1 & k2_setfam_1(X0,k1_setfam_1(X1)) = X0)) & ((k2_setfam_1(X0,k1_setfam_1(X1)) = X1 | k2_setfam_1(X0,k1_setfam_1(X1)) != X0) | ~t24_setfam_1__gen_015))),
+  inference(nnf_transformation,[],[f142])).
+fof(f192,plain,(
+  ! [X1,X0] : ((t24_setfam_1__gen_015 | (k2_setfam_1(X0,k1_setfam_1(X1)) != X1 & k2_setfam_1(X0,k1_setfam_1(X1)) = X0)) & (k2_setfam_1(X0,k1_setfam_1(X1)) = X1 | k2_setfam_1(X0,k1_setfam_1(X1)) != X0 | ~t24_setfam_1__gen_015))),
+  inference(flattening,[],[f191])).
+fof(f193,plain,(
+  ! [X0,X1] : ((t24_setfam_1__gen_015 | (k2_setfam_1(X1,k1_setfam_1(X0)) != X0 & k2_setfam_1(X1,k1_setfam_1(X0)) = X1)) & (k2_setfam_1(X1,k1_setfam_1(X0)) = X0 | k2_setfam_1(X1,k1_setfam_1(X0)) != X1 | ~t24_setfam_1__gen_015))),
+  inference(rectify,[],[f192])).
+fof(f237,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | k2_setfam_1(X0,X2) != X1 | ~t24_setfam_1__gen_006) )),
+  inference(cnf_transformation,[],[f167])).
+fof(f239,plain,(
+  ( ! [X2,X1] : (t24_setfam_1__gen_006 | X1 != X2) )),
+  inference(cnf_transformation,[],[f167])).
+fof(f269,plain,(
+  ( ! [X0,X1] : (k2_setfam_1(X1,k1_setfam_1(X0)) = X0 | k2_setfam_1(X1,k1_setfam_1(X0)) != X1 | ~t24_setfam_1__gen_015) )),
+  inference(cnf_transformation,[],[f193])).
+fof(f271,plain,(
+  ( ! [X0,X1] : (t24_setfam_1__gen_015 | k2_setfam_1(X1,k1_setfam_1(X0)) != X0) )),
+  inference(cnf_transformation,[],[f193])).
+fof(f309,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | k1_setfam_1(k1_xboole_0) != X0) )),
+  inference(equality_resolution,[],[f14])).
+fof(f310,plain,(
+  k1_xboole_0 = k1_setfam_1(k1_xboole_0)),
+  inference(equality_resolution,[],[f309])).
+fof(f330,plain,(
+  t24_setfam_1__gen_006),
+  inference(equality_resolution,[],[f239])).
+fof(f331,plain,(
+  ( ! [X2,X0] : (k2_setfam_1(X0,X2) = X2 | ~t24_setfam_1__gen_006) )),
+  inference(equality_resolution,[],[f237])).
+fof(f343,plain,(
+  ( ! [X0,X1] : (X0 = X1 | k2_setfam_1(X1,k1_setfam_1(X0)) != X1 | ~t24_setfam_1__gen_015) )),
+  inference(inner_rewriting,[],[f269])).
+fof(f491,definition,(
+  spl0_35 <=> t24_setfam_1__gen_015),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f495,definition,(
+  spl0_36 <=> ! [X0,X1] : (X0 = X1 | k2_setfam_1(X1,k1_setfam_1(X0)) != X1)),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f496,plain,(
+  ( ! [X0,X1] : (X0 = X1 | k2_setfam_1(X1,k1_setfam_1(X0)) != X1) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f495])).
+fof(f497,plain,(
+  ~spl0_35 | spl0_36),
+  inference(avatar_split_clause,[],[f343,f495,f491])).
+fof(f503,definition,(
+  spl0_38 <=> ! [X0,X1] : k2_setfam_1(X1,k1_setfam_1(X0)) != X0),
+  introduced(definition,[new_symbols(naming,[spl0_38])],[avatar_definition])).
+fof(f504,plain,(
+  ( ! [X0,X1] : (k2_setfam_1(X1,k1_setfam_1(X0)) != X0) ) | ~spl0_38),
+  inference(avatar_component_clause,[],[f503])).
+fof(f505,plain,(
+  spl0_38 | spl0_35),
+  inference(avatar_split_clause,[],[f271,f491,f503])).
+fof(f615,definition,(
+  spl0_63 <=> t24_setfam_1__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_63])],[avatar_definition])).
+fof(f619,definition,(
+  spl0_64 <=> ! [X2,X0] : k2_setfam_1(X0,X2) = X2),
+  introduced(definition,[new_symbols(naming,[spl0_64])],[avatar_definition])).
+fof(f620,plain,(
+  ( ! [X2,X0] : (k2_setfam_1(X0,X2) = X2) ) | ~spl0_64),
+  inference(avatar_component_clause,[],[f619])).
+fof(f621,plain,(
+  ~spl0_63 | spl0_64),
+  inference(avatar_split_clause,[],[f331,f619,f615])).
+fof(f623,plain,(
+  spl0_63),
+  inference(avatar_split_clause,[],[f330,f615])).
+fof(f692,plain,(
+  o_0_0_xboole_0 = k1_setfam_1(o_0_0_xboole_0)),
+  inference(backward_demodulation,[],[f310,f1])).
+fof(f759,plain,(
+  ( ! [X0,X1] : (k2_setfam_1(X1,X0) = X1) ) | ~spl0_64),
+  inference(backward_demodulation,[],[f5,f620])).
+fof(f770,plain,(
+  k1_setfam_1(esk13_0) != k2_xboole_0(esk12_0,k1_setfam_1(esk13_0)) | ~spl0_64),
+  inference(forward_demodulation,[],[f8,f620])).
+fof(f771,plain,(
+  ( ! [X0] : (k1_setfam_1(X0) != X0) ) | (~spl0_38 | ~spl0_64)),
+  inference(forward_demodulation,[],[f504,f620])).
+fof(f832,plain,(
+  $false | (~spl0_38 | ~spl0_64)),
+  inference(backward_subsumption_resolution,[],[f692,f771])).
+fof(f833,plain,(
+  ~spl0_38 | ~spl0_64),
+  inference(avatar_contradiction_clause,[],[f832])).
+fof(f844,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | (~spl0_36 | ~spl0_64)),
+  inference(forward_subsumption_resolution,[],[f496,f759])).
+fof(f857,plain,(
+  $false | (~spl0_36 | ~spl0_64)),
+  inference(backward_subsumption_resolution,[],[f770,f844])).
+fof(f864,plain,(
+  ~spl0_36 | ~spl0_64),
+  inference(avatar_contradiction_clause,[],[f857])).
+cnf(s67, plain, ~spl0_35 | spl0_36, inference(sat_conversion,[],[f497])).
+cnf(s71, plain, spl0_35 | spl0_38, inference(sat_conversion,[],[f505])).
+cnf(s131, plain, ~spl0_63 | spl0_64, inference(sat_conversion,[],[f621])).
+cnf(s135, plain, spl0_63, inference(sat_conversion,[],[f623])).
+cnf(s334, plain, ~spl0_38 | ~spl0_64, inference(sat_conversion,[],[f833])).
+cnf(s354, plain, ~spl0_36 | ~spl0_64, inference(sat_conversion,[],[f864])).
+cnf(s369, plain, spl0_64, inference(rat,[],[s131,s135])).
+cnf(s370, plain, ~spl0_36, inference(rat,[],[s354,s369])).
+cnf(s371, plain, ~spl0_38, inference(rat,[],[s334,s369])).
+cnf(s387, plain, spl0_35, inference(rat,[],[s71,s371])).
+cnf(s388, plain, $false, inference(rat,[],[s67,s370,s387])).
+fof(f893,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s388])).
+% SZS output end Proof for t24_setfam_1__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.160 s
+% Peak memory usage: 145 MB
+% Instructions burned: 842 (million)
+% ------------------------------
+% ------------------------------

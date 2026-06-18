@@ -1,0 +1,99 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_midsp_3__gen_024
+% SZS output start Proof for t3_midsp_3__gen_024
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t3_midsp_3__gen_024',i_0_46)).
+fof(f3,axiom,(
+  v1_xboole_0(np__0)),
+  file('t3_midsp_3__gen_024',i_0_54)).
+fof(f8,axiom,(
+  m1_subset_1(np__1,k5_numbers)),
+  file('t3_midsp_3__gen_024',i_0_61)).
+fof(f23,axiom,(
+  ~v1_xboole_0(np__1)),
+  file('t3_midsp_3__gen_024',i_0_59)).
+fof(f141,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t3_midsp_3__gen_024',t3_midsp_3__gen_004)).
+fof(f142,plain,(
+  ( ! [X0] : (t3_midsp_3__gen_004 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f141])).
+fof(f194,plain,(
+  ! [X0] : (t3_midsp_3__gen_004 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f142])).
+fof(f208,plain,(
+  ! [X0] : ((t3_midsp_3__gen_004 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & ((v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t3_midsp_3__gen_004))),
+  inference(nnf_transformation,[],[f194])).
+fof(f209,plain,(
+  ! [X0] : ((t3_midsp_3__gen_004 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t3_midsp_3__gen_004))),
+  inference(flattening,[],[f208])).
+fof(f258,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t3_midsp_3__gen_004) )),
+  inference(cnf_transformation,[],[f209])).
+fof(f260,plain,(
+  ( ! [X0] : (t3_midsp_3__gen_004 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f209])).
+fof(f627,definition,(
+  spl0_57 <=> t3_midsp_3__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_57])],[avatar_definition])).
+fof(f631,definition,(
+  spl0_58 <=> ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_58])],[avatar_definition])).
+fof(f632,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) ) | ~spl0_58),
+  inference(avatar_component_clause,[],[f631])).
+fof(f633,plain,(
+  ~spl0_57 | spl0_58),
+  inference(avatar_split_clause,[],[f258,f631,f627])).
+fof(f639,definition,(
+  spl0_60 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_60])],[avatar_definition])).
+fof(f640,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_60),
+  inference(avatar_component_clause,[],[f639])).
+fof(f641,plain,(
+  spl0_60 | spl0_57),
+  inference(avatar_split_clause,[],[f260,f627,f639])).
+fof(f737,plain,(
+  m1_subset_1(np__1,k4_ordinal1)),
+  inference(backward_demodulation,[],[f8,f1])).
+fof(f791,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0)) ) | ~spl0_58),
+  inference(forward_demodulation,[],[f632,f1])).
+fof(f2303,plain,(
+  v1_xboole_0(np__1) | ~spl0_58),
+  inference(resolution,[],[f737,f791])).
+fof(f2304,plain,(
+  $false | ~spl0_58),
+  inference(forward_subsumption_resolution,[],[f2303,f23])).
+fof(f2305,plain,(
+  ~spl0_58),
+  inference(avatar_contradiction_clause,[],[f2304])).
+fof(f2316,plain,(
+  $false | ~spl0_60),
+  inference(backward_subsumption_resolution,[],[f3,f640])).
+fof(f2322,plain,(
+  ~spl0_60),
+  inference(avatar_contradiction_clause,[],[f2316])).
+cnf(s160, plain, ~spl0_57 | spl0_58, inference(sat_conversion,[],[f633])).
+cnf(s164, plain, spl0_57 | spl0_60, inference(sat_conversion,[],[f641])).
+cnf(s1015, plain, ~spl0_58, inference(sat_conversion,[],[f2305])).
+cnf(s1018, plain, ~spl0_60, inference(sat_conversion,[],[f2322])).
+cnf(s1081, plain, spl0_57, inference(rat,[],[s164,s1018])).
+cnf(s1082, plain, $false, inference(rat,[],[s160,s1015,s1081])).
+fof(f2451,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1082])).
+% SZS output end Proof for t3_midsp_3__gen_024
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.227 s
+% Peak memory usage: 149 MB
+% Instructions burned: 1222 (million)
+% ------------------------------
+% ------------------------------
