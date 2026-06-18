@@ -1,0 +1,126 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t6_lattice3__gen_014
+% SZS output start Proof for t6_lattice3__gen_014
+fof(f1,negated_conjecture,(
+  l3_lattices(esk4_0)),
+  file('t6_lattice3__gen_014',i_0_85)).
+fof(f6,axiom,(
+  ( ! [X0] : (m1_subset_1(esk1_1(X0),X0)) )),
+  file('t6_lattice3__gen_014',i_0_41)).
+fof(f9,negated_conjecture,(
+  g3_lattices(u1_struct_0(esk4_0),u2_lattices(esk4_0),u1_lattices(esk4_0)) != g3_lattices(u1_struct_0(esk5_0),u2_lattices(esk5_0),u1_lattices(esk5_0))),
+  file('t6_lattice3__gen_014',i_0_80)).
+fof(f104,axiom,(
+  ( ! [X2,X3,X0,X1,X4] : (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) = X4 | ~m1_subset_1(X1,u1_struct_0(X0)) | ~m1_subset_1(X3,u1_struct_0(X0)) | ~l3_lattices(X0)) )),
+  file('t6_lattice3__gen_014',t6_lattice3__gen_008)).
+fof(f105,plain,(
+  ( ! [X2,X3,X0,X1,X4] : (t6_lattice3__gen_008 <=> (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) = X4 | ~m1_subset_1(X1,u1_struct_0(X0)) | ~m1_subset_1(X3,u1_struct_0(X0)) | ~l3_lattices(X0))) )),
+  inference(claim_definition,[],[f104])).
+fof(f125,plain,(
+  ! [X4,X3,X2,X1,X0] : (t6_lattice3__gen_008 <=> (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) = X4 | ~m1_subset_1(X1,u1_struct_0(X0)) | ~m1_subset_1(X3,u1_struct_0(X0)) | ~l3_lattices(X0)))),
+  inference(closure,[],[f105])).
+fof(f152,plain,(
+  ! [X4,X3,X2,X1,X0] : ((t6_lattice3__gen_008 | (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) != X4 & m1_subset_1(X1,u1_struct_0(X0)) & m1_subset_1(X3,u1_struct_0(X0)) & l3_lattices(X0))) & ((k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) = X4 | ~m1_subset_1(X1,u1_struct_0(X0)) | ~m1_subset_1(X3,u1_struct_0(X0)) | ~l3_lattices(X0)) | ~t6_lattice3__gen_008))),
+  inference(nnf_transformation,[],[f125])).
+fof(f153,plain,(
+  ! [X4,X3,X2,X1,X0] : ((t6_lattice3__gen_008 | (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) != X4 & m1_subset_1(X1,u1_struct_0(X0)) & m1_subset_1(X3,u1_struct_0(X0)) & l3_lattices(X0))) & (k2_tarski(k2_tarski(u1_lattices(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),X3)) = X4 | ~m1_subset_1(X1,u1_struct_0(X0)) | ~m1_subset_1(X3,u1_struct_0(X0)) | ~l3_lattices(X0) | ~t6_lattice3__gen_008))),
+  inference(flattening,[],[f152])).
+fof(f154,plain,(
+  ! [X0,X1,X2,X3,X4] : ((t6_lattice3__gen_008 | (k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) != X0 & m1_subset_1(X3,u1_struct_0(X4)) & m1_subset_1(X1,u1_struct_0(X4)) & l3_lattices(X4))) & (k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) = X0 | ~m1_subset_1(X3,u1_struct_0(X4)) | ~m1_subset_1(X1,u1_struct_0(X4)) | ~l3_lattices(X4) | ~t6_lattice3__gen_008))),
+  inference(rectify,[],[f153])).
+fof(f208,plain,(
+  ( ! [X2,X3,X0,X1,X4] : (k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) = X0 | ~m1_subset_1(X3,u1_struct_0(X4)) | ~m1_subset_1(X1,u1_struct_0(X4)) | ~l3_lattices(X4) | ~t6_lattice3__gen_008) )),
+  inference(cnf_transformation,[],[f154])).
+fof(f212,plain,(
+  ( ! [X2,X3,X0,X1,X4] : (t6_lattice3__gen_008 | k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) != X0) )),
+  inference(cnf_transformation,[],[f154])).
+fof(f256,plain,(
+  t6_lattice3__gen_008),
+  inference(equality_resolution,[],[f212])).
+fof(f391,definition,(
+  spl0_30 <=> t6_lattice3__gen_008),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f395,definition,(
+  spl0_31 <=> ! [X4,X0,X3,X2,X1] : (k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) = X0 | ~l3_lattices(X4) | ~m1_subset_1(X1,u1_struct_0(X4)) | ~m1_subset_1(X3,u1_struct_0(X4)))),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f396,plain,(
+  ( ! [X2,X3,X0,X1,X4] : (k2_tarski(k2_tarski(u1_lattices(X4),k1_tarski(X3)),k2_tarski(k2_tarski(X3,X2),X1)) = X0 | ~l3_lattices(X4) | ~m1_subset_1(X1,u1_struct_0(X4)) | ~m1_subset_1(X3,u1_struct_0(X4))) ) | ~spl0_31),
+  inference(avatar_component_clause,[],[f395])).
+fof(f397,plain,(
+  ~spl0_30 | spl0_31),
+  inference(avatar_split_clause,[],[f208,f395,f391])).
+fof(f401,plain,(
+  spl0_30),
+  inference(avatar_split_clause,[],[f256,f391])).
+fof(f939,definition,(
+  spl0_61 <=> ! [X3] : ~l3_lattices(X3)),
+  introduced(definition,[new_symbols(naming,[spl0_61])],[avatar_definition])).
+fof(f940,plain,(
+  ( ! [X3] : (~l3_lattices(X3)) ) | ~spl0_61),
+  inference(avatar_component_clause,[],[f939])).
+fof(f952,definition,(
+  spl0_64 <=> ! [X5,X0] : X0 = X5),
+  introduced(definition,[new_symbols(naming,[spl0_64])],[avatar_definition])).
+fof(f953,plain,(
+  ( ! [X0,X5] : (X0 = X5) ) | ~spl0_64),
+  inference(avatar_component_clause,[],[f952])).
+fof(f957,plain,(
+  $false | ~spl0_61),
+  inference(backward_subsumption_resolution,[],[f1,f940])).
+fof(f959,plain,(
+  ~spl0_61),
+  inference(avatar_contradiction_clause,[],[f957])).
+fof(f963,plain,(
+  $false | ~spl0_64),
+  inference(backward_subsumption_resolution,[],[f9,f953])).
+fof(f964,plain,(
+  ~spl0_64),
+  inference(avatar_contradiction_clause,[],[f963])).
+fof(f991,plain,(
+  ( ! [X2,X0,X1,X4,X5] : (X0 = X5 | ~l3_lattices(X1) | ~m1_subset_1(X4,u1_struct_0(X1)) | ~m1_subset_1(X2,u1_struct_0(X1)) | ~l3_lattices(X1) | ~m1_subset_1(X4,u1_struct_0(X1)) | ~m1_subset_1(X2,u1_struct_0(X1))) ) | ~spl0_31),
+  inference(superposition,[],[f396,f396])).
+fof(f992,plain,(
+  ( ! [X2,X0,X1,X4,X5] : (X0 = X5 | ~l3_lattices(X1) | ~m1_subset_1(X4,u1_struct_0(X1)) | ~m1_subset_1(X2,u1_struct_0(X1))) ) | ~spl0_31),
+  inference(duplicate_literal_removal,[],[f991])).
+fof(f993,plain,(
+  ( ! [X2,X0,X1,X5] : (X0 = X5 | ~l3_lattices(X1) | ~m1_subset_1(X2,u1_struct_0(X1))) ) | ~spl0_31),
+  inference(condensation,[],[f992])).
+fof(f996,definition,(
+  spl0_65 <=> ! [X2,X1] : (~l3_lattices(X1) | ~m1_subset_1(X2,u1_struct_0(X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_65])],[avatar_definition])).
+fof(f997,plain,(
+  ( ! [X2,X1] : (~m1_subset_1(X2,u1_struct_0(X1)) | ~l3_lattices(X1)) ) | ~spl0_65),
+  inference(avatar_component_clause,[],[f996])).
+fof(f998,plain,(
+  spl0_65 | spl0_64 | ~spl0_31),
+  inference(avatar_split_clause,[],[f993,f395,f952,f996])).
+fof(f1201,plain,(
+  ( ! [X0] : (~l3_lattices(X0)) ) | ~spl0_65),
+  inference(resolution,[],[f6,f997])).
+fof(f1202,plain,(
+  spl0_61 | ~spl0_65),
+  inference(avatar_split_clause,[],[f1201,f996,f939])).
+cnf(s82, plain, ~spl0_30 | spl0_31, inference(sat_conversion,[],[f397])).
+cnf(s90, plain, spl0_30, inference(sat_conversion,[],[f401])).
+cnf(s484, plain, ~spl0_61, inference(sat_conversion,[],[f959])).
+cnf(s488, plain, ~spl0_64, inference(sat_conversion,[],[f964])).
+cnf(s525, plain, ~spl0_31 | spl0_64 | spl0_65, inference(sat_conversion,[],[f998])).
+cnf(s557, plain, spl0_61 | ~spl0_65, inference(sat_conversion,[],[f1202])).
+cnf(s560, plain, ~spl0_65, inference(rat,[],[s557,s484])).
+cnf(s561, plain, ~spl0_31, inference(rat,[],[s525,s488,s560])).
+cnf(s562, plain, $false, inference(rat,[],[s82,s561,s90])).
+fof(f1203,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s562])).
+% SZS output end Proof for t6_lattice3__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.190 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1071 (million)
+% ------------------------------
+% ------------------------------

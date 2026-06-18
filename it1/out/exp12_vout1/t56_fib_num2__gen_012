@@ -1,0 +1,177 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t56_fib_num2__gen_012
+% SZS output start Proof for t56_fib_num2__gen_012
+fof(f6,axiom,(
+  k1_pre_ff(np__2) = np__1),
+  file('t56_fib_num2__gen_012',i_0_127)).
+fof(f21,axiom,(
+  k2_xcmplx_0(np__2,np__1) = np__3),
+  file('t56_fib_num2__gen_012',i_0_92)).
+fof(f22,plain,(
+  np__3 = k2_xcmplx_0(np__2,np__1)),
+  inference(reorient_equations,[],[f21])).
+fof(f29,axiom,(
+  k3_xcmplx_0(np__2,np__2) = np__4),
+  file('t56_fib_num2__gen_012',i_0_96)).
+fof(f30,plain,(
+  np__4 = k3_xcmplx_0(np__2,np__2)),
+  inference(reorient_equations,[],[f29])).
+fof(f53,axiom,(
+  ( ! [X0,X1] : (k2_xboole_0(k1_tarski(X0),k1_tarski(X1)) = k2_xboole_0(k1_tarski(X1),k1_tarski(X0))) )),
+  file('t56_fib_num2__gen_012',i_0_10)).
+fof(f66,negated_conjecture,(
+  k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__1))),k1_tarski(k1_tarski(np__1)))),k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__3))),k1_tarski(k1_tarski(np__1))))) != k5_fib_num2(np__4)),
+  file('t56_fib_num2__gen_012',i_0_138)).
+fof(f98,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X2 != k3_xboole_0(X1,X3) | ~r2_hidden(X0,X2)) )),
+  file('t56_fib_num2__gen_012',i_0_50)).
+fof(f99,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k3_xboole_0(X1,X3) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f98])).
+fof(f101,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | X3 != k2_xboole_0(k1_tarski(X2),k1_tarski(X1)) | ~r2_hidden(X0,X3)) )),
+  file('t56_fib_num2__gen_012',i_0_39)).
+fof(f102,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | k2_xboole_0(k1_tarski(X2),k1_tarski(X1)) != X3 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f101])).
+fof(f107,axiom,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,esk7_2(X0,X1))) )),
+  file('t56_fib_num2__gen_012',i_0_132)).
+fof(f139,axiom,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_enumset1(X3,X4,X5,X2)) )),
+  file('t56_fib_num2__gen_012',i_0_26)).
+fof(f140,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | k2_enumset1(X3,X4,X5,X2) != X1) )),
+  inference(reorient_equations,[],[f139])).
+fof(f187,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,k3_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) )),
+  file('t56_fib_num2__gen_012',t56_fib_num2__gen_005)).
+fof(f188,plain,(
+  ( ! [X2,X0,X1] : (t56_fib_num2__gen_005 <=> (r2_hidden(X0,k3_xboole_0(X1,X2)) | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f187])).
+fof(f209,plain,(
+  ! [X2,X1,X0] : (t56_fib_num2__gen_005 <=> (r2_hidden(X0,k3_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)))),
+  inference(closure,[],[f188])).
+fof(f230,plain,(
+  ! [X2,X1,X0] : ((t56_fib_num2__gen_005 | (~r2_hidden(X0,k3_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & ((r2_hidden(X0,k3_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) | ~t56_fib_num2__gen_005))),
+  inference(nnf_transformation,[],[f209])).
+fof(f231,plain,(
+  ! [X2,X1,X0] : ((t56_fib_num2__gen_005 | (~r2_hidden(X0,k3_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & (r2_hidden(X0,k3_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~t56_fib_num2__gen_005))),
+  inference(flattening,[],[f230])).
+fof(f232,plain,(
+  ! [X0,X1,X2] : ((t56_fib_num2__gen_005 | (~r2_hidden(X2,k3_xboole_0(X1,X0)) & r2_hidden(X2,X0))) & (r2_hidden(X2,k3_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t56_fib_num2__gen_005))),
+  inference(rectify,[],[f231])).
+fof(f263,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k3_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t56_fib_num2__gen_005) )),
+  inference(cnf_transformation,[],[f232])).
+fof(f264,plain,(
+  ( ! [X2,X0] : (t56_fib_num2__gen_005 | r2_hidden(X2,X0)) )),
+  inference(cnf_transformation,[],[f232])).
+fof(f296,plain,(
+  ( ! [X3,X0,X1] : (~r2_hidden(X0,k3_xboole_0(X1,X3)) | r2_hidden(X0,X1)) )),
+  inference(equality_resolution,[],[f99])).
+fof(f297,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,k2_xboole_0(k1_tarski(X2),k1_tarski(X1))) | X0 = X2 | X0 = X1) )),
+  inference(equality_resolution,[],[f102])).
+fof(f303,plain,(
+  ( ! [X2,X3,X1,X4,X5] : (r2_hidden(X2,X1) | k2_enumset1(X3,X4,X5,X2) != X1) )),
+  inference(equality_resolution,[],[f140])).
+fof(f304,plain,(
+  ( ! [X2,X3,X4,X5] : (r2_hidden(X2,k2_enumset1(X3,X4,X5,X2))) )),
+  inference(equality_resolution,[],[f303])).
+fof(f358,definition,(
+  spl0_10 <=> ! [X2,X1] : r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f359,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1)) ) | ~spl0_10),
+  inference(avatar_component_clause,[],[f358])).
+fof(f426,definition,(
+  spl0_26 <=> t56_fib_num2__gen_005),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f430,definition,(
+  spl0_27 <=> ! [X2,X0,X1] : (r2_hidden(X2,k3_xboole_0(X1,X0)) | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_27])],[avatar_definition])).
+fof(f431,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k3_xboole_0(X1,X0)) | ~r2_hidden(X2,X0)) ) | ~spl0_27),
+  inference(avatar_component_clause,[],[f430])).
+fof(f432,plain,(
+  ~spl0_26 | spl0_27),
+  inference(avatar_split_clause,[],[f263,f430,f426])).
+fof(f433,plain,(
+  spl0_10 | spl0_26),
+  inference(avatar_split_clause,[],[f264,f426,f358])).
+fof(f523,plain,(
+  k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__1))),k1_tarski(k1_tarski(np__1)))),k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__3))),k1_tarski(k1_tarski(np__1))))) != k5_fib_num2(k3_xcmplx_0(np__2,np__2))),
+  inference(backward_demodulation,[],[f66,f30])).
+fof(f532,plain,(
+  np__3 = k2_xcmplx_0(np__2,k1_pre_ff(np__2))),
+  inference(backward_demodulation,[],[f22,f6])).
+fof(f553,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__1))),k1_tarski(k1_tarski(np__1)))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(np__1)),k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__3))))))),
+  inference(forward_demodulation,[],[f523,f53])).
+fof(f564,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__1))),k1_tarski(k1_tarski(np__1)))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(np__1)),k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(k2_xcmplx_0(np__2,k1_pre_ff(np__2))))))))),
+  inference(forward_demodulation,[],[f553,f532])).
+fof(f571,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(np__1),k1_tarski(np__1))),k1_tarski(k1_tarski(np__1)))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(np__1)),k1_tarski(k2_xboole_0(k1_tarski(k2_xcmplx_0(np__2,k1_pre_ff(np__2))),k1_tarski(np__1))))))),
+  inference(forward_demodulation,[],[f564,f53])).
+fof(f573,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(k1_pre_ff(np__2)),k1_tarski(k1_pre_ff(np__2)))),k1_tarski(k1_tarski(k1_pre_ff(np__2))))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(k1_pre_ff(np__2))),k1_tarski(k2_xboole_0(k1_tarski(k2_xcmplx_0(np__2,k1_pre_ff(np__2))),k1_tarski(k1_pre_ff(np__2)))))))),
+  inference(forward_demodulation,[],[f571,f6])).
+fof(f575,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k2_xboole_0(k1_tarski(k1_pre_ff(np__2)),k1_tarski(k1_pre_ff(np__2)))),k1_tarski(k1_tarski(k1_pre_ff(np__2))))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(k1_pre_ff(np__2))),k1_tarski(k2_xboole_0(k1_tarski(k1_pre_ff(np__2)),k1_tarski(k2_xcmplx_0(np__2,k1_pre_ff(np__2))))))))),
+  inference(forward_demodulation,[],[f573,f53])).
+fof(f577,plain,(
+  k5_fib_num2(k3_xcmplx_0(np__2,np__2)) != k7_finseq_1(k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(k1_pre_ff(np__2))),k1_tarski(k2_xboole_0(k1_tarski(k1_pre_ff(np__2)),k1_tarski(k1_pre_ff(np__2)))))),k1_tarski(k2_xboole_0(k1_tarski(k1_tarski(k1_pre_ff(np__2))),k1_tarski(k2_xboole_0(k1_tarski(k1_pre_ff(np__2)),k1_tarski(k2_xcmplx_0(np__2,k1_pre_ff(np__2))))))))),
+  inference(forward_demodulation,[],[f575,f53])).
+fof(f592,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X2,esk7_2(X0,X1))) ) | ~spl0_10),
+  inference(backward_subsumption_resolution,[],[f107,f359])).
+fof(f652,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,esk7_2(X0,X1))) ) | ~spl0_10),
+  inference(forward_subsumption_resolution,[],[f592,f359])).
+fof(f688,plain,(
+  $false | ~spl0_10),
+  inference(forward_subsumption_resolution,[],[f652,f359])).
+fof(f689,plain,(
+  ~spl0_10),
+  inference(avatar_contradiction_clause,[],[f688])).
+fof(f798,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X2) | ~r2_hidden(X0,X1)) ) | ~spl0_27),
+  inference(resolution,[],[f431,f296])).
+fof(f807,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | ~r2_hidden(X0,X3)) ) | ~spl0_27),
+  inference(resolution,[],[f297,f798])).
+fof(f810,plain,(
+  ( ! [X2,X3,X0] : (~r2_hidden(X0,X3) | X0 = X2) ) | ~spl0_27),
+  inference(condensation,[],[f807])).
+fof(f818,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_27),
+  inference(resolution,[],[f810,f304])).
+fof(f821,plain,(
+  $false | ~spl0_27),
+  inference(backward_subsumption_resolution,[],[f577,f818])).
+fof(f831,plain,(
+  ~spl0_27),
+  inference(avatar_contradiction_clause,[],[f821])).
+cnf(s48, plain, ~spl0_26 | spl0_27, inference(sat_conversion,[],[f432])).
+cnf(s50, plain, spl0_10 | spl0_26, inference(sat_conversion,[],[f433])).
+cnf(s297, plain, ~spl0_10, inference(sat_conversion,[],[f689])).
+cnf(s478, plain, ~spl0_27, inference(sat_conversion,[],[f831])).
+cnf(s486, plain, spl0_26, inference(rat,[],[s50,s297])).
+cnf(s487, plain, $false, inference(rat,[],[s48,s478,s486])).
+fof(f834,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s487])).
+% SZS output end Proof for t56_fib_num2__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.201 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1000 (million)
+% ------------------------------
+% ------------------------------

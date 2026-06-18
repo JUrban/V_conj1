@@ -1,0 +1,106 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t19_waybel_1__gen_003
+% SZS output start Proof for t19_waybel_1__gen_003
+fof(f2,axiom,(
+  v1_xboole_0(o_0_0_xboole_0)),
+  file('t19_waybel_1__gen_003',i_0_29)).
+fof(f5,negated_conjecture,(
+  l1_orders_2(esk6_0)),
+  file('t19_waybel_1__gen_003',i_0_73)).
+fof(f27,negated_conjecture,(
+  ~v2_struct_0(esk6_0)),
+  file('t19_waybel_1__gen_003',i_0_77)).
+fof(f31,axiom,(
+  ( ! [X0] : (l1_struct_0(X0) | ~l1_orders_2(X0)) )),
+  file('t19_waybel_1__gen_003',i_0_28)).
+fof(f33,axiom,(
+  ( ! [X0] : (v2_struct_0(X0) | ~l1_struct_0(X0) | ~v1_xboole_0(u1_struct_0(X0))) )),
+  file('t19_waybel_1__gen_003',i_0_34)).
+fof(f74,axiom,(
+  ( ! [X2,X3,X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X3)) )),
+  file('t19_waybel_1__gen_003',t19_waybel_1__gen_002)).
+fof(f75,plain,(
+  ( ! [X2,X3,X0,X1] : (t19_waybel_1__gen_002 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X3))) )),
+  inference(claim_definition,[],[f74])).
+fof(f79,plain,(
+  ! [X3,X2,X1,X0] : (t19_waybel_1__gen_002 <=> (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X3)))),
+  inference(closure,[],[f75])).
+fof(f84,plain,(
+  ! [X3,X2,X1,X0] : ((t19_waybel_1__gen_002 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2) & v1_xboole_0(X3))) & ((v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X3)) | ~t19_waybel_1__gen_002))),
+  inference(nnf_transformation,[],[f79])).
+fof(f85,plain,(
+  ! [X3,X2,X1,X0] : ((t19_waybel_1__gen_002 | (~v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2) & v1_xboole_0(X3))) & (v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X3) | ~t19_waybel_1__gen_002))),
+  inference(flattening,[],[f84])).
+fof(f86,plain,(
+  ! [X0,X1,X2,X3] : ((t19_waybel_1__gen_002 | (~v1_xboole_0(X3) & v1_xboole_0(X2) & v1_xboole_0(X1) & v1_xboole_0(X0))) & (v1_xboole_0(X3) | ~v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t19_waybel_1__gen_002))),
+  inference(rectify,[],[f85])).
+fof(f95,plain,(
+  ( ! [X2,X3,X0,X1] : (v1_xboole_0(X3) | ~v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t19_waybel_1__gen_002) )),
+  inference(cnf_transformation,[],[f86])).
+fof(f99,plain,(
+  ( ! [X3] : (t19_waybel_1__gen_002 | ~v1_xboole_0(X3)) )),
+  inference(cnf_transformation,[],[f86])).
+fof(f106,plain,(
+  ( ! [X3,X0,X1] : (v1_xboole_0(X3) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t19_waybel_1__gen_002) )),
+  inference(condensation,[],[f95])).
+fof(f107,plain,(
+  ( ! [X3,X0] : (v1_xboole_0(X3) | ~v1_xboole_0(X0) | ~t19_waybel_1__gen_002) )),
+  inference(condensation,[],[f106])).
+fof(f109,definition,(
+  spl0_1 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f110,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_1),
+  inference(avatar_component_clause,[],[f109])).
+fof(f119,definition,(
+  spl0_3 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f120,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f119])).
+fof(f140,plain,(
+  ( ! [X2,X0] : (v1_xboole_0(X0) | ~v1_xboole_0(X2)) )),
+  inference(global_subsumption,[],[f99,f107])).
+fof(f142,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f140,f109,f119])).
+fof(f151,plain,(
+  $false | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f2,f120])).
+fof(f152,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f151])).
+fof(f154,plain,(
+  ( ! [X0] : (v2_struct_0(X0) | ~l1_struct_0(X0)) ) | ~spl0_1),
+  inference(backward_subsumption_resolution,[],[f33,f110])).
+fof(f175,plain,(
+  ( ! [X0] : (v2_struct_0(X0) | ~l1_orders_2(X0)) ) | ~spl0_1),
+  inference(global_subsumption,[],[f154,f31])).
+fof(f194,plain,(
+  ~l1_orders_2(esk6_0) | ~spl0_1),
+  inference(resolution,[],[f175,f27])).
+fof(f198,plain,(
+  $false | ~spl0_1),
+  inference(forward_subsumption_resolution,[],[f194,f5])).
+fof(f199,plain,(
+  ~spl0_1),
+  inference(avatar_contradiction_clause,[],[f198])).
+cnf(s99, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f142])).
+cnf(s103, plain, ~spl0_3, inference(sat_conversion,[],[f152])).
+cnf(s124, plain, ~spl0_1, inference(sat_conversion,[],[f199])).
+cnf(s125, plain, $false, inference(rat,[],[s99,s103,s124])).
+fof(f200,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s125])).
+% SZS output end Proof for t19_waybel_1__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.186 s
+% Peak memory usage: 146 MB
+% Instructions burned: 896 (million)
+% ------------------------------
+% ------------------------------

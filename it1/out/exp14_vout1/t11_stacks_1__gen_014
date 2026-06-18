@@ -1,0 +1,115 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t11_stacks_1__gen_014
+% SZS output start Proof for t11_stacks_1__gen_014
+fof(f3,negated_conjecture,(
+  ~v1_xboole_0(esk5_0)),
+  file('t11_stacks_1__gen_014',i_0_57)).
+fof(f4,negated_conjecture,(
+  k9_stacks_1(k8_stacks_1(esk5_0),esk6_0) != esk6_0),
+  file('t11_stacks_1__gen_014',i_0_55)).
+fof(f5,plain,(
+  esk6_0 != k9_stacks_1(k8_stacks_1(esk5_0),esk6_0)),
+  inference(reorient_equations,[],[f4])).
+fof(f118,axiom,(
+  ( ! [X2,X0,X1] : (k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X2 != X1) )),
+  file('t11_stacks_1__gen_014',t11_stacks_1__gen_006)).
+fof(f119,plain,(
+  ( ! [X2,X0,X1] : (k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X1 != X2) )),
+  inference(reorient_equations,[],[f118])).
+fof(f120,plain,(
+  ( ! [X2,X0,X1] : (t11_stacks_1__gen_006 <=> (k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X2 != X1)) )),
+  inference(claim_definition,[],[f119])).
+fof(f144,plain,(
+  ! [X2,X1,X0] : (t11_stacks_1__gen_006 <=> (k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X2 != X1))),
+  inference(closure,[],[f120])).
+fof(f168,plain,(
+  ! [X2,X1,X0] : ((t11_stacks_1__gen_006 | (k3_finseq_2(u1_struct_0(X0)) != X1 & ~v1_xboole_0(X0) & X1 = X2)) & ((k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X2 != X1) | ~t11_stacks_1__gen_006))),
+  inference(nnf_transformation,[],[f144])).
+fof(f169,plain,(
+  ! [X2,X1,X0] : ((t11_stacks_1__gen_006 | (k3_finseq_2(u1_struct_0(X0)) != X1 & ~v1_xboole_0(X0) & X1 = X2)) & (k3_finseq_2(u1_struct_0(X0)) = X1 | v1_xboole_0(X0) | X2 != X1 | ~t11_stacks_1__gen_006))),
+  inference(flattening,[],[f168])).
+fof(f170,plain,(
+  ! [X0,X1,X2] : ((t11_stacks_1__gen_006 | (k3_finseq_2(u1_struct_0(X2)) != X1 & ~v1_xboole_0(X2) & X0 = X1)) & (k3_finseq_2(u1_struct_0(X2)) = X1 | v1_xboole_0(X2) | X0 != X1 | ~t11_stacks_1__gen_006))),
+  inference(rectify,[],[f169])).
+fof(f210,plain,(
+  ( ! [X2,X0,X1] : (k3_finseq_2(u1_struct_0(X2)) = X1 | v1_xboole_0(X2) | X0 != X1 | ~t11_stacks_1__gen_006) )),
+  inference(cnf_transformation,[],[f170])).
+fof(f213,plain,(
+  ( ! [X2,X1] : (t11_stacks_1__gen_006 | k3_finseq_2(u1_struct_0(X2)) != X1) )),
+  inference(cnf_transformation,[],[f170])).
+fof(f258,plain,(
+  t11_stacks_1__gen_006),
+  inference(equality_resolution,[],[f213])).
+fof(f259,plain,(
+  ( ! [X2,X1] : (k3_finseq_2(u1_struct_0(X2)) = X1 | v1_xboole_0(X2) | ~t11_stacks_1__gen_006) )),
+  inference(equality_resolution,[],[f210])).
+fof(f318,definition,(
+  spl0_13 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f319,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f318])).
+fof(f397,definition,(
+  spl0_30 <=> ! [X0,X1] : X0 = X1),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f398,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f397])).
+fof(f403,definition,(
+  spl0_31 <=> t11_stacks_1__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f407,definition,(
+  spl0_32 <=> ! [X2,X1] : (k3_finseq_2(u1_struct_0(X2)) = X1 | v1_xboole_0(X2))),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f408,plain,(
+  ( ! [X2,X1] : (k3_finseq_2(u1_struct_0(X2)) = X1 | v1_xboole_0(X2)) ) | ~spl0_32),
+  inference(avatar_component_clause,[],[f407])).
+fof(f409,plain,(
+  ~spl0_31 | spl0_32),
+  inference(avatar_split_clause,[],[f259,f407,f403])).
+fof(f412,plain,(
+  spl0_31),
+  inference(avatar_split_clause,[],[f258,f403])).
+fof(f568,plain,(
+  $false | ~spl0_30),
+  inference(backward_subsumption_resolution,[],[f5,f398])).
+fof(f580,plain,(
+  ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f568])).
+fof(f618,plain,(
+  $false | ~spl0_13),
+  inference(backward_subsumption_resolution,[],[f3,f319])).
+fof(f619,plain,(
+  ~spl0_13),
+  inference(avatar_contradiction_clause,[],[f618])).
+fof(f638,plain,(
+  ( ! [X2,X0,X1] : (X0 = X2 | v1_xboole_0(X1) | v1_xboole_0(X1)) ) | ~spl0_32),
+  inference(superposition,[],[f408,f408])).
+fof(f639,plain,(
+  ( ! [X2,X0,X1] : (X0 = X2 | v1_xboole_0(X1)) ) | ~spl0_32),
+  inference(duplicate_literal_removal,[],[f638])).
+fof(f640,plain,(
+  spl0_13 | spl0_30 | ~spl0_32),
+  inference(avatar_split_clause,[],[f639,f407,f397,f318])).
+cnf(s70, plain, ~spl0_31 | spl0_32, inference(sat_conversion,[],[f409])).
+cnf(s76, plain, spl0_31, inference(sat_conversion,[],[f412])).
+cnf(s241, plain, ~spl0_30, inference(sat_conversion,[],[f580])).
+cnf(s291, plain, ~spl0_13, inference(sat_conversion,[],[f619])).
+cnf(s325, plain, spl0_13 | spl0_30 | ~spl0_32, inference(sat_conversion,[],[f640])).
+cnf(s329, plain, ~spl0_32, inference(rat,[],[s325,s291,s241])).
+cnf(s331, plain, $false, inference(rat,[],[s70,s329,s76])).
+fof(f641,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s331])).
+% SZS output end Proof for t11_stacks_1__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.169 s
+% Peak memory usage: 147 MB
+% Instructions burned: 947 (million)
+% ------------------------------
+% ------------------------------

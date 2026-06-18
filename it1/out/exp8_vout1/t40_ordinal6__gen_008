@@ -1,0 +1,122 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t40_ordinal6__gen_008
+% SZS output start Proof for t40_ordinal6__gen_008
+fof(f16,negated_conjecture,(
+  ~r1_tarski(k3_ordinal6(esk8_0),k3_ordinal6(esk9_0))),
+  file('t40_ordinal6__gen_008',i_0_58)).
+fof(f37,axiom,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | r2_hidden(esk1_2(X0,X1),X0)) )),
+  file('t40_ordinal6__gen_008',i_0_7)).
+fof(f45,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 != k4_xboole_0(X1,X2) | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  file('t40_ordinal6__gen_008',i_0_14)).
+fof(f46,plain,(
+  ( ! [X2,X3,X0,X1] : (k4_xboole_0(X1,X2) != X0 | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  inference(reorient_equations,[],[f45])).
+fof(f59,axiom,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,esk7_2(X0,X1))) )),
+  file('t40_ordinal6__gen_008',i_0_48)).
+fof(f86,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) )),
+  file('t40_ordinal6__gen_008',t40_ordinal6__gen_007)).
+fof(f87,plain,(
+  ( ! [X2,X0,X1] : (t40_ordinal6__gen_007 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f86])).
+fof(f96,plain,(
+  ! [X2,X1,X0] : (t40_ordinal6__gen_007 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)))),
+  inference(closure,[],[f87])).
+fof(f116,plain,(
+  ! [X2,X1,X0] : ((t40_ordinal6__gen_007 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & ((r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) | ~t40_ordinal6__gen_007))),
+  inference(nnf_transformation,[],[f96])).
+fof(f117,plain,(
+  ! [X2,X1,X0] : ((t40_ordinal6__gen_007 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~t40_ordinal6__gen_007))),
+  inference(flattening,[],[f116])).
+fof(f118,plain,(
+  ! [X0,X1,X2] : ((t40_ordinal6__gen_007 | (~r2_hidden(X2,k4_xboole_0(X1,X0)) & r2_hidden(X2,X0))) & (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t40_ordinal6__gen_007))),
+  inference(rectify,[],[f117])).
+fof(f141,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t40_ordinal6__gen_007) )),
+  inference(cnf_transformation,[],[f118])).
+fof(f142,plain,(
+  ( ! [X2,X0] : (t40_ordinal6__gen_007 | r2_hidden(X2,X0)) )),
+  inference(cnf_transformation,[],[f118])).
+fof(f148,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2)) | ~r2_hidden(X3,X2)) )),
+  inference(equality_resolution,[],[f46])).
+fof(f164,definition,(
+  spl0_4 <=> t40_ordinal6__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f168,definition,(
+  spl0_5 <=> ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f169,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0)) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f168])).
+fof(f170,plain,(
+  ~spl0_4 | spl0_5),
+  inference(avatar_split_clause,[],[f141,f168,f164])).
+fof(f172,definition,(
+  spl0_6 <=> ! [X2,X0] : r2_hidden(X2,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f173,plain,(
+  ( ! [X2,X0] : (r2_hidden(X2,X0)) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f172])).
+fof(f174,plain,(
+  spl0_6 | spl0_4),
+  inference(avatar_split_clause,[],[f142,f164,f172])).
+fof(f231,definition,(
+  spl0_19 <=> ! [X2,X1] : r1_tarski(X1,X2)),
+  introduced(definition,[new_symbols(naming,[spl0_19])],[avatar_definition])).
+fof(f232,plain,(
+  ( ! [X2,X1] : (r1_tarski(X1,X2)) ) | ~spl0_19),
+  inference(avatar_component_clause,[],[f231])).
+fof(f255,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_5),
+  inference(forward_subsumption_resolution,[],[f169,f148])).
+fof(f267,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1)) ) | ~spl0_5),
+  inference(backward_subsumption_resolution,[],[f37,f255])).
+fof(f279,plain,(
+  spl0_19 | ~spl0_5),
+  inference(avatar_split_clause,[],[f267,f168,f231])).
+fof(f294,plain,(
+  $false | ~spl0_19),
+  inference(backward_subsumption_resolution,[],[f16,f232])).
+fof(f295,plain,(
+  ~spl0_19),
+  inference(avatar_contradiction_clause,[],[f294])).
+fof(f313,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X2,esk7_2(X0,X1))) ) | ~spl0_6),
+  inference(backward_subsumption_resolution,[],[f59,f173])).
+fof(f335,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,esk7_2(X0,X1))) ) | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f313,f173])).
+fof(f343,plain,(
+  $false | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f335,f173])).
+fof(f344,plain,(
+  ~spl0_6),
+  inference(avatar_contradiction_clause,[],[f343])).
+cnf(s6, plain, ~spl0_4 | spl0_5, inference(sat_conversion,[],[f170])).
+cnf(s8, plain, spl0_4 | spl0_6, inference(sat_conversion,[],[f174])).
+cnf(s130, plain, ~spl0_5 | spl0_19, inference(sat_conversion,[],[f279])).
+cnf(s147, plain, ~spl0_19, inference(sat_conversion,[],[f295])).
+cnf(s190, plain, ~spl0_6, inference(sat_conversion,[],[f344])).
+cnf(s195, plain, ~spl0_5, inference(rat,[],[s130,s147])).
+cnf(s198, plain, spl0_4, inference(rat,[],[s8,s190])).
+cnf(s199, plain, $false, inference(rat,[],[s6,s195,s198])).
+fof(f345,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s199])).
+% SZS output end Proof for t40_ordinal6__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.156 s
+% Peak memory usage: 145 MB
+% Instructions burned: 827 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,91 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t178_xxreal_1__gen_012
+% SZS output start Proof for t178_xxreal_1__gen_012
+fof(f2,negated_conjecture,(
+  v1_xxreal_0(esk2_0)),
+  file('t178_xxreal_1__gen_012',i_0_21)).
+fof(f5,negated_conjecture,(
+  r1_xxreal_0(esk2_0,esk3_0)),
+  file('t178_xxreal_1__gen_012',i_0_18)).
+fof(f10,negated_conjecture,(
+  ~r1_xxreal_0(esk2_0,esk1_0)),
+  file('t178_xxreal_1__gen_012',i_0_17)).
+fof(f25,axiom,(
+  ( ! [X2,X0,X1] : (r1_xxreal_0(X0,X1) | ~r1_xxreal_0(X0,X2) | ~v1_xxreal_0(X0)) )),
+  file('t178_xxreal_1__gen_012',t178_xxreal_1__gen_001)).
+fof(f26,plain,(
+  ( ! [X2,X0,X1] : (t178_xxreal_1__gen_001 <=> (r1_xxreal_0(X0,X1) | ~r1_xxreal_0(X0,X2) | ~v1_xxreal_0(X0))) )),
+  inference(claim_definition,[],[f25])).
+fof(f53,plain,(
+  ! [X2,X1,X0] : (t178_xxreal_1__gen_001 <=> (r1_xxreal_0(X0,X1) | ~r1_xxreal_0(X0,X2) | ~v1_xxreal_0(X0)))),
+  inference(closure,[],[f26])).
+fof(f67,plain,(
+  ! [X2,X1,X0] : ((t178_xxreal_1__gen_001 | (~r1_xxreal_0(X0,X1) & r1_xxreal_0(X0,X2) & v1_xxreal_0(X0))) & ((r1_xxreal_0(X0,X1) | ~r1_xxreal_0(X0,X2) | ~v1_xxreal_0(X0)) | ~t178_xxreal_1__gen_001))),
+  inference(nnf_transformation,[],[f53])).
+fof(f68,plain,(
+  ! [X2,X1,X0] : ((t178_xxreal_1__gen_001 | (~r1_xxreal_0(X0,X1) & r1_xxreal_0(X0,X2) & v1_xxreal_0(X0))) & (r1_xxreal_0(X0,X1) | ~r1_xxreal_0(X0,X2) | ~v1_xxreal_0(X0) | ~t178_xxreal_1__gen_001))),
+  inference(flattening,[],[f67])).
+fof(f69,plain,(
+  ! [X0,X1,X2] : ((t178_xxreal_1__gen_001 | (~r1_xxreal_0(X2,X1) & r1_xxreal_0(X2,X0) & v1_xxreal_0(X2))) & (r1_xxreal_0(X2,X1) | ~r1_xxreal_0(X2,X0) | ~v1_xxreal_0(X2) | ~t178_xxreal_1__gen_001))),
+  inference(rectify,[],[f68])).
+fof(f101,plain,(
+  ( ! [X2,X0,X1] : (r1_xxreal_0(X2,X1) | ~r1_xxreal_0(X2,X0) | ~v1_xxreal_0(X2) | ~t178_xxreal_1__gen_001) )),
+  inference(cnf_transformation,[],[f69])).
+fof(f103,plain,(
+  ( ! [X2,X0] : (t178_xxreal_1__gen_001 | r1_xxreal_0(X2,X0)) )),
+  inference(cnf_transformation,[],[f69])).
+fof(f104,plain,(
+  ( ! [X2,X1] : (t178_xxreal_1__gen_001 | ~r1_xxreal_0(X2,X1)) )),
+  inference(cnf_transformation,[],[f69])).
+fof(f306,definition,(
+  spl0_32 <=> t178_xxreal_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f308,plain,(
+  ~t178_xxreal_1__gen_001 | spl0_32),
+  inference(avatar_component_clause,[],[f306])).
+fof(f310,definition,(
+  spl0_33 <=> ! [X2,X0,X1] : (r1_xxreal_0(X2,X1) | ~v1_xxreal_0(X2) | ~r1_xxreal_0(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f311,plain,(
+  ( ! [X2,X0,X1] : (r1_xxreal_0(X2,X1) | ~v1_xxreal_0(X2) | ~r1_xxreal_0(X2,X0)) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f310])).
+fof(f312,plain,(
+  ~spl0_32 | spl0_33),
+  inference(avatar_split_clause,[],[f101,f310,f306])).
+fof(f338,plain,(
+  $false | spl0_32),
+  inference(global_subsumption,[],[f308,f104,f103])).
+fof(f339,plain,(
+  spl0_32),
+  inference(avatar_contradiction_clause,[],[f338])).
+fof(f479,plain,(
+  ( ! [X0] : (~v1_xxreal_0(esk2_0) | ~r1_xxreal_0(esk2_0,X0)) ) | ~spl0_33),
+  inference(resolution,[],[f311,f10])).
+fof(f480,plain,(
+  ( ! [X0] : (~r1_xxreal_0(esk2_0,X0)) ) | ~spl0_33),
+  inference(forward_subsumption_resolution,[],[f479,f2])).
+fof(f482,plain,(
+  $false | ~spl0_33),
+  inference(backward_subsumption_resolution,[],[f5,f480])).
+fof(f483,plain,(
+  ~spl0_33),
+  inference(avatar_contradiction_clause,[],[f482])).
+cnf(s94, plain, ~spl0_32 | spl0_33, inference(sat_conversion,[],[f312])).
+cnf(s140, plain, spl0_32, inference(sat_conversion,[],[f339])).
+cnf(s242, plain, ~spl0_33, inference(sat_conversion,[],[f483])).
+cnf(s244, plain, $false, inference(rat,[],[s94,s242,s140])).
+fof(f484,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s244])).
+% SZS output end Proof for t178_xxreal_1__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.186 s
+% Peak memory usage: 148 MB
+% Instructions burned: 931 (million)
+% ------------------------------
+% ------------------------------

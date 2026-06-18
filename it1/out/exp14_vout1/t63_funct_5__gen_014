@@ -1,0 +1,154 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t63_funct_5__gen_014
+% SZS output start Proof for t63_funct_5__gen_014
+fof(f12,axiom,(
+  ( ! [X2,X0,X1] : (k9_xtuple_0(esk11_3(X0,X1,X2)) = k1_funct_2(k2_zfmisc_1(X0,X1),X2)) )),
+  file('t63_funct_5__gen_014',i_0_56)).
+fof(f31,axiom,(
+  ( ! [X2,X0,X1] : (r2_wellord2(X0,k1_tarski(X1)) | X0 != k1_tarski(X2)) )),
+  file('t63_funct_5__gen_014',i_0_64)).
+fof(f32,plain,(
+  ( ! [X2,X0,X1] : (r2_wellord2(X0,k1_tarski(X1)) | k1_tarski(X2) != X0) )),
+  inference(reorient_equations,[],[f31])).
+fof(f33,axiom,(
+  ( ! [X0,X1] : (k1_card_1(X0) = k1_card_1(X1) | ~r2_wellord2(X0,X1)) )),
+  file('t63_funct_5__gen_014',i_0_79)).
+fof(f37,axiom,(
+  ( ! [X0,X1] : (k1_tarski(esk12_1(X0)) = X0 | ~r2_wellord2(X0,k1_tarski(X1))) )),
+  file('t63_funct_5__gen_014',i_0_65)).
+fof(f102,negated_conjecture,(
+  k1_card_1(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0)) != k1_card_1(k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0))) | ~r2_wellord2(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0),k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0)))),
+  file('t63_funct_5__gen_014',i_0_84)).
+fof(f124,axiom,(
+  ( ! [X2,X0,X1] : (r2_wellord2(X0,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) != X2) )),
+  file('t63_funct_5__gen_014',t63_funct_5__gen_006)).
+fof(f125,plain,(
+  ( ! [X2,X0,X1] : (t63_funct_5__gen_006 <=> (r2_wellord2(X0,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) != X2)) )),
+  inference(claim_definition,[],[f124])).
+fof(f152,plain,(
+  ! [X2,X1,X0] : (t63_funct_5__gen_006 <=> (r2_wellord2(X0,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) != X2))),
+  inference(closure,[],[f125])).
+fof(f174,plain,(
+  ! [X2,X1,X0] : ((t63_funct_5__gen_006 | (~r2_wellord2(X0,k1_tarski(X1)) & k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) = X2)) & ((r2_wellord2(X0,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) != X2) | ~t63_funct_5__gen_006))),
+  inference(nnf_transformation,[],[f152])).
+fof(f175,plain,(
+  ! [X2,X1,X0] : ((t63_funct_5__gen_006 | (~r2_wellord2(X0,k1_tarski(X1)) & k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) = X2)) & (r2_wellord2(X0,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))) != X2 | ~t63_funct_5__gen_006))),
+  inference(flattening,[],[f174])).
+fof(f176,plain,(
+  ! [X0,X1,X2] : ((t63_funct_5__gen_006 | (~r2_wellord2(X2,k1_tarski(X1)) & k1_zfmisc_1(k2_zfmisc_1(X2,k1_tarski(X1))) = X0)) & (r2_wellord2(X2,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X2,k1_tarski(X1))) != X0 | ~t63_funct_5__gen_006))),
+  inference(rectify,[],[f175])).
+fof(f211,plain,(
+  ( ! [X2,X0,X1] : (r2_wellord2(X2,k1_tarski(X1)) | k1_zfmisc_1(k2_zfmisc_1(X2,k1_tarski(X1))) != X0 | ~t63_funct_5__gen_006) )),
+  inference(cnf_transformation,[],[f176])).
+fof(f213,plain,(
+  ( ! [X2,X1] : (t63_funct_5__gen_006 | ~r2_wellord2(X2,k1_tarski(X1))) )),
+  inference(cnf_transformation,[],[f176])).
+fof(f240,plain,(
+  ( ! [X2,X1] : (r2_wellord2(k1_tarski(X2),k1_tarski(X1))) )),
+  inference(equality_resolution,[],[f32])).
+fof(f257,plain,(
+  ( ! [X2,X1] : (r2_wellord2(X2,k1_tarski(X1)) | ~t63_funct_5__gen_006) )),
+  inference(equality_resolution,[],[f211])).
+fof(f281,definition,(
+  spl0_6 <=> ! [X0,X1] : ~r2_wellord2(X1,k1_tarski(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f282,plain,(
+  ( ! [X0,X1] : (~r2_wellord2(X1,k1_tarski(X0))) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f281])).
+fof(f375,definition,(
+  spl0_29 <=> t63_funct_5__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f379,definition,(
+  spl0_30 <=> ! [X2,X1] : r2_wellord2(X2,k1_tarski(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f380,plain,(
+  ( ! [X2,X1] : (r2_wellord2(X2,k1_tarski(X1))) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f379])).
+fof(f381,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f257,f379,f375])).
+fof(f386,plain,(
+  spl0_6 | spl0_29),
+  inference(avatar_split_clause,[],[f213,f375,f281])).
+fof(f454,definition,(
+  spl0_48 <=> r2_wellord2(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0),k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_48])],[avatar_definition])).
+fof(f456,plain,(
+  ~r2_wellord2(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0),k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0))) | spl0_48),
+  inference(avatar_component_clause,[],[f454])).
+fof(f458,definition,(
+  spl0_49 <=> k1_card_1(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0)) = k1_card_1(k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_49])],[avatar_definition])).
+fof(f460,plain,(
+  k1_card_1(k1_funct_2(k2_zfmisc_1(esk13_0,esk14_0),esk15_0)) != k1_card_1(k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0))) | spl0_49),
+  inference(avatar_component_clause,[],[f458])).
+fof(f461,plain,(
+  ~spl0_48 | ~spl0_49),
+  inference(avatar_split_clause,[],[f102,f458,f454])).
+fof(f465,plain,(
+  ~r2_wellord2(k9_xtuple_0(esk11_3(esk13_0,esk14_0,esk15_0)),k1_funct_2(esk13_0,k1_funct_2(esk14_0,esk15_0))) | spl0_48),
+  inference(forward_demodulation,[],[f456,f12])).
+fof(f470,definition,(
+  spl0_50 <=> ! [X2,X3] : r2_wellord2(X2,X3)),
+  introduced(definition,[new_symbols(naming,[spl0_50])],[avatar_definition])).
+fof(f471,plain,(
+  ( ! [X2,X3] : (r2_wellord2(X2,X3)) ) | ~spl0_50),
+  inference(avatar_component_clause,[],[f470])).
+fof(f513,plain,(
+  $false | (spl0_48 | ~spl0_50)),
+  inference(backward_subsumption_resolution,[],[f465,f471])).
+fof(f514,plain,(
+  spl0_48 | ~spl0_50),
+  inference(avatar_contradiction_clause,[],[f513])).
+fof(f515,plain,(
+  ( ! [X0,X1] : (k1_card_1(X0) = k1_card_1(X1)) ) | ~spl0_50),
+  inference(forward_subsumption_resolution,[],[f33,f471])).
+fof(f516,plain,(
+  $false | (spl0_49 | ~spl0_50)),
+  inference(forward_subsumption_resolution,[],[f460,f515])).
+fof(f517,plain,(
+  spl0_49 | ~spl0_50),
+  inference(avatar_contradiction_clause,[],[f516])).
+fof(f554,plain,(
+  $false | ~spl0_6),
+  inference(backward_subsumption_resolution,[],[f240,f282])).
+fof(f555,plain,(
+  ~spl0_6),
+  inference(avatar_contradiction_clause,[],[f554])).
+fof(f563,plain,(
+  ( ! [X0] : (k1_tarski(esk12_1(X0)) = X0) ) | ~spl0_30),
+  inference(backward_subsumption_resolution,[],[f37,f380])).
+fof(f646,plain,(
+  ( ! [X0,X1] : (r2_wellord2(X1,X0)) ) | ~spl0_30),
+  inference(superposition,[],[f380,f563])).
+fof(f660,plain,(
+  spl0_50 | ~spl0_30),
+  inference(avatar_split_clause,[],[f646,f379,f470])).
+cnf(s46, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f381])).
+cnf(s50, plain, spl0_6 | spl0_29, inference(sat_conversion,[],[f386])).
+cnf(s82, plain, ~spl0_48 | ~spl0_49, inference(sat_conversion,[],[f461])).
+cnf(s212, plain, spl0_48 | ~spl0_50, inference(sat_conversion,[],[f514])).
+cnf(s221, plain, spl0_49 | ~spl0_50, inference(sat_conversion,[],[f517])).
+cnf(s267, plain, ~spl0_6, inference(sat_conversion,[],[f555])).
+cnf(s322, plain, ~spl0_30 | spl0_50, inference(sat_conversion,[],[f660])).
+cnf(s345, plain, spl0_29, inference(rat,[],[s50,s267])).
+cnf(s346, plain, spl0_30, inference(rat,[],[s46,s345])).
+cnf(s347, plain, spl0_50, inference(rat,[],[s322,s346])).
+cnf(s348, plain, spl0_49, inference(rat,[],[s221,s347])).
+cnf(s349, plain, spl0_48, inference(rat,[],[s212,s347])).
+cnf(s350, plain, $false, inference(rat,[],[s82,s348,s349])).
+fof(f677,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s350])).
+% SZS output end Proof for t63_funct_5__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.180 s
+% Peak memory usage: 147 MB
+% Instructions burned: 972 (million)
+% ------------------------------
+% ------------------------------

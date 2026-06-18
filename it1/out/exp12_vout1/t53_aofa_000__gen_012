@@ -1,0 +1,104 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t53_aofa_000__gen_012
+% SZS output start Proof for t53_aofa_000__gen_012
+fof(f3,negated_conjecture,(
+  l1_unialg_1(esk11_0)),
+  file('t53_aofa_000__gen_012',i_0_97)).
+fof(f6,negated_conjecture,(
+  v6_aofa_000(esk11_0)),
+  file('t53_aofa_000__gen_012',i_0_98)).
+fof(f17,negated_conjecture,(
+  ~v2_struct_0(esk11_0)),
+  file('t53_aofa_000__gen_012',i_0_105)).
+fof(f45,axiom,(
+  ( ! [X0] : (v2_struct_0(X0) | r2_hidden(np__4,k4_finseq_1(u1_unialg_1(X0))) | ~l1_unialg_1(X0) | ~v6_aofa_000(X0)) )),
+  file('t53_aofa_000__gen_012',i_0_20)).
+fof(f79,axiom,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,esk10_2(X0,X1))) )),
+  file('t53_aofa_000__gen_012',i_0_85)).
+fof(f126,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,X2)) )),
+  file('t53_aofa_000__gen_012',t53_aofa_000__gen_003)).
+fof(f127,plain,(
+  ( ! [X2,X0,X1] : (t53_aofa_000__gen_003 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f126])).
+fof(f151,plain,(
+  ! [X2,X1,X0] : (t53_aofa_000__gen_003 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,X2)))),
+  inference(closure,[],[f127])).
+fof(f163,plain,(
+  ! [X2,X1,X0] : ((t53_aofa_000__gen_003 | (~r2_hidden(X0,X1) & r2_hidden(X0,X2))) & ((r2_hidden(X0,X1) | ~r2_hidden(X0,X2)) | ~t53_aofa_000__gen_003))),
+  inference(nnf_transformation,[],[f151])).
+fof(f164,plain,(
+  ! [X2,X1,X0] : ((t53_aofa_000__gen_003 | (~r2_hidden(X0,X1) & r2_hidden(X0,X2))) & (r2_hidden(X0,X1) | ~r2_hidden(X0,X2) | ~t53_aofa_000__gen_003))),
+  inference(flattening,[],[f163])).
+fof(f165,plain,(
+  ! [X0,X1,X2] : ((t53_aofa_000__gen_003 | (~r2_hidden(X2,X1) & r2_hidden(X2,X0))) & (r2_hidden(X2,X1) | ~r2_hidden(X2,X0) | ~t53_aofa_000__gen_003))),
+  inference(rectify,[],[f164])).
+fof(f193,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,X0) | ~t53_aofa_000__gen_003) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f195,plain,(
+  ( ! [X2,X1] : (t53_aofa_000__gen_003 | ~r2_hidden(X2,X1)) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f429,definition,(
+  spl0_39 <=> ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_39])],[avatar_definition])).
+fof(f430,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,X0)) ) | ~spl0_39),
+  inference(avatar_component_clause,[],[f429])).
+fof(f437,definition,(
+  spl0_41 <=> ! [X2,X1] : ~r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_41])],[avatar_definition])).
+fof(f438,plain,(
+  ( ! [X2,X1] : (~r2_hidden(X2,X1)) ) | ~spl0_41),
+  inference(avatar_component_clause,[],[f437])).
+fof(f454,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,X0)) )),
+  inference(global_subsumption,[],[f195,f193])).
+fof(f468,plain,(
+  spl0_39),
+  inference(avatar_split_clause,[],[f454,f429])).
+fof(f643,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1)) ) | ~spl0_39),
+  inference(forward_subsumption_resolution,[],[f79,f430])).
+fof(f644,plain,(
+  ( ! [X2,X1] : (~r2_hidden(X2,X1)) ) | ~spl0_39),
+  inference(condensation,[],[f643])).
+fof(f689,plain,(
+  spl0_41 | ~spl0_39),
+  inference(avatar_split_clause,[],[f644,f429,f437])).
+fof(f715,plain,(
+  ( ! [X0] : (v2_struct_0(X0) | ~l1_unialg_1(X0) | ~v6_aofa_000(X0)) ) | ~spl0_41),
+  inference(forward_subsumption_resolution,[],[f45,f438])).
+fof(f727,plain,(
+  ~l1_unialg_1(esk11_0) | ~v6_aofa_000(esk11_0) | ~spl0_41),
+  inference(resolution,[],[f715,f17])).
+fof(f728,plain,(
+  ~v6_aofa_000(esk11_0) | ~spl0_41),
+  inference(forward_subsumption_resolution,[],[f727,f3])).
+fof(f729,plain,(
+  $false | ~spl0_41),
+  inference(forward_subsumption_resolution,[],[f728,f6])).
+fof(f730,plain,(
+  ~spl0_41),
+  inference(avatar_contradiction_clause,[],[f729])).
+cnf(s202, plain, spl0_39, inference(sat_conversion,[],[f468])).
+cnf(s384, plain, ~spl0_39 | spl0_41, inference(sat_conversion,[],[f689])).
+cnf(s428, plain, ~spl0_41, inference(sat_conversion,[],[f730])).
+cnf(s429, plain, ~spl0_39, inference(rat,[],[s384,s428])).
+cnf(s432, plain, $false, inference(rat,[],[s202,s429])).
+fof(f731,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s432])).
+% SZS output end Proof for t53_aofa_000__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.170 s
+% Peak memory usage: 148 MB
+% Instructions burned: 958 (million)
+% ------------------------------
+% ------------------------------

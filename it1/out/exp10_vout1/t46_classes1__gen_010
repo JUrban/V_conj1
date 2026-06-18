@@ -1,0 +1,131 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t46_classes1__gen_010
+% SZS output start Proof for t46_classes1__gen_010
+fof(f2,negated_conjecture,(
+  v3_ordinal1(esk7_0)),
+  file('t46_classes1__gen_010',i_0_36)).
+fof(f15,axiom,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | r2_hidden(esk2_2(X0,X1),X0)) )),
+  file('t46_classes1__gen_010',i_0_7)).
+fof(f24,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 != k4_xboole_0(X1,X2) | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  file('t46_classes1__gen_010',i_0_19)).
+fof(f25,plain,(
+  ( ! [X2,X3,X0,X1] : (k4_xboole_0(X1,X2) != X0 | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  inference(reorient_equations,[],[f24])).
+fof(f32,axiom,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,esk5_2(X0,X1))) )),
+  file('t46_classes1__gen_010',i_0_26)).
+fof(f33,axiom,(
+  ( ! [X0,X1] : (r2_hidden(X0,k4_classes1(k2_xboole_0(X1,k1_tarski(X1)))) | ~v3_ordinal1(X1) | ~r1_tarski(X0,k4_classes1(X1))) )),
+  file('t46_classes1__gen_010',i_0_29)).
+fof(f51,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) )),
+  file('t46_classes1__gen_010',t46_classes1__gen_003)).
+fof(f52,plain,(
+  ( ! [X2,X0,X1] : (t46_classes1__gen_003 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f51])).
+fof(f69,plain,(
+  ! [X2,X1,X0] : (t46_classes1__gen_003 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)))),
+  inference(closure,[],[f52])).
+fof(f83,plain,(
+  ! [X2,X1,X0] : ((t46_classes1__gen_003 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & ((r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2)) | ~t46_classes1__gen_003))),
+  inference(nnf_transformation,[],[f69])).
+fof(f84,plain,(
+  ! [X2,X1,X0] : ((t46_classes1__gen_003 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2))) & (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~t46_classes1__gen_003))),
+  inference(flattening,[],[f83])).
+fof(f85,plain,(
+  ! [X0,X1,X2] : ((t46_classes1__gen_003 | (~r2_hidden(X2,k4_xboole_0(X1,X0)) & r2_hidden(X2,X0))) & (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t46_classes1__gen_003))),
+  inference(rectify,[],[f84])).
+fof(f113,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~t46_classes1__gen_003) )),
+  inference(cnf_transformation,[],[f85])).
+fof(f114,plain,(
+  ( ! [X2,X0] : (t46_classes1__gen_003 | r2_hidden(X2,X0)) )),
+  inference(cnf_transformation,[],[f85])).
+fof(f141,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2)) | ~r2_hidden(X3,X2)) )),
+  inference(equality_resolution,[],[f25])).
+fof(f153,definition,(
+  spl0_3 <=> ! [X2,X1] : r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f154,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f153])).
+fof(f157,definition,(
+  spl0_4 <=> ! [X2,X0] : ~r2_hidden(X2,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f158,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f157])).
+fof(f246,definition,(
+  spl0_25 <=> t46_classes1__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f250,definition,(
+  spl0_26 <=> ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f251,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0)) ) | ~spl0_26),
+  inference(avatar_component_clause,[],[f250])).
+fof(f252,plain,(
+  ~spl0_25 | spl0_26),
+  inference(avatar_split_clause,[],[f113,f250,f246])).
+fof(f253,plain,(
+  spl0_3 | spl0_25),
+  inference(avatar_split_clause,[],[f114,f246,f153])).
+fof(f290,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X2,esk5_2(X0,X1))) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f32,f154])).
+fof(f308,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,esk5_2(X0,X1))) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f290,f154])).
+fof(f317,plain,(
+  $false | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f308,f154])).
+fof(f318,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f317])).
+fof(f330,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_26),
+  inference(global_subsumption,[],[f251,f141])).
+fof(f336,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1)) ) | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f15,f158])).
+fof(f347,plain,(
+  ( ! [X0,X1] : (~v3_ordinal1(X1) | ~r1_tarski(X0,k4_classes1(X1))) ) | ~spl0_4),
+  inference(forward_subsumption_resolution,[],[f33,f158])).
+fof(f360,plain,(
+  ( ! [X1] : (~v3_ordinal1(X1)) ) | ~spl0_4),
+  inference(forward_subsumption_resolution,[],[f347,f336])).
+fof(f364,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f2,f360])).
+fof(f365,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f364])).
+fof(f369,plain,(
+  spl0_4 | ~spl0_26),
+  inference(avatar_split_clause,[],[f330,f250,f157])).
+cnf(s46, plain, ~spl0_25 | spl0_26, inference(sat_conversion,[],[f252])).
+cnf(s48, plain, spl0_3 | spl0_25, inference(sat_conversion,[],[f253])).
+cnf(s123, plain, ~spl0_3, inference(sat_conversion,[],[f318])).
+cnf(s166, plain, ~spl0_4, inference(sat_conversion,[],[f365])).
+cnf(s188, plain, spl0_4 | ~spl0_26, inference(sat_conversion,[],[f369])).
+cnf(s200, plain, ~spl0_26, inference(rat,[],[s188,s166])).
+cnf(s204, plain, spl0_25, inference(rat,[],[s48,s123])).
+cnf(s205, plain, $false, inference(rat,[],[s46,s200,s204])).
+fof(f370,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s205])).
+% SZS output end Proof for t46_classes1__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.165 s
+% Peak memory usage: 145 MB
+% Instructions burned: 826 (million)
+% ------------------------------
+% ------------------------------

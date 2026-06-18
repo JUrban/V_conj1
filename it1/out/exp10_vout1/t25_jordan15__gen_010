@@ -1,0 +1,149 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t25_jordan15__gen_010
+% SZS output start Proof for t25_jordan15__gen_010
+fof(f1,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t25_jordan15__gen_010',i_0_47)).
+fof(f3,axiom,(
+  v6_membered(k4_ordinal1)),
+  file('t25_jordan15__gen_010',i_0_28)).
+fof(f25,axiom,(
+  m1_subset_1(np__3,k5_numbers)),
+  file('t25_jordan15__gen_010',i_0_65)).
+fof(f54,axiom,(
+  ~r1_xxreal_0(np__4,np__3)),
+  file('t25_jordan15__gen_010',i_0_54)).
+fof(f56,axiom,(
+  ( ! [X0] : (~v7_ordinal1(X0) | v1_xxreal_0(X0)) )),
+  file('t25_jordan15__gen_010',i_0_8)).
+fof(f65,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v6_membered(X1) | v7_ordinal1(X0)) )),
+  file('t25_jordan15__gen_010',i_0_3)).
+fof(f68,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~v1_xxreal_0(X1)) )),
+  file('t25_jordan15__gen_010',i_0_15)).
+fof(f93,axiom,(
+  ( ! [X0] : (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0)) )),
+  file('t25_jordan15__gen_010',t25_jordan15__gen_003)).
+fof(f94,plain,(
+  ( ! [X0] : (t25_jordan15__gen_003 <=> (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0))) )),
+  inference(claim_definition,[],[f93])).
+fof(f111,plain,(
+  ! [X0] : (t25_jordan15__gen_003 <=> (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0)))),
+  inference(closure,[],[f94])).
+fof(f122,plain,(
+  ! [X0] : ((t25_jordan15__gen_003 | (~r1_xxreal_0(np__4,X0) & v1_xxreal_0(X0))) & ((r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0)) | ~t25_jordan15__gen_003))),
+  inference(nnf_transformation,[],[f111])).
+fof(f123,plain,(
+  ! [X0] : ((t25_jordan15__gen_003 | (~r1_xxreal_0(np__4,X0) & v1_xxreal_0(X0))) & (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0) | ~t25_jordan15__gen_003))),
+  inference(flattening,[],[f122])).
+fof(f150,plain,(
+  ( ! [X0] : (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0) | ~t25_jordan15__gen_003) )),
+  inference(cnf_transformation,[],[f123])).
+fof(f151,plain,(
+  ( ! [X0] : (t25_jordan15__gen_003 | v1_xxreal_0(X0)) )),
+  inference(cnf_transformation,[],[f123])).
+fof(f152,plain,(
+  ( ! [X0] : (t25_jordan15__gen_003 | ~r1_xxreal_0(np__4,X0)) )),
+  inference(cnf_transformation,[],[f123])).
+fof(f206,definition,(
+  spl0_5 <=> ! [X1] : r1_xxreal_0(X1,np__4)),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f207,plain,(
+  ( ! [X1] : (r1_xxreal_0(X1,np__4)) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f206])).
+fof(f210,definition,(
+  spl0_6 <=> ! [X1] : v1_xxreal_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f211,plain,(
+  ( ! [X1] : (v1_xxreal_0(X1)) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f210])).
+fof(f280,definition,(
+  spl0_21 <=> ! [X0] : ~r1_xxreal_0(np__4,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f281,plain,(
+  ( ! [X0] : (~r1_xxreal_0(np__4,X0)) ) | ~spl0_21),
+  inference(avatar_component_clause,[],[f280])).
+fof(f319,definition,(
+  spl0_29 <=> t25_jordan15__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f323,definition,(
+  spl0_30 <=> ! [X0] : (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f324,plain,(
+  ( ! [X0] : (r1_xxreal_0(np__4,X0) | ~v1_xxreal_0(X0)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f323])).
+fof(f325,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f150,f323,f319])).
+fof(f326,plain,(
+  spl0_6 | spl0_29),
+  inference(avatar_split_clause,[],[f151,f319,f210])).
+fof(f327,plain,(
+  spl0_21 | spl0_29),
+  inference(avatar_split_clause,[],[f152,f319,f280])).
+fof(f365,plain,(
+  m1_subset_1(np__3,k4_ordinal1)),
+  inference(backward_demodulation,[],[f25,f1])).
+fof(f459,plain,(
+  ~v1_xxreal_0(np__3) | ~spl0_30),
+  inference(resolution,[],[f54,f324])).
+fof(f617,plain,(
+  ~v6_membered(k4_ordinal1) | v7_ordinal1(np__3)),
+  inference(resolution,[],[f365,f65])).
+fof(f619,plain,(
+  v7_ordinal1(np__3)),
+  inference(forward_subsumption_resolution,[],[f617,f3])).
+fof(f620,plain,(
+  v1_xxreal_0(np__3)),
+  inference(resolution,[],[f619,f56])).
+fof(f621,plain,(
+  $false | ~spl0_30),
+  inference(forward_subsumption_resolution,[],[f620,f459])).
+fof(f622,plain,(
+  ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f621])).
+fof(f624,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X1)) ) | ~spl0_6),
+  inference(backward_subsumption_resolution,[],[f68,f211])).
+fof(f644,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | r1_xxreal_0(X0,X1)) ) | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f624,f211])).
+fof(f652,plain,(
+  $false | (~spl0_5 | ~spl0_21)),
+  inference(resolution,[],[f281,f207])).
+fof(f655,plain,(
+  ~spl0_5 | ~spl0_21),
+  inference(avatar_contradiction_clause,[],[f652])).
+fof(f762,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,np__4)) ) | (~spl0_6 | ~spl0_21)),
+  inference(resolution,[],[f644,f281])).
+fof(f764,plain,(
+  spl0_5 | ~spl0_6 | ~spl0_21),
+  inference(avatar_split_clause,[],[f762,f280,f210,f206])).
+cnf(s72, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f325])).
+cnf(s74, plain, spl0_6 | spl0_29, inference(sat_conversion,[],[f326])).
+cnf(s76, plain, spl0_21 | spl0_29, inference(sat_conversion,[],[f327])).
+cnf(s300, plain, ~spl0_30, inference(sat_conversion,[],[f622])).
+cnf(s327, plain, ~spl0_5 | ~spl0_21, inference(sat_conversion,[],[f655])).
+cnf(s413, plain, spl0_5 | ~spl0_6 | ~spl0_21, inference(sat_conversion,[],[f764])).
+cnf(s415, plain, ~spl0_29, inference(rat,[],[s72,s300])).
+cnf(s416, plain, spl0_21, inference(rat,[],[s76,s415])).
+cnf(s417, plain, spl0_6, inference(rat,[],[s74,s415])).
+cnf(s419, plain, ~spl0_5, inference(rat,[],[s327,s416])).
+cnf(s421, plain, $false, inference(rat,[],[s413,s416,s417,s419])).
+fof(f765,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s421])).
+% SZS output end Proof for t25_jordan15__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.171 s
+% Peak memory usage: 147 MB
+% Instructions burned: 955 (million)
+% ------------------------------
+% ------------------------------

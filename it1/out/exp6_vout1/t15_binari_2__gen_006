@@ -1,0 +1,108 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t15_binari_2__gen_006
+% SZS output start Proof for t15_binari_2__gen_006
+fof(f2,axiom,(
+  np__1 = k2_xboolean),
+  file('t15_binari_2__gen_006',i_0_18)).
+fof(f3,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t15_binari_2__gen_006',i_0_76)).
+fof(f17,axiom,(
+  v1_xboole_0(esk2_0)),
+  file('t15_binari_2__gen_006',i_0_66)).
+fof(f30,axiom,(
+  m1_subset_1(np__1,k5_numbers)),
+  file('t15_binari_2__gen_006',i_0_96)).
+fof(f50,axiom,(
+  ~v1_xboole_0(np__1)),
+  file('t15_binari_2__gen_006',i_0_94)).
+fof(f149,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t15_binari_2__gen_006',t15_binari_2__gen_006)).
+fof(f150,plain,(
+  ( ! [X0] : (t15_binari_2__gen_006 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f149])).
+fof(f156,plain,(
+  ! [X0] : (t15_binari_2__gen_006 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f150])).
+fof(f170,plain,(
+  ! [X0] : ((t15_binari_2__gen_006 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & ((v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t15_binari_2__gen_006))),
+  inference(nnf_transformation,[],[f156])).
+fof(f171,plain,(
+  ! [X0] : ((t15_binari_2__gen_006 | (~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t15_binari_2__gen_006))),
+  inference(flattening,[],[f170])).
+fof(f193,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t15_binari_2__gen_006) )),
+  inference(cnf_transformation,[],[f171])).
+fof(f195,plain,(
+  ( ! [X0] : (t15_binari_2__gen_006 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f171])).
+fof(f200,definition,(
+  spl0_1 <=> t15_binari_2__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f204,definition,(
+  spl0_2 <=> ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f205,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f204])).
+fof(f206,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f193,f204,f200])).
+fof(f212,definition,(
+  spl0_4 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f213,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f212])).
+fof(f214,plain,(
+  spl0_4 | spl0_1),
+  inference(avatar_split_clause,[],[f195,f200,f212])).
+fof(f307,plain,(
+  m1_subset_1(np__1,k4_ordinal1)),
+  inference(backward_demodulation,[],[f30,f3])).
+fof(f322,plain,(
+  ~v1_xboole_0(k2_xboolean)),
+  inference(backward_demodulation,[],[f50,f2])).
+fof(f337,plain,(
+  m1_subset_1(k2_xboolean,k4_ordinal1)),
+  inference(forward_demodulation,[],[f307,f2])).
+fof(f376,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f17,f213])).
+fof(f379,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f376])).
+fof(f408,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0)) ) | ~spl0_2),
+  inference(forward_demodulation,[],[f205,f3])).
+fof(f571,plain,(
+  v1_xboole_0(k2_xboolean) | ~spl0_2),
+  inference(resolution,[],[f337,f408])).
+fof(f573,plain,(
+  $false | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f571,f322])).
+fof(f574,plain,(
+  ~spl0_2),
+  inference(avatar_contradiction_clause,[],[f573])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f206])).
+cnf(s6, plain, spl0_1 | spl0_4, inference(sat_conversion,[],[f214])).
+cnf(s206, plain, ~spl0_4, inference(sat_conversion,[],[f379])).
+cnf(s395, plain, ~spl0_2, inference(sat_conversion,[],[f574])).
+cnf(s400, plain, spl0_1, inference(rat,[],[s6,s206])).
+cnf(s401, plain, $false, inference(rat,[],[s2,s395,s400])).
+fof(f575,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s401])).
+% SZS output end Proof for t15_binari_2__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.168 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1002 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,99 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t41_tdlat_2__gen_010
+% SZS output start Proof for t41_tdlat_2__gen_010
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t41_tdlat_2__gen_010',i_0_33)).
+fof(f6,negated_conjecture,(
+  ~r1_tarski(k5_setfam_1(u1_struct_0(esk11_0),k1_tdlat_2(esk11_0,k1_pcomps_1(esk11_0,k1_tdlat_2(esk11_0,esk12_0)))),k5_setfam_1(u1_struct_0(esk11_0),k1_tdlat_2(esk11_0,k1_pcomps_1(esk11_0,esk12_0))))),
+  file('t41_tdlat_2__gen_010',i_0_45)).
+fof(f9,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t41_tdlat_2__gen_010',i_0_44)).
+fof(f15,axiom,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | r2_hidden(esk7_2(X0,X1),X0)) )),
+  file('t41_tdlat_2__gen_010',i_0_21)).
+fof(f79,axiom,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | ~v1_xboole_0(X1)) )),
+  file('t41_tdlat_2__gen_010',t41_tdlat_2__gen_003)).
+fof(f80,plain,(
+  ( ! [X0,X1] : (t41_tdlat_2__gen_003 <=> (r2_hidden(X0,X1) | ~v1_xboole_0(X1))) )),
+  inference(claim_definition,[],[f79])).
+fof(f96,plain,(
+  ! [X1,X0] : (t41_tdlat_2__gen_003 <=> (r2_hidden(X0,X1) | ~v1_xboole_0(X1)))),
+  inference(closure,[],[f80])).
+fof(f107,plain,(
+  ! [X1,X0] : ((t41_tdlat_2__gen_003 | (~r2_hidden(X0,X1) & v1_xboole_0(X1))) & ((r2_hidden(X0,X1) | ~v1_xboole_0(X1)) | ~t41_tdlat_2__gen_003))),
+  inference(nnf_transformation,[],[f96])).
+fof(f108,plain,(
+  ! [X1,X0] : ((t41_tdlat_2__gen_003 | (~r2_hidden(X0,X1) & v1_xboole_0(X1))) & (r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~t41_tdlat_2__gen_003))),
+  inference(flattening,[],[f107])).
+fof(f109,plain,(
+  ! [X0,X1] : ((t41_tdlat_2__gen_003 | (~r2_hidden(X1,X0) & v1_xboole_0(X0))) & (r2_hidden(X1,X0) | ~v1_xboole_0(X0) | ~t41_tdlat_2__gen_003))),
+  inference(rectify,[],[f108])).
+fof(f134,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X0) | ~t41_tdlat_2__gen_003) )),
+  inference(cnf_transformation,[],[f109])).
+fof(f136,plain,(
+  ( ! [X0,X1] : (t41_tdlat_2__gen_003 | ~r2_hidden(X1,X0)) )),
+  inference(cnf_transformation,[],[f109])).
+fof(f306,definition,(
+  spl0_26 <=> t41_tdlat_2__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f310,definition,(
+  spl0_27 <=> ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_27])],[avatar_definition])).
+fof(f311,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X0)) ) | ~spl0_27),
+  inference(avatar_component_clause,[],[f310])).
+fof(f312,plain,(
+  ~spl0_26 | spl0_27),
+  inference(avatar_split_clause,[],[f134,f310,f306])).
+fof(f318,definition,(
+  spl0_29 <=> ! [X0,X1] : ~r2_hidden(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f319,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0)) ) | ~spl0_29),
+  inference(avatar_component_clause,[],[f318])).
+fof(f320,plain,(
+  spl0_29 | spl0_26),
+  inference(avatar_split_clause,[],[f136,f306,f318])).
+fof(f371,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_27),
+  inference(forward_subsumption_resolution,[],[f311,f9])).
+fof(f397,plain,(
+  $false | ~spl0_27),
+  inference(backward_subsumption_resolution,[],[f1,f371])).
+fof(f398,plain,(
+  ~spl0_27),
+  inference(avatar_contradiction_clause,[],[f397])).
+fof(f457,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1)) ) | ~spl0_29),
+  inference(backward_subsumption_resolution,[],[f15,f319])).
+fof(f471,plain,(
+  $false | ~spl0_29),
+  inference(backward_subsumption_resolution,[],[f6,f457])).
+fof(f473,plain,(
+  ~spl0_29),
+  inference(avatar_contradiction_clause,[],[f471])).
+cnf(s72, plain, ~spl0_26 | spl0_27, inference(sat_conversion,[],[f312])).
+cnf(s76, plain, spl0_26 | spl0_29, inference(sat_conversion,[],[f320])).
+cnf(s155, plain, ~spl0_27, inference(sat_conversion,[],[f398])).
+cnf(s192, plain, ~spl0_29, inference(sat_conversion,[],[f473])).
+cnf(s196, plain, spl0_26, inference(rat,[],[s76,s192])).
+cnf(s197, plain, $false, inference(rat,[],[s72,s155,s196])).
+fof(f479,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s197])).
+% SZS output end Proof for t41_tdlat_2__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.172 s
+% Peak memory usage: 145 MB
+% Instructions burned: 843 (million)
+% ------------------------------
+% ------------------------------

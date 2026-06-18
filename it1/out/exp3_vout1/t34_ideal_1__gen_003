@@ -1,0 +1,99 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t34_ideal_1__gen_003
+% SZS output start Proof for t34_ideal_1__gen_003
+fof(f2,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t34_ideal_1__gen_003',i_0_79)).
+fof(f4,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t34_ideal_1__gen_003',i_0_60)).
+fof(f15,negated_conjecture,(
+  m1_subset_1(esk10_0,k1_zfmisc_1(u1_struct_0(esk9_0)))),
+  file('t34_ideal_1__gen_003',i_0_117)).
+fof(f19,negated_conjecture,(
+  ~v1_xboole_0(esk10_0)),
+  file('t34_ideal_1__gen_003',i_0_118)).
+fof(f146,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1))) )),
+  file('t34_ideal_1__gen_003',t34_ideal_1__gen_002)).
+fof(f147,plain,(
+  ( ! [X0,X1] : (t34_ideal_1__gen_002 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1)))) )),
+  inference(claim_definition,[],[f146])).
+fof(f151,plain,(
+  ! [X1,X0] : (t34_ideal_1__gen_002 <=> (v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1))))),
+  inference(closure,[],[f147])).
+fof(f156,plain,(
+  ! [X1,X0] : ((t34_ideal_1__gen_002 | (~v1_xboole_0(X0) & m1_subset_1(X0,k1_zfmisc_1(X1)))) & ((v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1))) | ~t34_ideal_1__gen_002))),
+  inference(nnf_transformation,[],[f151])).
+fof(f157,plain,(
+  ! [X1,X0] : ((t34_ideal_1__gen_002 | (~v1_xboole_0(X0) & m1_subset_1(X0,k1_zfmisc_1(X1)))) & (v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1)) | ~t34_ideal_1__gen_002))),
+  inference(flattening,[],[f156])).
+fof(f158,plain,(
+  ! [X0,X1] : ((t34_ideal_1__gen_002 | (~v1_xboole_0(X1) & m1_subset_1(X1,k1_zfmisc_1(X0)))) & (v1_xboole_0(X1) | ~m1_subset_1(X1,k1_zfmisc_1(X0)) | ~t34_ideal_1__gen_002))),
+  inference(rectify,[],[f157])).
+fof(f165,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~m1_subset_1(X1,k1_zfmisc_1(X0)) | ~t34_ideal_1__gen_002) )),
+  inference(cnf_transformation,[],[f158])).
+fof(f167,plain,(
+  ( ! [X1] : (t34_ideal_1__gen_002 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f158])).
+fof(f199,definition,(
+  spl0_4 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f200,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f199])).
+fof(f207,definition,(
+  spl0_6 <=> t34_ideal_1__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f211,definition,(
+  spl0_7 <=> ! [X0,X1] : (v1_xboole_0(X1) | ~m1_subset_1(X1,k1_zfmisc_1(X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f212,plain,(
+  ( ! [X0,X1] : (~m1_subset_1(X1,k1_zfmisc_1(X0)) | v1_xboole_0(X1)) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f211])).
+fof(f213,plain,(
+  ~spl0_6 | spl0_7),
+  inference(avatar_split_clause,[],[f165,f211,f207])).
+fof(f218,plain,(
+  spl0_4 | spl0_6),
+  inference(avatar_split_clause,[],[f167,f207,f199])).
+fof(f239,plain,(
+  v1_xboole_0(k6_numbers)),
+  inference(backward_demodulation,[],[f4,f2])).
+fof(f286,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f239,f200])).
+fof(f287,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f286])).
+fof(f544,plain,(
+  v1_xboole_0(esk10_0) | ~spl0_7),
+  inference(resolution,[],[f212,f15])).
+fof(f546,plain,(
+  $false | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f544,f19])).
+fof(f547,plain,(
+  ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f546])).
+cnf(s10, plain, ~spl0_6 | spl0_7, inference(sat_conversion,[],[f213])).
+cnf(s14, plain, spl0_4 | spl0_6, inference(sat_conversion,[],[f218])).
+cnf(s148, plain, ~spl0_4, inference(sat_conversion,[],[f287])).
+cnf(s320, plain, ~spl0_7, inference(sat_conversion,[],[f547])).
+cnf(s324, plain, spl0_6, inference(rat,[],[s14,s148])).
+cnf(s325, plain, $false, inference(rat,[],[s10,s320,s324])).
+fof(f548,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s325])).
+% SZS output end Proof for t34_ideal_1__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.186 s
+% Peak memory usage: 147 MB
+% Instructions burned: 963 (million)
+% ------------------------------
+% ------------------------------

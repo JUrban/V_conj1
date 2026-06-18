@@ -1,0 +1,100 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t21_quaterni__gen_003
+% SZS output start Proof for t21_quaterni__gen_003
+fof(f1,axiom,(
+  k5_quaterni = k12_quaterni),
+  file('t21_quaterni__gen_003',i_0_53)).
+fof(f15,axiom,(
+  k5_arytm_0(k6_numbers,np__1) = k1_xcmplx_0),
+  file('t21_quaterni__gen_003',i_0_45)).
+fof(f16,plain,(
+  k1_xcmplx_0 = k5_arytm_0(k6_numbers,np__1)),
+  inference(reorient_equations,[],[f15])).
+fof(f44,axiom,(
+  k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1) = k12_quaterni),
+  file('t21_quaterni__gen_003',i_0_17)).
+fof(f45,plain,(
+  k12_quaterni = k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1)),
+  inference(reorient_equations,[],[f44])).
+fof(f50,negated_conjecture,(
+  k8_quaterni(k10_quaterni(k1_xcmplx_0,k12_quaterni)) != k10_quaterni(k12_quaterni,k1_xcmplx_0)),
+  file('t21_quaterni__gen_003',i_0_80)).
+fof(f122,axiom,(
+  ( ! [X0] : (k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0) )),
+  file('t21_quaterni__gen_003',t21_quaterni__gen_001)).
+fof(f123,plain,(
+  ( ! [X0] : (t21_quaterni__gen_001 <=> k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0) )),
+  inference(claim_definition,[],[f122])).
+fof(f130,plain,(
+  ! [X0] : (t21_quaterni__gen_001 <=> k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0)),
+  inference(closure,[],[f123])).
+fof(f134,plain,(
+  ! [X0] : ((t21_quaterni__gen_001 | k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) != X0) & (k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0 | ~t21_quaterni__gen_001))),
+  inference(nnf_transformation,[],[f130])).
+fof(f140,plain,(
+  ( ! [X0] : (k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0 | ~t21_quaterni__gen_001) )),
+  inference(cnf_transformation,[],[f134])).
+fof(f141,plain,(
+  ( ! [X0] : (t21_quaterni__gen_001 | k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) != X0) )),
+  inference(cnf_transformation,[],[f134])).
+fof(f183,plain,(
+  t21_quaterni__gen_001),
+  inference(equality_resolution,[],[f141])).
+fof(f235,definition,(
+  spl0_13 <=> t21_quaterni__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f239,definition,(
+  spl0_14 <=> ! [X0] : k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0),
+  introduced(definition,[new_symbols(naming,[spl0_14])],[avatar_definition])).
+fof(f240,plain,(
+  ( ! [X0] : (k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k1_xcmplx_0,np__1),k7_quaterni(k1_xcmplx_0,np__1),k1_numbers) = X0) ) | ~spl0_14),
+  inference(avatar_component_clause,[],[f239])).
+fof(f241,plain,(
+  ~spl0_13 | spl0_14),
+  inference(avatar_split_clause,[],[f140,f239,f235])).
+fof(f242,plain,(
+  spl0_13),
+  inference(avatar_split_clause,[],[f183,f235])).
+fof(f243,plain,(
+  k8_quaterni(k10_quaterni(k1_xcmplx_0,k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1))) != k10_quaterni(k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1),k1_xcmplx_0)),
+  inference(backward_demodulation,[],[f50,f45])).
+fof(f248,plain,(
+  k5_quaterni = k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1)),
+  inference(backward_demodulation,[],[f45,f1])).
+fof(f249,plain,(
+  k8_quaterni(k10_quaterni(k5_arytm_0(k6_numbers,np__1),k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1))) != k10_quaterni(k6_quaterni(k6_numbers,k6_numbers,k6_numbers,np__1),k5_arytm_0(k6_numbers,np__1))),
+  inference(forward_demodulation,[],[f243,f16])).
+fof(f251,plain,(
+  k8_quaterni(k10_quaterni(k5_arytm_0(k6_numbers,np__1),k5_quaterni)) != k10_quaterni(k5_quaterni,k5_arytm_0(k6_numbers,np__1))),
+  inference(forward_demodulation,[],[f249,f248])).
+fof(f296,plain,(
+  ( ! [X0] : (k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k5_arytm_0(k6_numbers,np__1),np__1),k7_quaterni(k5_arytm_0(k6_numbers,np__1),np__1),k1_numbers) = X0) ) | ~spl0_14),
+  inference(forward_demodulation,[],[f240,f16])).
+fof(f415,plain,(
+  k8_quaterni(k10_quaterni(k5_arytm_0(k6_numbers,np__1),k5_quaterni)) != k6_quaterni(k7_real_1(k7_real_1(k8_real_1(k6_numbers,k6_numbers),k8_real_1(k6_numbers,k4_xcmplx_0(np__1))),k6_numbers),k7_quaterni(k5_arytm_0(k6_numbers,np__1),np__1),k7_quaterni(k5_arytm_0(k6_numbers,np__1),np__1),k1_numbers) | ~spl0_14),
+  inference(forward_demodulation,[],[f251,f296])).
+fof(f439,plain,(
+  $false | ~spl0_14),
+  inference(forward_subsumption_resolution,[],[f415,f296])).
+fof(f440,plain,(
+  ~spl0_14),
+  inference(avatar_contradiction_clause,[],[f439])).
+cnf(s24, plain, ~spl0_13 | spl0_14, inference(sat_conversion,[],[f241])).
+cnf(s26, plain, spl0_13, inference(sat_conversion,[],[f242])).
+cnf(s204, plain, ~spl0_14, inference(sat_conversion,[],[f440])).
+cnf(s221, plain, $false, inference(rat,[],[s24,s204,s26])).
+fof(f453,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s221])).
+% SZS output end Proof for t21_quaterni__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.180 s
+% Peak memory usage: 146 MB
+% Instructions burned: 848 (million)
+% ------------------------------
+% ------------------------------

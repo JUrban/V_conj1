@@ -1,0 +1,188 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t52_sin_cos6__gen_007
+% SZS output start Proof for t52_sin_cos6__gen_007
+fof(f1,axiom,(
+  k32_sin_cos = k31_sin_cos),
+  file('t52_sin_cos6__gen_007',i_0_106)).
+fof(f3,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t52_sin_cos6__gen_007',i_0_110)).
+fof(f11,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t52_sin_cos6__gen_007',i_0_77)).
+fof(f12,axiom,(
+  v1_xboole_0(np__0)),
+  file('t52_sin_cos6__gen_007',i_0_123)).
+fof(f28,axiom,(
+  m1_subset_1(k32_sin_cos,k1_numbers)),
+  file('t52_sin_cos6__gen_007',i_0_68)).
+fof(f32,axiom,(
+  m1_subset_1(np__2,k1_numbers)),
+  file('t52_sin_cos6__gen_007',i_0_132)).
+fof(f34,axiom,(
+  m1_subset_1(np__0,k1_numbers)),
+  file('t52_sin_cos6__gen_007',i_0_124)).
+fof(f36,axiom,(
+  r1_xxreal_0(np__1,np__1)),
+  file('t52_sin_cos6__gen_007',i_0_118)).
+fof(f59,axiom,(
+  ~v1_xboole_0(np__2)),
+  file('t52_sin_cos6__gen_007',i_0_131)).
+fof(f62,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t52_sin_cos6__gen_007',i_0_167)).
+fof(f63,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f62])).
+fof(f68,axiom,(
+  ( ! [X0] : (v1_xxreal_0(X0) | ~v1_xreal_0(X0)) )),
+  file('t52_sin_cos6__gen_007',i_0_25)).
+fof(f93,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | v1_xreal_0(X0)) )),
+  file('t52_sin_cos6__gen_007',i_0_10)).
+fof(f145,axiom,(
+  ( ! [X0,X1] : (~r1_xxreal_0(X1,X0) | ~v1_xxreal_0(X1) | ~v1_xxreal_0(X0) | X0 = X1 | ~r1_xxreal_0(X0,X1)) )),
+  file('t52_sin_cos6__gen_007',i_0_143)).
+fof(f219,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers)) )),
+  file('t52_sin_cos6__gen_007',t52_sin_cos6__gen_001)).
+fof(f220,plain,(
+  ( ! [X0,X1] : (t52_sin_cos6__gen_001 <=> (r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers))) )),
+  inference(claim_definition,[],[f219])).
+fof(f235,plain,(
+  ! [X1,X0] : (t52_sin_cos6__gen_001 <=> (r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers)))),
+  inference(closure,[],[f220])).
+fof(f242,plain,(
+  ! [X1,X0] : ((t52_sin_cos6__gen_001 | (~r1_xxreal_0(X0,X1) & v1_xxreal_0(X0) & m1_subset_1(X1,k1_numbers))) & ((r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers)) | ~t52_sin_cos6__gen_001))),
+  inference(nnf_transformation,[],[f235])).
+fof(f243,plain,(
+  ! [X1,X0] : ((t52_sin_cos6__gen_001 | (~r1_xxreal_0(X0,X1) & v1_xxreal_0(X0) & m1_subset_1(X1,k1_numbers))) & (r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers) | ~t52_sin_cos6__gen_001))),
+  inference(flattening,[],[f242])).
+fof(f244,plain,(
+  ! [X0,X1] : ((t52_sin_cos6__gen_001 | (~r1_xxreal_0(X1,X0) & v1_xxreal_0(X1) & m1_subset_1(X0,k1_numbers))) & (r1_xxreal_0(X1,X0) | ~v1_xxreal_0(X1) | ~m1_subset_1(X0,k1_numbers) | ~t52_sin_cos6__gen_001))),
+  inference(rectify,[],[f243])).
+fof(f263,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~v1_xxreal_0(X1) | ~m1_subset_1(X0,k1_numbers) | ~t52_sin_cos6__gen_001) )),
+  inference(cnf_transformation,[],[f244])).
+fof(f266,plain,(
+  ( ! [X0,X1] : (t52_sin_cos6__gen_001 | ~r1_xxreal_0(X1,X0)) )),
+  inference(cnf_transformation,[],[f244])).
+fof(f389,definition,(
+  spl0_20 <=> ! [X0,X1] : ~r1_xxreal_0(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f390,plain,(
+  ( ! [X0,X1] : (~r1_xxreal_0(X1,X0)) ) | ~spl0_20),
+  inference(avatar_component_clause,[],[f389])).
+fof(f428,definition,(
+  spl0_29 <=> t52_sin_cos6__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f432,definition,(
+  spl0_30 <=> ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~m1_subset_1(X0,k1_numbers) | ~v1_xxreal_0(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f433,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~m1_subset_1(X0,k1_numbers) | ~v1_xxreal_0(X1)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f432])).
+fof(f434,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f263,f432,f428])).
+fof(f437,plain,(
+  spl0_20 | spl0_29),
+  inference(avatar_split_clause,[],[f266,f428,f389])).
+fof(f442,plain,(
+  v1_xboole_0(k6_numbers)),
+  inference(backward_demodulation,[],[f11,f3])).
+fof(f444,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v1_xboole_0(X0)) )),
+  inference(backward_demodulation,[],[f63,f3])).
+fof(f447,plain,(
+  m1_subset_1(k31_sin_cos,k1_numbers)),
+  inference(backward_demodulation,[],[f28,f1])).
+fof(f517,plain,(
+  $false | ~spl0_20),
+  inference(backward_subsumption_resolution,[],[f36,f390])).
+fof(f518,plain,(
+  ~spl0_20),
+  inference(avatar_contradiction_clause,[],[f517])).
+fof(f1532,plain,(
+  ( ! [X0,X1] : (~v1_xxreal_0(X0) | ~v1_xxreal_0(X1) | X0 = X1 | ~r1_xxreal_0(X1,X0) | ~m1_subset_1(X1,k1_numbers) | ~v1_xxreal_0(X0)) ) | ~spl0_30),
+  inference(resolution,[],[f145,f433])).
+fof(f1543,plain,(
+  ( ! [X0,X1] : (~r1_xxreal_0(X1,X0) | ~v1_xxreal_0(X1) | X0 = X1 | ~v1_xxreal_0(X0) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_30),
+  inference(duplicate_literal_removal,[],[f1532])).
+fof(f1545,plain,(
+  ( ! [X0,X1] : (~v1_xxreal_0(X0) | X0 = X1 | ~v1_xxreal_0(X1) | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers) | ~v1_xxreal_0(X0)) ) | ~spl0_30),
+  inference(resolution,[],[f1543,f433])).
+fof(f1554,plain,(
+  ( ! [X0,X1] : (~v1_xxreal_0(X0) | X0 = X1 | ~v1_xxreal_0(X1) | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_30),
+  inference(duplicate_literal_removal,[],[f1545])).
+fof(f1557,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xxreal_0(X1) | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_30),
+  inference(global_subsumption,[],[f1554,f68,f93])).
+fof(f1558,plain,(
+  ( ! [X0,X1] : (~m1_subset_1(X1,k1_numbers) | ~m1_subset_1(X0,k1_numbers) | X0 = X1) ) | ~spl0_30),
+  inference(global_subsumption,[],[f1557,f68,f93])).
+fof(f1560,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | k31_sin_cos = X0) ) | ~spl0_30),
+  inference(resolution,[],[f1558,f447])).
+fof(f1745,plain,(
+  k31_sin_cos = np__2 | ~spl0_30),
+  inference(resolution,[],[f32,f1560])).
+fof(f1754,plain,(
+  ~v1_xboole_0(k31_sin_cos) | ~spl0_30),
+  inference(backward_demodulation,[],[f59,f1745])).
+fof(f1909,definition,(
+  spl0_78 <=> m1_subset_1(k6_numbers,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_78])],[avatar_definition])).
+fof(f1910,plain,(
+  m1_subset_1(k6_numbers,k1_numbers) | ~spl0_78),
+  inference(avatar_component_clause,[],[f1909])).
+fof(f1911,plain,(
+  ~m1_subset_1(k6_numbers,k1_numbers) | spl0_78),
+  inference(avatar_component_clause,[],[f1909])).
+fof(f3848,plain,(
+  k31_sin_cos = k6_numbers | (~spl0_30 | ~spl0_78)),
+  inference(resolution,[],[f1910,f1560])).
+fof(f3883,plain,(
+  ~v1_xboole_0(k6_numbers) | (~spl0_30 | ~spl0_78)),
+  inference(backward_demodulation,[],[f1754,f3848])).
+fof(f3937,plain,(
+  $false | (~spl0_30 | ~spl0_78)),
+  inference(forward_subsumption_resolution,[],[f3883,f442])).
+fof(f3938,plain,(
+  ~spl0_30 | ~spl0_78),
+  inference(avatar_contradiction_clause,[],[f3937])).
+fof(f4014,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | ~v1_xboole_0(X0)) ) | spl0_78),
+  inference(superposition,[],[f1911,f444])).
+fof(f5242,plain,(
+  ~v1_xboole_0(np__0) | spl0_78),
+  inference(resolution,[],[f34,f4014])).
+fof(f5246,plain,(
+  $false | spl0_78),
+  inference(forward_subsumption_resolution,[],[f5242,f12])).
+fof(f5247,plain,(
+  spl0_78),
+  inference(avatar_contradiction_clause,[],[f5246])).
+cnf(s60, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f434])).
+cnf(s66, plain, spl0_20 | spl0_29, inference(sat_conversion,[],[f437])).
+cnf(s262, plain, ~spl0_20, inference(sat_conversion,[],[f518])).
+cnf(s1933, plain, ~spl0_30 | ~spl0_78, inference(sat_conversion,[],[f3938])).
+cnf(s2479, plain, spl0_78, inference(sat_conversion,[],[f5247])).
+cnf(s2563, plain, ~spl0_30, inference(rat,[],[s1933,s2479])).
+cnf(s2573, plain, spl0_29, inference(rat,[],[s66,s262])).
+cnf(s2574, plain, $false, inference(rat,[],[s60,s2563,s2573])).
+fof(f5339,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s2574])).
+% SZS output end Proof for t52_sin_cos6__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.303 s
+% Peak memory usage: 153 MB
+% Instructions burned: 1727 (million)
+% ------------------------------
+% ------------------------------

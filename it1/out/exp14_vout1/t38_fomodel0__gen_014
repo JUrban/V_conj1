@@ -1,0 +1,130 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t38_fomodel0__gen_014
+% SZS output start Proof for t38_fomodel0__gen_014
+fof(f6,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk5_1(X0))) )),
+  file('t38_fomodel0__gen_014',i_0_92)).
+fof(f43,axiom,(
+  ( ! [X0] : (m1_subset_1(esk6_1(X0),k1_zfmisc_1(k2_zfmisc_1(X0,X0)))) )),
+  file('t38_fomodel0__gen_014',i_0_105)).
+fof(f45,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k3_finseq_2(X0))) )),
+  file('t38_fomodel0__gen_014',i_0_66)).
+fof(f72,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~v1_xboole_0(X0)) )),
+  file('t38_fomodel0__gen_014',i_0_82)).
+fof(f91,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(k2_zfmisc_1(X1,X0)) | v1_xboole_0(X1) | v1_xboole_0(X0)) )),
+  file('t38_fomodel0__gen_014',i_0_61)).
+fof(f168,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) )),
+  file('t38_fomodel0__gen_014',t38_fomodel0__gen_004)).
+fof(f169,plain,(
+  ( ! [X2,X0,X1] : (t38_fomodel0__gen_004 <=> (v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1))))) )),
+  inference(claim_definition,[],[f168])).
+fof(f195,plain,(
+  ! [X2,X1,X0] : (t38_fomodel0__gen_004 <=> (v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1)))))),
+  inference(closure,[],[f169])).
+fof(f215,plain,(
+  ! [X2,X1,X0] : ((t38_fomodel0__gen_004 | (~v1_xboole_0(k2_zfmisc_1(X0,X1)) & m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1))))) & ((v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) | ~t38_fomodel0__gen_004))),
+  inference(nnf_transformation,[],[f195])).
+fof(f216,plain,(
+  ! [X2,X1,X0] : ((t38_fomodel0__gen_004 | (~v1_xboole_0(k2_zfmisc_1(X0,X1)) & m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1))))) & (v1_xboole_0(k2_zfmisc_1(X0,X1)) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X0,X1))) | ~t38_fomodel0__gen_004))),
+  inference(flattening,[],[f215])).
+fof(f217,plain,(
+  ! [X0,X1,X2] : ((t38_fomodel0__gen_004 | (~v1_xboole_0(k2_zfmisc_1(X2,X1)) & m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1))))) & (v1_xboole_0(k2_zfmisc_1(X2,X1)) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1))) | ~t38_fomodel0__gen_004))),
+  inference(rectify,[],[f216])).
+fof(f256,plain,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(k2_zfmisc_1(X2,X1)) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1))) | ~t38_fomodel0__gen_004) )),
+  inference(cnf_transformation,[],[f217])).
+fof(f258,plain,(
+  ( ! [X2,X1] : (t38_fomodel0__gen_004 | ~v1_xboole_0(k2_zfmisc_1(X2,X1))) )),
+  inference(cnf_transformation,[],[f217])).
+fof(f319,definition,(
+  spl0_4 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f320,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f319])).
+fof(f414,definition,(
+  spl0_26 <=> ! [X2,X1] : ~v1_xboole_0(k2_zfmisc_1(X2,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f415,plain,(
+  ( ! [X2,X1] : (~v1_xboole_0(k2_zfmisc_1(X2,X1))) ) | ~spl0_26),
+  inference(avatar_component_clause,[],[f414])).
+fof(f436,definition,(
+  spl0_31 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f437,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_31),
+  inference(avatar_component_clause,[],[f436])).
+fof(f455,definition,(
+  spl0_35 <=> t38_fomodel0__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f459,definition,(
+  spl0_36 <=> ! [X2,X0,X1] : (v1_xboole_0(k2_zfmisc_1(X2,X1)) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1))))),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f460,plain,(
+  ( ! [X2,X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1))) | v1_xboole_0(k2_zfmisc_1(X2,X1))) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f459])).
+fof(f461,plain,(
+  ~spl0_35 | spl0_36),
+  inference(avatar_split_clause,[],[f256,f459,f455])).
+fof(f466,plain,(
+  spl0_26 | spl0_35),
+  inference(avatar_split_clause,[],[f258,f455,f414])).
+fof(f548,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f6,f320])).
+fof(f552,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f548])).
+fof(f664,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_26),
+  inference(backward_subsumption_resolution,[],[f72,f415])).
+fof(f672,plain,(
+  $false | ~spl0_31),
+  inference(backward_subsumption_resolution,[],[f45,f437])).
+fof(f676,plain,(
+  ~spl0_31),
+  inference(avatar_contradiction_clause,[],[f672])).
+fof(f699,plain,(
+  spl0_4 | ~spl0_26),
+  inference(avatar_split_clause,[],[f664,f414,f319])).
+fof(f796,plain,(
+  ( ! [X0] : (v1_xboole_0(k2_zfmisc_1(X0,X0))) ) | ~spl0_36),
+  inference(resolution,[],[f460,f43])).
+fof(f797,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | v1_xboole_0(X0)) ) | ~spl0_36),
+  inference(resolution,[],[f796,f91])).
+fof(f798,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_36),
+  inference(duplicate_literal_removal,[],[f797])).
+fof(f799,plain,(
+  spl0_31 | ~spl0_36),
+  inference(avatar_split_clause,[],[f798,f459,f436])).
+cnf(s74, plain, ~spl0_35 | spl0_36, inference(sat_conversion,[],[f461])).
+cnf(s78, plain, spl0_26 | spl0_35, inference(sat_conversion,[],[f466])).
+cnf(s229, plain, ~spl0_4, inference(sat_conversion,[],[f552])).
+cnf(s314, plain, ~spl0_31, inference(sat_conversion,[],[f676])).
+cnf(s339, plain, spl0_4 | ~spl0_26, inference(sat_conversion,[],[f699])).
+cnf(s504, plain, spl0_31 | ~spl0_36, inference(sat_conversion,[],[f799])).
+cnf(s505, plain, ~spl0_36, inference(rat,[],[s504,s314])).
+cnf(s507, plain, ~spl0_26, inference(rat,[],[s339,s229])).
+cnf(s512, plain, spl0_35, inference(rat,[],[s78,s507])).
+cnf(s513, plain, $false, inference(rat,[],[s74,s505,s512])).
+fof(f800,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s513])).
+% SZS output end Proof for t38_fomodel0__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.159 s
+% Peak memory usage: 148 MB
+% Instructions burned: 965 (million)
+% ------------------------------
+% ------------------------------

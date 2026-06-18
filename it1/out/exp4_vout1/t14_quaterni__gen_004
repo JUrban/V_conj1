@@ -1,0 +1,88 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t14_quaterni__gen_004
+% SZS output start Proof for t14_quaterni__gen_004
+fof(f1,axiom,(
+  k4_quaterni = k11_quaterni),
+  file('t14_quaterni__gen_004',i_0_39)).
+fof(f44,axiom,(
+  k6_quaterni(k6_numbers,k6_numbers,np__1,k6_numbers) = k11_quaterni),
+  file('t14_quaterni__gen_004',i_0_19)).
+fof(f45,plain,(
+  k11_quaterni = k6_quaterni(k6_numbers,k6_numbers,np__1,k6_numbers)),
+  inference(reorient_equations,[],[f44])).
+fof(f47,negated_conjecture,(
+  k10_quaterni(k11_quaterni,k11_quaterni) != k1_real_1(np__1)),
+  file('t14_quaterni__gen_004',i_0_76)).
+fof(f108,axiom,(
+  ( ! [X0] : (k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0) )),
+  file('t14_quaterni__gen_004',t14_quaterni__gen_003)).
+fof(f109,plain,(
+  ( ! [X0] : (t14_quaterni__gen_003 <=> k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0) )),
+  inference(claim_definition,[],[f108])).
+fof(f113,plain,(
+  ! [X0] : (t14_quaterni__gen_003 <=> k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0)),
+  inference(closure,[],[f109])).
+fof(f119,plain,(
+  ! [X0] : ((t14_quaterni__gen_003 | k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) != X0) & (k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0 | ~t14_quaterni__gen_003))),
+  inference(nnf_transformation,[],[f113])).
+fof(f127,plain,(
+  ( ! [X0] : (k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0 | ~t14_quaterni__gen_003) )),
+  inference(cnf_transformation,[],[f119])).
+fof(f128,plain,(
+  ( ! [X0] : (t14_quaterni__gen_003 | k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) != X0) )),
+  inference(cnf_transformation,[],[f119])).
+fof(f146,plain,(
+  t14_quaterni__gen_003),
+  inference(equality_resolution,[],[f128])).
+fof(f158,definition,(
+  spl0_3 <=> t14_quaterni__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f162,definition,(
+  spl0_4 <=> ! [X0] : k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f163,plain,(
+  ( ! [X0] : (k6_quaterni(k9_real_1(k7_real_1(k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers)),k8_real_1(k6_numbers,k4_xcmplx_0(k6_numbers))),k1_real_1(k6_numbers)),np__0,k10_quaterni(np__1,k6_numbers),k1_numbers) = X0) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f162])).
+fof(f164,plain,(
+  ~spl0_3 | spl0_4),
+  inference(avatar_split_clause,[],[f127,f162,f158])).
+fof(f165,plain,(
+  spl0_3),
+  inference(avatar_split_clause,[],[f146,f158])).
+fof(f202,plain,(
+  k1_real_1(np__1) != k10_quaterni(k6_quaterni(k6_numbers,k6_numbers,np__1,k6_numbers),k6_quaterni(k6_numbers,k6_numbers,np__1,k6_numbers))),
+  inference(backward_demodulation,[],[f47,f45])).
+fof(f205,plain,(
+  k4_quaterni = k6_quaterni(k6_numbers,k6_numbers,np__1,k6_numbers)),
+  inference(backward_demodulation,[],[f45,f1])).
+fof(f206,plain,(
+  k1_real_1(np__1) != k10_quaterni(k4_quaterni,k4_quaterni)),
+  inference(backward_demodulation,[],[f202,f205])).
+fof(f235,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_4),
+  inference(superposition,[],[f163,f163])).
+fof(f236,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f206,f235])).
+fof(f237,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f236])).
+cnf(s6, plain, ~spl0_3 | spl0_4, inference(sat_conversion,[],[f164])).
+cnf(s8, plain, spl0_3, inference(sat_conversion,[],[f165])).
+cnf(s122, plain, ~spl0_4, inference(sat_conversion,[],[f237])).
+cnf(s124, plain, $false, inference(rat,[],[s6,s122,s8])).
+fof(f238,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s124])).
+% SZS output end Proof for t14_quaterni__gen_004
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.190 s
+% Peak memory usage: 146 MB
+% Instructions burned: 895 (million)
+% ------------------------------
+% ------------------------------

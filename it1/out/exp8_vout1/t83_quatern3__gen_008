@@ -1,0 +1,241 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t83_quatern3__gen_008
+% SZS output start Proof for t83_quatern3__gen_008
+fof(f1,axiom,(
+  np__1 = k22_quaterni),
+  file('t83_quatern3__gen_008',i_0_4)).
+fof(f2,axiom,(
+  k2_quatern2 = k22_quaterni),
+  file('t83_quatern3__gen_008',i_0_13)).
+fof(f3,plain,(
+  k22_quaterni = k2_quatern2),
+  inference(reorient_equations,[],[f2])).
+fof(f20,axiom,(
+  m1_subset_1(np__1,k1_numbers)),
+  file('t83_quatern3__gen_008',i_0_28)).
+fof(f30,negated_conjecture,(
+  k4_quatern3(k2_quatern2) != np__1),
+  file('t83_quatern3__gen_008',i_0_43)).
+fof(f31,plain,(
+  np__1 != k4_quatern3(k2_quatern2)),
+  inference(reorient_equations,[],[f30])).
+fof(f46,axiom,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = X0 | X1 != k6_numbers | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) )),
+  file('t83_quatern3__gen_008',i_0_9)).
+fof(f47,plain,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = X0 | k6_numbers != X1 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) )),
+  inference(reorient_equations,[],[f46])).
+fof(f48,axiom,(
+  ( ! [X0,X1] : (k6_quaterni(X0,X1,k6_numbers,k6_numbers) = k5_arytm_0(X0,X1) | ~m1_subset_1(X1,k1_numbers) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t83_quatern3__gen_008',i_0_42)).
+fof(f49,plain,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = k6_quaterni(X0,X1,k6_numbers,k6_numbers) | ~m1_subset_1(X1,k1_numbers) | ~m1_subset_1(X0,k1_numbers)) )),
+  inference(reorient_equations,[],[f48])).
+fof(f51,axiom,(
+  ( ! [X2,X3,X0,X1] : (k18_quaterni(k6_quaterni(X0,X1,X2,X3)) = X1 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~m1_subset_1(X1,k1_numbers) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t83_quatern3__gen_008',i_0_38)).
+fof(f61,axiom,(
+  ( ! [X0] : (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t83_quatern3__gen_008',t83_quatern3__gen_002)).
+fof(f62,plain,(
+  ( ! [X0] : (t83_quatern3__gen_002 <=> (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers))) )),
+  inference(claim_definition,[],[f61])).
+fof(f66,axiom,(
+  ( ! [X0] : (k27_quaterni(k6_numbers,X0) = k4_quatern3(X0) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t83_quatern3__gen_008',t83_quatern3__gen_004)).
+fof(f67,plain,(
+  ( ! [X0] : (k4_quatern3(X0) = k27_quaterni(k6_numbers,X0) | ~m1_subset_1(X0,k1_numbers)) )),
+  inference(reorient_equations,[],[f66])).
+fof(f68,plain,(
+  ( ! [X0] : (t83_quatern3__gen_004 <=> (k27_quaterni(k6_numbers,X0) = k4_quatern3(X0) | ~m1_subset_1(X0,k1_numbers))) )),
+  inference(claim_definition,[],[f67])).
+fof(f81,plain,(
+  ! [X0] : (t83_quatern3__gen_002 <=> (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers)))),
+  inference(closure,[],[f62])).
+fof(f83,plain,(
+  ! [X0] : (t83_quatern3__gen_004 <=> (k27_quaterni(k6_numbers,X0) = k4_quatern3(X0) | ~m1_subset_1(X0,k1_numbers)))),
+  inference(closure,[],[f68])).
+fof(f90,plain,(
+  ! [X0] : ((t83_quatern3__gen_002 | (k27_quaterni(k6_numbers,X0) != X0 & m1_subset_1(X0,k1_numbers))) & ((k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers)) | ~t83_quatern3__gen_002))),
+  inference(nnf_transformation,[],[f81])).
+fof(f91,plain,(
+  ! [X0] : ((t83_quatern3__gen_002 | (k27_quaterni(k6_numbers,X0) != X0 & m1_subset_1(X0,k1_numbers))) & (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers) | ~t83_quatern3__gen_002))),
+  inference(flattening,[],[f90])).
+fof(f94,plain,(
+  ! [X0] : ((t83_quatern3__gen_004 | (k4_quatern3(X0) != k27_quaterni(k6_numbers,X0) & m1_subset_1(X0,k1_numbers))) & ((k27_quaterni(k6_numbers,X0) = k4_quatern3(X0) | ~m1_subset_1(X0,k1_numbers)) | ~t83_quatern3__gen_004))),
+  inference(nnf_transformation,[],[f83])).
+fof(f95,plain,(
+  ! [X0] : ((t83_quatern3__gen_004 | (k4_quatern3(X0) != k27_quaterni(k6_numbers,X0) & m1_subset_1(X0,k1_numbers))) & (k27_quaterni(k6_numbers,X0) = k4_quatern3(X0) | ~m1_subset_1(X0,k1_numbers) | ~t83_quatern3__gen_004))),
+  inference(flattening,[],[f94])).
+fof(f107,plain,(
+  ( ! [X0] : (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers) | ~t83_quatern3__gen_002) )),
+  inference(cnf_transformation,[],[f91])).
+fof(f108,plain,(
+  ( ! [X0] : (t83_quatern3__gen_002 | m1_subset_1(X0,k1_numbers)) )),
+  inference(cnf_transformation,[],[f91])).
+fof(f113,plain,(
+  ( ! [X0] : (k4_quatern3(X0) = k27_quaterni(k6_numbers,X0) | ~m1_subset_1(X0,k1_numbers) | ~t83_quatern3__gen_004) )),
+  inference(cnf_transformation,[],[f95])).
+fof(f114,plain,(
+  ( ! [X0] : (t83_quatern3__gen_004 | m1_subset_1(X0,k1_numbers)) )),
+  inference(cnf_transformation,[],[f95])).
+fof(f130,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(k6_numbers,k1_numbers)) )),
+  inference(equality_resolution,[],[f47])).
+fof(f140,definition,(
+  spl0_3 <=> ! [X0] : m1_subset_1(X0,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f141,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f140])).
+fof(f198,definition,(
+  spl0_17 <=> t83_quatern3__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f202,definition,(
+  spl0_18 <=> ! [X0] : (k4_quatern3(X0) = k27_quaterni(k6_numbers,X0) | ~m1_subset_1(X0,k1_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f203,plain,(
+  ( ! [X0] : (k4_quatern3(X0) = k27_quaterni(k6_numbers,X0) | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f202])).
+fof(f204,plain,(
+  ~spl0_17 | spl0_18),
+  inference(avatar_split_clause,[],[f113,f202,f198])).
+fof(f205,plain,(
+  spl0_3 | spl0_17),
+  inference(avatar_split_clause,[],[f114,f198,f140])).
+fof(f221,definition,(
+  spl0_22 <=> t83_quatern3__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f225,definition,(
+  spl0_23 <=> ! [X0] : (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f226,plain,(
+  ( ! [X0] : (k27_quaterni(k6_numbers,X0) = X0 | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_23),
+  inference(avatar_component_clause,[],[f225])).
+fof(f227,plain,(
+  ~spl0_22 | spl0_23),
+  inference(avatar_split_clause,[],[f107,f225,f221])).
+fof(f228,plain,(
+  spl0_3 | spl0_22),
+  inference(avatar_split_clause,[],[f108,f221,f140])).
+fof(f244,definition,(
+  spl0_27 <=> m1_subset_1(k6_numbers,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_27])],[avatar_definition])).
+fof(f246,plain,(
+  ~m1_subset_1(k6_numbers,k1_numbers) | spl0_27),
+  inference(avatar_component_clause,[],[f244])).
+fof(f248,definition,(
+  spl0_28 <=> ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f249,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_28),
+  inference(avatar_component_clause,[],[f248])).
+fof(f250,plain,(
+  ~spl0_27 | spl0_28),
+  inference(avatar_split_clause,[],[f130,f248,f244])).
+fof(f253,plain,(
+  np__1 != k4_quatern3(k22_quaterni)),
+  inference(backward_demodulation,[],[f31,f3])).
+fof(f257,plain,(
+  m1_subset_1(k22_quaterni,k1_numbers)),
+  inference(backward_demodulation,[],[f20,f1])).
+fof(f260,plain,(
+  k22_quaterni != k4_quatern3(k22_quaterni)),
+  inference(forward_demodulation,[],[f253,f1])).
+fof(f264,plain,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = k6_quaterni(X0,X1,k6_numbers,k6_numbers) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f49,f141])).
+fof(f266,plain,(
+  ( ! [X2,X3,X0,X1] : (k18_quaterni(k6_quaterni(X0,X1,X2,X3)) = X1 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f51,f141])).
+fof(f275,plain,(
+  $false | (~spl0_3 | spl0_27)),
+  inference(forward_subsumption_resolution,[],[f246,f141])).
+fof(f276,plain,(
+  ~spl0_3 | spl0_27),
+  inference(avatar_contradiction_clause,[],[f275])).
+fof(f280,plain,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = k6_quaterni(X0,X1,k6_numbers,k6_numbers)) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f264,f141])).
+fof(f282,plain,(
+  ( ! [X2,X3,X0,X1] : (k18_quaterni(k6_quaterni(X0,X1,X2,X3)) = X1 | ~m1_subset_1(X2,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f266,f141])).
+fof(f298,plain,(
+  ( ! [X2,X3,X0,X1] : (k18_quaterni(k6_quaterni(X0,X1,X2,X3)) = X1 | ~m1_subset_1(X1,k1_numbers)) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f282,f141])).
+fof(f307,plain,(
+  ( ! [X2,X3,X0,X1] : (k18_quaterni(k6_quaterni(X0,X1,X2,X3)) = X1) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f298,f141])).
+fof(f313,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0) ) | (~spl0_3 | ~spl0_28)),
+  inference(forward_subsumption_resolution,[],[f249,f141])).
+fof(f324,plain,(
+  ( ! [X0] : (k6_quaterni(X0,k6_numbers,k6_numbers,k6_numbers) = X0) ) | (~spl0_3 | ~spl0_28)),
+  inference(forward_demodulation,[],[f313,f280])).
+fof(f362,definition,(
+  spl0_29 <=> ! [X0] : k6_numbers = X0),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f363,plain,(
+  ( ! [X0] : (k6_numbers = X0) ) | ~spl0_29),
+  inference(avatar_component_clause,[],[f362])).
+fof(f453,plain,(
+  ( ! [X0] : (k6_numbers = k18_quaterni(X0)) ) | (~spl0_3 | ~spl0_28)),
+  inference(superposition,[],[f307,f324])).
+fof(f458,plain,(
+  ( ! [X1] : (k6_numbers = X1) ) | (~spl0_3 | ~spl0_28)),
+  inference(backward_demodulation,[],[f307,f453])).
+fof(f464,plain,(
+  spl0_29 | ~spl0_3 | ~spl0_28),
+  inference(avatar_split_clause,[],[f458,f248,f140,f362])).
+fof(f485,plain,(
+  k22_quaterni != k6_numbers | ~spl0_29),
+  inference(forward_demodulation,[],[f260,f363])).
+fof(f492,plain,(
+  $false | ~spl0_29),
+  inference(forward_subsumption_resolution,[],[f485,f363])).
+fof(f493,plain,(
+  ~spl0_29),
+  inference(avatar_contradiction_clause,[],[f492])).
+fof(f531,plain,(
+  k22_quaterni != k27_quaterni(k6_numbers,k22_quaterni) | ~m1_subset_1(k22_quaterni,k1_numbers) | ~spl0_18),
+  inference(superposition,[],[f260,f203])).
+fof(f532,plain,(
+  ~m1_subset_1(k22_quaterni,k1_numbers) | (~spl0_18 | ~spl0_23)),
+  inference(forward_subsumption_resolution,[],[f531,f226])).
+fof(f533,plain,(
+  $false | (~spl0_18 | ~spl0_23)),
+  inference(forward_subsumption_resolution,[],[f532,f257])).
+fof(f534,plain,(
+  ~spl0_18 | ~spl0_23),
+  inference(avatar_contradiction_clause,[],[f533])).
+cnf(s30, plain, ~spl0_17 | spl0_18, inference(sat_conversion,[],[f204])).
+cnf(s32, plain, spl0_3 | spl0_17, inference(sat_conversion,[],[f205])).
+cnf(s42, plain, ~spl0_22 | spl0_23, inference(sat_conversion,[],[f227])).
+cnf(s44, plain, spl0_3 | spl0_22, inference(sat_conversion,[],[f228])).
+cnf(s61, plain, ~spl0_27 | spl0_28, inference(sat_conversion,[],[f250])).
+cnf(s115, plain, ~spl0_3 | spl0_27, inference(sat_conversion,[],[f276])).
+cnf(s256, plain, ~spl0_3 | ~spl0_28 | spl0_29, inference(sat_conversion,[],[f464])).
+cnf(s287, plain, ~spl0_29, inference(sat_conversion,[],[f493])).
+cnf(s341, plain, ~spl0_18 | ~spl0_23, inference(sat_conversion,[],[f534])).
+cnf(s344, plain, ~spl0_3 | ~spl0_28, inference(rat,[],[s256,s287])).
+cnf(s347, plain, ~spl0_3, inference(rat,[],[s61,s115,s344])).
+cnf(s348, plain, spl0_22, inference(rat,[],[s44,s347])).
+cnf(s349, plain, spl0_17, inference(rat,[],[s32,s347])).
+cnf(s353, plain, spl0_23, inference(rat,[],[s42,s348])).
+cnf(s354, plain, spl0_18, inference(rat,[],[s30,s349])).
+cnf(s358, plain, $false, inference(rat,[],[s341,s353,s354])).
+fof(f535,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s358])).
+% SZS output end Proof for t83_quatern3__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.162 s
+% Peak memory usage: 146 MB
+% Instructions burned: 940 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,109 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t38_group_3__gen_010
+% SZS output start Proof for t38_group_3__gen_010
+fof(f11,negated_conjecture,(
+  k3_group_3(esk7_0,k6_domain_1(u1_struct_0(esk7_0),esk8_0),k7_domain_1(u1_struct_0(esk7_0),esk9_0,esk10_0)) != k7_domain_1(u1_struct_0(esk7_0),k2_group_3(esk7_0,esk8_0,esk9_0),k2_group_3(esk7_0,esk8_0,esk10_0))),
+  file('t38_group_3__gen_010',i_0_40)).
+fof(f22,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X3,X2)) )),
+  file('t38_group_3__gen_010',i_0_13)).
+fof(f23,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X3,X2) != X1) )),
+  inference(reorient_equations,[],[f22])).
+fof(f29,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | X3 != k2_tarski(X2,X1) | ~r2_hidden(X0,X3)) )),
+  file('t38_group_3__gen_010',i_0_15)).
+fof(f30,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | k2_tarski(X2,X1) != X3 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f29])).
+fof(f62,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k2_tarski(X0,X2) != X1) )),
+  file('t38_group_3__gen_010',t38_group_3__gen_002)).
+fof(f63,plain,(
+  ( ! [X2,X0,X1] : (t38_group_3__gen_002 <=> (X0 = X1 | k2_tarski(X0,X2) != X1)) )),
+  inference(claim_definition,[],[f62])).
+fof(f84,plain,(
+  ! [X2,X1,X0] : (t38_group_3__gen_002 <=> (X0 = X1 | k2_tarski(X0,X2) != X1))),
+  inference(closure,[],[f63])).
+fof(f98,plain,(
+  ! [X2,X1,X0] : ((t38_group_3__gen_002 | (X0 != X1 & k2_tarski(X0,X2) = X1)) & ((X0 = X1 | k2_tarski(X0,X2) != X1) | ~t38_group_3__gen_002))),
+  inference(nnf_transformation,[],[f84])).
+fof(f99,plain,(
+  ! [X2,X1,X0] : ((t38_group_3__gen_002 | (X0 != X1 & k2_tarski(X0,X2) = X1)) & (X0 = X1 | k2_tarski(X0,X2) != X1 | ~t38_group_3__gen_002))),
+  inference(flattening,[],[f98])).
+fof(f100,plain,(
+  ! [X0,X1,X2] : ((t38_group_3__gen_002 | (X1 != X2 & k2_tarski(X2,X0) = X1)) & (X1 = X2 | k2_tarski(X2,X0) != X1 | ~t38_group_3__gen_002))),
+  inference(rectify,[],[f99])).
+fof(f127,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | k2_tarski(X2,X0) != X1 | ~t38_group_3__gen_002) )),
+  inference(cnf_transformation,[],[f100])).
+fof(f129,plain,(
+  ( ! [X2,X1] : (t38_group_3__gen_002 | X1 != X2) )),
+  inference(cnf_transformation,[],[f100])).
+fof(f172,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X3,X2) != X1) )),
+  inference(equality_resolution,[],[f23])).
+fof(f173,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X3,X2))) )),
+  inference(equality_resolution,[],[f172])).
+fof(f176,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X0 = X2 | ~r2_hidden(X0,k2_tarski(X2,X1))) )),
+  inference(equality_resolution,[],[f30])).
+fof(f178,plain,(
+  t38_group_3__gen_002),
+  inference(equality_resolution,[],[f129])).
+fof(f179,plain,(
+  ( ! [X2,X0] : (k2_tarski(X2,X0) = X2 | ~t38_group_3__gen_002) )),
+  inference(equality_resolution,[],[f127])).
+fof(f327,definition,(
+  spl0_32 <=> t38_group_3__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f331,definition,(
+  spl0_33 <=> ! [X2,X0] : k2_tarski(X2,X0) = X2),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f332,plain,(
+  ( ! [X2,X0] : (k2_tarski(X2,X0) = X2) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f331])).
+fof(f333,plain,(
+  ~spl0_32 | spl0_33),
+  inference(avatar_split_clause,[],[f179,f331,f327])).
+fof(f338,plain,(
+  spl0_32),
+  inference(avatar_split_clause,[],[f178,f327])).
+fof(f358,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,X3)) ) | ~spl0_33),
+  inference(backward_demodulation,[],[f173,f332])).
+fof(f360,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X2) | X0 = X1 | X0 = X2) ) | ~spl0_33),
+  inference(backward_demodulation,[],[f176,f332])).
+fof(f367,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X0,X2) | X0 = X2) ) | ~spl0_33),
+  inference(condensation,[],[f360])).
+fof(f371,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_33),
+  inference(global_subsumption,[],[f358,f367])).
+fof(f412,plain,(
+  $false | ~spl0_33),
+  inference(forward_subsumption_resolution,[],[f11,f371])).
+fof(f413,plain,(
+  ~spl0_33),
+  inference(avatar_contradiction_clause,[],[f412])).
+cnf(s76, plain, ~spl0_32 | spl0_33, inference(sat_conversion,[],[f333])).
+cnf(s80, plain, spl0_32, inference(sat_conversion,[],[f338])).
+cnf(s182, plain, ~spl0_33, inference(sat_conversion,[],[f413])).
+cnf(s188, plain, $false, inference(rat,[],[s76,s182,s80])).
+fof(f420,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s188])).
+% SZS output end Proof for t38_group_3__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.133 s
+% Peak memory usage: 145 MB
+% Instructions burned: 832 (million)
+% ------------------------------
+% ------------------------------

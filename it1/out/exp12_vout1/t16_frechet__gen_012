@@ -1,0 +1,159 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t16_frechet__gen_012
+% SZS output start Proof for t16_frechet__gen_012
+fof(f12,axiom,(
+  ( ! [X0,X1] : (v1_funct_1(k7_funcop_1(X0,X1))) )),
+  file('t16_frechet__gen_012',i_0_51)).
+fof(f13,axiom,(
+  ( ! [X0,X1] : (k9_xtuple_0(k7_funcop_1(X0,X1)) = X0) )),
+  file('t16_frechet__gen_012',i_0_69)).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(k7_funcop_1(X0,X1),k1_zfmisc_1(k2_zfmisc_1(X0,k1_tarski(X1))))) )),
+  file('t16_frechet__gen_012',i_0_49)).
+fof(f20,negated_conjecture,(
+  k8_relat_1(k1_funct_4(k4_relat_1(esk8_0),k7_funcop_1(esk9_0,esk11_0)),k4_xboole_0(esk10_0,k1_tarski(esk11_0))) != k7_subset_1(esk10_0,k4_xboole_0(esk10_0,esk9_0),k1_tarski(esk11_0))),
+  file('t16_frechet__gen_012',i_0_84)).
+fof(f26,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t16_frechet__gen_012',i_0_20)).
+fof(f27,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f26])).
+fof(f31,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X2 != k1_tarski(X1) | ~r2_hidden(X0,X2)) )),
+  file('t16_frechet__gen_012',i_0_21)).
+fof(f32,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k1_tarski(X1) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f31])).
+fof(f56,axiom,(
+  ( ! [X2,X0,X1] : (k1_funct_1(k7_funcop_1(X0,X1),X2) = X1 | ~r2_hidden(X2,X0)) )),
+  file('t16_frechet__gen_012',i_0_83)).
+fof(f80,axiom,(
+  ( ! [X2,X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X1,X2))) | v1_relat_1(X0)) )),
+  file('t16_frechet__gen_012',i_0_1)).
+fof(f84,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X1 != k8_relat_1(X2,X3) | ~v1_relat_1(X2) | ~v1_funct_1(X2) | ~r2_hidden(X0,k9_xtuple_0(X2)) | ~r2_hidden(k1_funct_1(X2,X0),X3)) )),
+  file('t16_frechet__gen_012',i_0_41)).
+fof(f85,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k8_relat_1(X2,X3) != X1 | ~v1_relat_1(X2) | ~v1_funct_1(X2) | ~r2_hidden(X0,k9_xtuple_0(X2)) | ~r2_hidden(k1_funct_1(X2,X0),X3)) )),
+  inference(reorient_equations,[],[f84])).
+fof(f117,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,k8_relat_1(X2,X1))) )),
+  file('t16_frechet__gen_012',t16_frechet__gen_001)).
+fof(f118,plain,(
+  ( ! [X2,X0,X1] : (t16_frechet__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,k8_relat_1(X2,X1)))) )),
+  inference(claim_definition,[],[f117])).
+fof(f144,plain,(
+  ! [X2,X1,X0] : (t16_frechet__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,k8_relat_1(X2,X1))))),
+  inference(closure,[],[f118])).
+fof(f157,plain,(
+  ! [X2,X1,X0] : ((t16_frechet__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,k8_relat_1(X2,X1)))) & ((r2_hidden(X0,X1) | ~r2_hidden(X0,k8_relat_1(X2,X1))) | ~t16_frechet__gen_001))),
+  inference(nnf_transformation,[],[f144])).
+fof(f158,plain,(
+  ! [X2,X1,X0] : ((t16_frechet__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,k8_relat_1(X2,X1)))) & (r2_hidden(X0,X1) | ~r2_hidden(X0,k8_relat_1(X2,X1)) | ~t16_frechet__gen_001))),
+  inference(flattening,[],[f157])).
+fof(f159,plain,(
+  ! [X0,X1,X2] : ((t16_frechet__gen_001 | (~r2_hidden(X2,X1) & r2_hidden(X2,k8_relat_1(X0,X1)))) & (r2_hidden(X2,X1) | ~r2_hidden(X2,k8_relat_1(X0,X1)) | ~t16_frechet__gen_001))),
+  inference(rectify,[],[f158])).
+fof(f192,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,k8_relat_1(X0,X1)) | ~t16_frechet__gen_001) )),
+  inference(cnf_transformation,[],[f159])).
+fof(f194,plain,(
+  ( ! [X2,X1] : (t16_frechet__gen_001 | ~r2_hidden(X2,X1)) )),
+  inference(cnf_transformation,[],[f159])).
+fof(f238,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f27])).
+fof(f239,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f238])).
+fof(f241,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,k1_tarski(X1)) | X0 = X1) )),
+  inference(equality_resolution,[],[f32])).
+fof(f254,plain,(
+  ( ! [X2,X3,X0] : (r2_hidden(X0,k8_relat_1(X2,X3)) | ~v1_relat_1(X2) | ~v1_funct_1(X2) | ~r2_hidden(X0,k9_xtuple_0(X2)) | ~r2_hidden(k1_funct_1(X2,X0),X3)) )),
+  inference(equality_resolution,[],[f85])).
+fof(f433,definition,(
+  spl0_42 <=> t16_frechet__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_42])],[avatar_definition])).
+fof(f437,definition,(
+  spl0_43 <=> ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,k8_relat_1(X0,X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_43])],[avatar_definition])).
+fof(f438,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k8_relat_1(X0,X1)) | r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(avatar_component_clause,[],[f437])).
+fof(f439,plain,(
+  ~spl0_42 | spl0_43),
+  inference(avatar_split_clause,[],[f192,f437,f433])).
+fof(f445,definition,(
+  spl0_45 <=> ! [X2,X1] : ~r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_45])],[avatar_definition])).
+fof(f446,plain,(
+  ( ! [X2,X1] : (~r2_hidden(X2,X1)) ) | ~spl0_45),
+  inference(avatar_component_clause,[],[f445])).
+fof(f447,plain,(
+  spl0_45 | spl0_42),
+  inference(avatar_split_clause,[],[f194,f433,f445])).
+fof(f1474,plain,(
+  $false | ~spl0_45),
+  inference(backward_subsumption_resolution,[],[f239,f446])).
+fof(f1566,plain,(
+  ~spl0_45),
+  inference(avatar_contradiction_clause,[],[f1474])).
+fof(f3096,plain,(
+  ( ! [X0,X1] : (v1_relat_1(k7_funcop_1(X0,X1))) )),
+  inference(resolution,[],[f18,f80])).
+fof(f3490,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(k1_funct_1(X0,X1),X2) | ~v1_funct_1(X0) | ~r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0) | r2_hidden(X1,X2)) ) | ~spl0_43),
+  inference(resolution,[],[f254,f438])).
+fof(f3505,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X0,X3) | ~v1_funct_1(k7_funcop_1(X1,X0)) | ~r2_hidden(X2,k9_xtuple_0(k7_funcop_1(X1,X0))) | ~v1_relat_1(k7_funcop_1(X1,X0)) | r2_hidden(X2,X3) | ~r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(superposition,[],[f3490,f56])).
+fof(f3509,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X0,X3) | ~r2_hidden(X2,k9_xtuple_0(k7_funcop_1(X1,X0))) | ~v1_relat_1(k7_funcop_1(X1,X0)) | r2_hidden(X2,X3) | ~r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(forward_subsumption_resolution,[],[f3505,f12])).
+fof(f3511,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X0,X3) | ~r2_hidden(X2,k9_xtuple_0(k7_funcop_1(X1,X0))) | r2_hidden(X2,X3) | ~r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(forward_subsumption_resolution,[],[f3509,f3096])).
+fof(f3512,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X0,X3) | r2_hidden(X2,X3) | ~r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(forward_demodulation,[],[f3511,f13])).
+fof(f3513,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X2,X3) | ~r2_hidden(X0,X3) | ~r2_hidden(X2,X1)) ) | ~spl0_43),
+  inference(duplicate_literal_removal,[],[f3512])).
+fof(f3523,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X0,k1_tarski(X1)) | ~r2_hidden(X2,X3) | X1 = X2) ) | ~spl0_43),
+  inference(resolution,[],[f3513,f241])).
+fof(f3569,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | X0 = X2) ) | ~spl0_43),
+  inference(resolution,[],[f3523,f239])).
+fof(f3655,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_43),
+  inference(resolution,[],[f3569,f239])).
+fof(f3706,plain,(
+  $false | ~spl0_43),
+  inference(backward_subsumption_resolution,[],[f20,f3655])).
+fof(f3716,plain,(
+  ~spl0_43),
+  inference(avatar_contradiction_clause,[],[f3706])).
+cnf(s82, plain, ~spl0_42 | spl0_43, inference(sat_conversion,[],[f439])).
+cnf(s86, plain, spl0_42 | spl0_45, inference(sat_conversion,[],[f447])).
+cnf(s837, plain, ~spl0_45, inference(sat_conversion,[],[f1566])).
+cnf(s2085, plain, ~spl0_43, inference(sat_conversion,[],[f3716])).
+cnf(s2193, plain, spl0_42, inference(rat,[],[s86,s837])).
+cnf(s2194, plain, $false, inference(rat,[],[s82,s2085,s2193])).
+fof(f3886,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s2194])).
+% SZS output end Proof for t16_frechet__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.301 s
+% Peak memory usage: 151 MB
+% Instructions burned: 1674 (million)
+% ------------------------------
+% ------------------------------

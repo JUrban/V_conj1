@@ -1,0 +1,94 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_ftacell1__gen_014
+% SZS output start Proof for t3_ftacell1__gen_014
+fof(f3,axiom,(
+  ( ! [X0,X1] : (k2_xboole_0(X0,X1) = k2_xboole_0(X1,X0)) )),
+  file('t3_ftacell1__gen_014',i_0_2)).
+fof(f33,axiom,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | k6_subset_1(k1_tarski(X0),X1) != k1_xboole_0) )),
+  file('t3_ftacell1__gen_014',i_0_55)).
+fof(f34,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | k1_xboole_0 != k6_subset_1(k1_tarski(X0),X1)) )),
+  inference(reorient_equations,[],[f33])).
+fof(f36,axiom,(
+  ( ! [X0,X1] : (k6_subset_1(k1_tarski(X0),X1) != k1_tarski(X0) | ~r2_hidden(X0,X1)) )),
+  file('t3_ftacell1__gen_014',i_0_53)).
+fof(f37,plain,(
+  ( ! [X0,X1] : (k1_tarski(X0) != k6_subset_1(k1_tarski(X0),X1) | ~r2_hidden(X0,X1)) )),
+  inference(reorient_equations,[],[f36])).
+fof(f101,axiom,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (k6_subset_1(k11_finseq_1(k8_facirc_1(X0,X1,X2,k14_twoscomp),k2_xboole_0(k1_tarski(X3),k2_twoscomp),k2_xboole_0(X0,X1)),X4) = X5) )),
+  file('t3_ftacell1__gen_014',t3_ftacell1__gen_013)).
+fof(f102,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (t3_ftacell1__gen_013 <=> k6_subset_1(k11_finseq_1(k8_facirc_1(X0,X1,X2,k14_twoscomp),k2_xboole_0(k1_tarski(X3),k2_twoscomp),k2_xboole_0(X0,X1)),X4) = X5) )),
+  inference(claim_definition,[],[f101])).
+fof(f117,plain,(
+  ! [X5,X4,X3,X2,X1,X0] : (t3_ftacell1__gen_013 <=> k6_subset_1(k11_finseq_1(k8_facirc_1(X0,X1,X2,k14_twoscomp),k2_xboole_0(k1_tarski(X3),k2_twoscomp),k2_xboole_0(X0,X1)),X4) = X5)),
+  inference(closure,[],[f102])).
+fof(f144,plain,(
+  ! [X5,X4,X3,X2,X1,X0] : ((t3_ftacell1__gen_013 | k6_subset_1(k11_finseq_1(k8_facirc_1(X0,X1,X2,k14_twoscomp),k2_xboole_0(k1_tarski(X3),k2_twoscomp),k2_xboole_0(X0,X1)),X4) != X5) & (k6_subset_1(k11_finseq_1(k8_facirc_1(X0,X1,X2,k14_twoscomp),k2_xboole_0(k1_tarski(X3),k2_twoscomp),k2_xboole_0(X0,X1)),X4) = X5 | ~t3_ftacell1__gen_013))),
+  inference(nnf_transformation,[],[f117])).
+fof(f145,plain,(
+  ! [X0,X1,X2,X3,X4,X5] : ((t3_ftacell1__gen_013 | k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) != X0) & (k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) = X0 | ~t3_ftacell1__gen_013))),
+  inference(rectify,[],[f144])).
+fof(f176,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) = X0 | ~t3_ftacell1__gen_013) )),
+  inference(cnf_transformation,[],[f145])).
+fof(f177,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (t3_ftacell1__gen_013 | k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) != X0) )),
+  inference(cnf_transformation,[],[f145])).
+fof(f193,plain,(
+  t3_ftacell1__gen_013),
+  inference(equality_resolution,[],[f177])).
+fof(f213,definition,(
+  spl0_4 <=> t3_ftacell1__gen_013),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f217,definition,(
+  spl0_5 <=> ! [X2,X3,X4,X0,X5,X1] : k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) = X0),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f218,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k1_tarski(X2),k2_twoscomp),k2_xboole_0(X5,X4)),X1) = X0) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f217])).
+fof(f219,plain,(
+  ~spl0_4 | spl0_5),
+  inference(avatar_split_clause,[],[f176,f217,f213])).
+fof(f220,plain,(
+  spl0_4),
+  inference(avatar_split_clause,[],[f193,f213])).
+fof(f448,plain,(
+  ( ! [X2,X3,X0,X1,X4,X5] : (k6_subset_1(k11_finseq_1(k8_facirc_1(X5,X4,X3,k14_twoscomp),k2_xboole_0(k2_twoscomp,k1_tarski(X2)),k2_xboole_0(X5,X4)),X1) = X0) ) | ~spl0_5),
+  inference(forward_demodulation,[],[f218,f3])).
+fof(f561,plain,(
+  ( ! [X0,X6] : (X0 = X6) ) | ~spl0_5),
+  inference(superposition,[],[f448,f448])).
+fof(f568,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1)) ) | ~spl0_5),
+  inference(backward_subsumption_resolution,[],[f34,f561])).
+fof(f575,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1)) ) | ~spl0_5),
+  inference(backward_subsumption_resolution,[],[f37,f561])).
+fof(f626,plain,(
+  $false | ~spl0_5),
+  inference(forward_subsumption_resolution,[],[f575,f568])).
+fof(f627,plain,(
+  ~spl0_5),
+  inference(avatar_contradiction_clause,[],[f626])).
+cnf(s6, plain, ~spl0_4 | spl0_5, inference(sat_conversion,[],[f219])).
+cnf(s8, plain, spl0_4, inference(sat_conversion,[],[f220])).
+cnf(s240, plain, ~spl0_5, inference(sat_conversion,[],[f627])).
+cnf(s243, plain, $false, inference(rat,[],[s6,s240,s8])).
+fof(f630,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s243])).
+% SZS output end Proof for t3_ftacell1__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.182 s
+% Peak memory usage: 147 MB
+% Instructions burned: 980 (million)
+% ------------------------------
+% ------------------------------

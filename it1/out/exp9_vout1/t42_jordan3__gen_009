@@ -1,0 +1,146 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t42_jordan3__gen_009
+% SZS output start Proof for t42_jordan3__gen_009
+fof(f1,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t42_jordan3__gen_009',i_0_112)).
+fof(f11,axiom,(
+  v1_xboole_0(np__0)),
+  file('t42_jordan3__gen_009',i_0_122)).
+fof(f16,axiom,(
+  v2_xxreal_0(np__2)),
+  file('t42_jordan3__gen_009',i_0_133)).
+fof(f18,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk1_1(X0))) )),
+  file('t42_jordan3__gen_009',i_0_94)).
+fof(f32,axiom,(
+  m1_subset_1(np__0,k5_numbers)),
+  file('t42_jordan3__gen_009',i_0_124)).
+fof(f49,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t42_jordan3__gen_009',i_0_153)).
+fof(f50,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f49])).
+fof(f53,axiom,(
+  ( ! [X0] : (~v7_ordinal1(X0) | v1_xxreal_0(X0)) )),
+  file('t42_jordan3__gen_009',i_0_14)).
+fof(f81,axiom,(
+  ( ! [X0] : (~v2_xxreal_0(X0) | ~v1_xboole_0(X0) | ~v1_xxreal_0(X0)) )),
+  file('t42_jordan3__gen_009',i_0_21)).
+fof(f84,axiom,(
+  ( ! [X0] : (v7_ordinal1(X0) | ~m1_subset_1(X0,k4_ordinal1)) )),
+  file('t42_jordan3__gen_009',i_0_30)).
+fof(f190,axiom,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t42_jordan3__gen_009',t42_jordan3__gen_009)).
+fof(f191,plain,(
+  ( ! [X0] : (t42_jordan3__gen_009 <=> (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f190])).
+fof(f200,plain,(
+  ! [X0] : (t42_jordan3__gen_009 <=> (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f191])).
+fof(f220,plain,(
+  ! [X0] : ((t42_jordan3__gen_009 | (~v2_xxreal_0(X0) & m1_subset_1(X0,k5_numbers))) & ((v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t42_jordan3__gen_009))),
+  inference(nnf_transformation,[],[f200])).
+fof(f221,plain,(
+  ! [X0] : ((t42_jordan3__gen_009 | (~v2_xxreal_0(X0) & m1_subset_1(X0,k5_numbers))) & (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t42_jordan3__gen_009))),
+  inference(flattening,[],[f220])).
+fof(f249,plain,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t42_jordan3__gen_009) )),
+  inference(cnf_transformation,[],[f221])).
+fof(f251,plain,(
+  ( ! [X0] : (t42_jordan3__gen_009 | ~v2_xxreal_0(X0)) )),
+  inference(cnf_transformation,[],[f221])).
+fof(f254,definition,(
+  spl0_1 <=> t42_jordan3__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f258,definition,(
+  spl0_2 <=> ! [X0] : (v2_xxreal_0(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f259,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k5_numbers) | v2_xxreal_0(X0)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f258])).
+fof(f260,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f249,f258,f254])).
+fof(f266,definition,(
+  spl0_4 <=> ! [X0] : ~v2_xxreal_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f267,plain,(
+  ( ! [X0] : (~v2_xxreal_0(X0)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f266])).
+fof(f268,plain,(
+  spl0_4 | spl0_1),
+  inference(avatar_split_clause,[],[f251,f254,f266])).
+fof(f395,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k5_numbers) | v7_ordinal1(X0)) )),
+  inference(backward_demodulation,[],[f84,f1])).
+fof(f408,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f16,f267])).
+fof(f410,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f408])).
+fof(f1073,definition,(
+  spl0_91 <=> m1_subset_1(k1_xboole_0,k5_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_91])],[avatar_definition])).
+fof(f1074,plain,(
+  m1_subset_1(k1_xboole_0,k5_numbers) | ~spl0_91),
+  inference(avatar_component_clause,[],[f1073])).
+fof(f1075,plain,(
+  ~m1_subset_1(k1_xboole_0,k5_numbers) | spl0_91),
+  inference(avatar_component_clause,[],[f1073])).
+fof(f2909,plain,(
+  v2_xxreal_0(k1_xboole_0) | (~spl0_2 | ~spl0_91)),
+  inference(resolution,[],[f1074,f259])).
+fof(f2913,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k5_numbers) | ~v1_xboole_0(X0)) ) | ~spl0_91),
+  inference(superposition,[],[f1074,f50])).
+fof(f2915,plain,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~v1_xboole_0(X0)) ) | (~spl0_2 | ~spl0_91)),
+  inference(superposition,[],[f2909,f50])).
+fof(f2963,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | (~spl0_2 | ~spl0_91)),
+  inference(global_subsumption,[],[f2915,f81,f2913,f395,f53])).
+fof(f2985,plain,(
+  $false | (~spl0_2 | ~spl0_91)),
+  inference(backward_subsumption_resolution,[],[f18,f2963])).
+fof(f3002,plain,(
+  ~spl0_2 | ~spl0_91),
+  inference(avatar_contradiction_clause,[],[f2985])).
+fof(f3129,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k5_numbers) | ~v1_xboole_0(X0)) ) | spl0_91),
+  inference(superposition,[],[f1075,f50])).
+fof(f3303,plain,(
+  ~v1_xboole_0(np__0) | spl0_91),
+  inference(resolution,[],[f3129,f32])).
+fof(f3309,plain,(
+  $false | spl0_91),
+  inference(forward_subsumption_resolution,[],[f3303,f11])).
+fof(f3310,plain,(
+  spl0_91),
+  inference(avatar_contradiction_clause,[],[f3309])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f260])).
+cnf(s6, plain, spl0_1 | spl0_4, inference(sat_conversion,[],[f268])).
+cnf(s223, plain, ~spl0_4, inference(sat_conversion,[],[f410])).
+cnf(s1356, plain, ~spl0_2 | ~spl0_91, inference(sat_conversion,[],[f3002])).
+cnf(s1461, plain, spl0_91, inference(sat_conversion,[],[f3310])).
+cnf(s1463, plain, ~spl0_2, inference(rat,[],[s1356,s1461])).
+cnf(s1519, plain, spl0_1, inference(rat,[],[s6,s223])).
+cnf(s1520, plain, $false, inference(rat,[],[s2,s1463,s1519])).
+fof(f3311,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1520])).
+% SZS output end Proof for t42_jordan3__gen_009
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.259 s
+% Peak memory usage: 150 MB
+% Instructions burned: 1441 (million)
+% ------------------------------
+% ------------------------------

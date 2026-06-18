@@ -1,0 +1,141 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t5_waybel23__gen_010
+% SZS output start Proof for t5_waybel23__gen_010
+fof(f1,negated_conjecture,(
+  esk15_0 = esk14_0),
+  file('t5_waybel23__gen_010',i_0_79)).
+fof(f8,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk7_1(X0))) )),
+  file('t5_waybel23__gen_010',i_0_39)).
+fof(f12,axiom,(
+  ( ! [X0] : (r1_tarski(X0,X0)) )),
+  file('t5_waybel23__gen_010',i_0_48)).
+fof(f18,negated_conjecture,(
+  ~r1_tarski(k11_waybel_0(esk13_0,esk15_0),k11_waybel_0(esk12_0,esk14_0))),
+  file('t5_waybel23__gen_010',i_0_78)).
+fof(f19,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t5_waybel23__gen_010',i_0_76)).
+fof(f20,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f19])).
+fof(f39,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(X0,k1_zfmisc_1(X1)) | ~r1_tarski(X0,X1)) )),
+  file('t5_waybel23__gen_010',i_0_69)).
+fof(f41,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(X1)) | ~v1_xboole_0(X1) | v1_xboole_0(X0)) )),
+  file('t5_waybel23__gen_010',i_0_2)).
+fof(f44,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk1_2(X0,X1),X0) | r1_tarski(X0,X1)) )),
+  file('t5_waybel23__gen_010',i_0_14)).
+fof(f111,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t5_waybel23__gen_010',t5_waybel23__gen_007)).
+fof(f112,plain,(
+  ( ! [X0,X1] : (t5_waybel23__gen_007 <=> (v1_xboole_0(X0) | ~r2_hidden(X1,X0))) )),
+  inference(claim_definition,[],[f111])).
+fof(f125,plain,(
+  ! [X1,X0] : (t5_waybel23__gen_007 <=> (v1_xboole_0(X0) | ~r2_hidden(X1,X0)))),
+  inference(closure,[],[f112])).
+fof(f140,plain,(
+  ! [X1,X0] : ((t5_waybel23__gen_007 | (~v1_xboole_0(X0) & r2_hidden(X1,X0))) & ((v1_xboole_0(X0) | ~r2_hidden(X1,X0)) | ~t5_waybel23__gen_007))),
+  inference(nnf_transformation,[],[f125])).
+fof(f141,plain,(
+  ! [X1,X0] : ((t5_waybel23__gen_007 | (~v1_xboole_0(X0) & r2_hidden(X1,X0))) & (v1_xboole_0(X0) | ~r2_hidden(X1,X0) | ~t5_waybel23__gen_007))),
+  inference(flattening,[],[f140])).
+fof(f142,plain,(
+  ! [X0,X1] : ((t5_waybel23__gen_007 | (~v1_xboole_0(X1) & r2_hidden(X0,X1))) & (v1_xboole_0(X1) | ~r2_hidden(X0,X1) | ~t5_waybel23__gen_007))),
+  inference(rectify,[],[f141])).
+fof(f167,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~r2_hidden(X0,X1) | ~t5_waybel23__gen_007) )),
+  inference(cnf_transformation,[],[f142])).
+fof(f169,plain,(
+  ( ! [X1] : (t5_waybel23__gen_007 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f142])).
+fof(f238,definition,(
+  spl0_12 <=> t5_waybel23__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f242,definition,(
+  spl0_13 <=> ! [X0,X1] : (v1_xboole_0(X1) | ~r2_hidden(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f243,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1) | v1_xboole_0(X1)) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f242])).
+fof(f244,plain,(
+  ~spl0_12 | spl0_13),
+  inference(avatar_split_clause,[],[f167,f242,f238])).
+fof(f250,definition,(
+  spl0_15 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f251,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_15),
+  inference(avatar_component_clause,[],[f250])).
+fof(f252,plain,(
+  spl0_15 | spl0_12),
+  inference(avatar_split_clause,[],[f169,f238,f250])).
+fof(f340,plain,(
+  ~r1_tarski(k11_waybel_0(esk13_0,esk15_0),k11_waybel_0(esk12_0,esk15_0))),
+  inference(backward_demodulation,[],[f18,f1])).
+fof(f435,plain,(
+  $false | ~spl0_15),
+  inference(backward_subsumption_resolution,[],[f8,f251])).
+fof(f439,plain,(
+  ~spl0_15),
+  inference(avatar_contradiction_clause,[],[f435])).
+fof(f525,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | v1_xboole_0(X0)) ) | ~spl0_13),
+  inference(resolution,[],[f243,f44])).
+fof(f657,plain,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | v1_xboole_0(X1) | ~r1_tarski(X1,X0)) )),
+  inference(resolution,[],[f41,f39])).
+fof(f678,plain,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | v1_xboole_0(X1)) ) | ~spl0_13),
+  inference(forward_subsumption_resolution,[],[f657,f525])).
+fof(f681,definition,(
+  spl0_58 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_58])],[avatar_definition])).
+fof(f682,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_58),
+  inference(avatar_component_clause,[],[f681])).
+fof(f683,plain,(
+  spl0_58 | spl0_15 | ~spl0_13),
+  inference(avatar_split_clause,[],[f678,f242,f250,f681])).
+fof(f684,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0) ) | ~spl0_58),
+  inference(backward_subsumption_resolution,[],[f20,f682])).
+fof(f800,plain,(
+  ~r1_tarski(k11_waybel_0(esk13_0,esk15_0),k1_xboole_0) | ~spl0_58),
+  inference(forward_demodulation,[],[f340,f684])).
+fof(f813,plain,(
+  ~r1_tarski(k1_xboole_0,k1_xboole_0) | ~spl0_58),
+  inference(forward_demodulation,[],[f800,f684])).
+fof(f823,plain,(
+  $false | ~spl0_58),
+  inference(forward_subsumption_resolution,[],[f813,f12])).
+fof(f824,plain,(
+  ~spl0_58),
+  inference(avatar_contradiction_clause,[],[f823])).
+cnf(s22, plain, ~spl0_12 | spl0_13, inference(sat_conversion,[],[f244])).
+cnf(s26, plain, spl0_12 | spl0_15, inference(sat_conversion,[],[f252])).
+cnf(s187, plain, ~spl0_15, inference(sat_conversion,[],[f439])).
+cnf(s331, plain, ~spl0_13 | spl0_15 | spl0_58, inference(sat_conversion,[],[f683])).
+cnf(s380, plain, ~spl0_58, inference(sat_conversion,[],[f824])).
+cnf(s382, plain, ~spl0_13 | spl0_15, inference(rat,[],[s331,s380])).
+cnf(s384, plain, ~spl0_13, inference(rat,[],[s382,s187])).
+cnf(s387, plain, spl0_12, inference(rat,[],[s26,s187])).
+cnf(s388, plain, $false, inference(rat,[],[s22,s384,s387])).
+fof(f825,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s388])).
+% SZS output end Proof for t5_waybel23__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.209 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1015 (million)
+% ------------------------------
+% ------------------------------

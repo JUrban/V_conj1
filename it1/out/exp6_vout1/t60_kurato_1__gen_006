@@ -1,0 +1,113 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t60_kurato_1__gen_006
+% SZS output start Proof for t60_kurato_1__gen_006
+fof(f3,axiom,(
+  v3_membered(k1_numbers)),
+  file('t60_kurato_1__gen_006',i_0_45)).
+fof(f25,axiom,(
+  m1_subset_1(np__4,k1_numbers)),
+  file('t60_kurato_1__gen_006',i_0_72)).
+fof(f29,axiom,(
+  r1_xxreal_0(np__1,np__2)),
+  file('t60_kurato_1__gen_006',i_0_53)).
+fof(f55,axiom,(
+  ~r1_xxreal_0(np__4,np__2)),
+  file('t60_kurato_1__gen_006',i_0_58)).
+fof(f66,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v3_membered(X1) | v1_xreal_0(X0)) )),
+  file('t60_kurato_1__gen_006',i_0_1)).
+fof(f138,axiom,(
+  ( ! [X0] : (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0)) )),
+  file('t60_kurato_1__gen_006',t60_kurato_1__gen_006)).
+fof(f139,plain,(
+  ( ! [X0] : (t60_kurato_1__gen_006 <=> (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f138])).
+fof(f145,plain,(
+  ! [X0] : (t60_kurato_1__gen_006 <=> (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f139])).
+fof(f159,plain,(
+  ! [X0] : ((t60_kurato_1__gen_006 | (~r1_xxreal_0(X0,np__2) & v1_xreal_0(X0))) & ((r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0)) | ~t60_kurato_1__gen_006))),
+  inference(nnf_transformation,[],[f145])).
+fof(f160,plain,(
+  ! [X0] : ((t60_kurato_1__gen_006 | (~r1_xxreal_0(X0,np__2) & v1_xreal_0(X0))) & (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0) | ~t60_kurato_1__gen_006))),
+  inference(flattening,[],[f159])).
+fof(f180,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0) | ~t60_kurato_1__gen_006) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f182,plain,(
+  ( ! [X0] : (t60_kurato_1__gen_006 | ~r1_xxreal_0(X0,np__2)) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f203,definition,(
+  spl0_1 <=> t60_kurato_1__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f207,definition,(
+  spl0_2 <=> ! [X0] : (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f208,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,np__2) | ~v1_xreal_0(X0)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f207])).
+fof(f209,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f180,f207,f203])).
+fof(f215,definition,(
+  spl0_4 <=> ! [X0] : ~r1_xxreal_0(X0,np__2)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f216,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,np__2)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f215])).
+fof(f217,plain,(
+  spl0_4 | spl0_1),
+  inference(avatar_split_clause,[],[f182,f203,f215])).
+fof(f328,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f29,f216])).
+fof(f329,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f328])).
+fof(f1650,definition,(
+  spl0_99 <=> v1_xreal_0(np__4)),
+  introduced(definition,[new_symbols(naming,[spl0_99])],[avatar_definition])).
+fof(f1651,plain,(
+  v1_xreal_0(np__4) | ~spl0_99),
+  inference(avatar_component_clause,[],[f1650])).
+fof(f1986,plain,(
+  ~v3_membered(k1_numbers) | v1_xreal_0(np__4)),
+  inference(resolution,[],[f25,f66])).
+fof(f1987,plain,(
+  v1_xreal_0(np__4)),
+  inference(forward_subsumption_resolution,[],[f1986,f3])).
+fof(f1988,plain,(
+  spl0_99),
+  inference(avatar_split_clause,[],[f1987,f1650])).
+fof(f1989,plain,(
+  ~v1_xreal_0(np__4) | ~spl0_2),
+  inference(resolution,[],[f55,f208])).
+fof(f1992,plain,(
+  $false | (~spl0_2 | ~spl0_99)),
+  inference(forward_subsumption_resolution,[],[f1989,f1651])).
+fof(f1993,plain,(
+  ~spl0_2 | ~spl0_99),
+  inference(avatar_contradiction_clause,[],[f1992])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f209])).
+cnf(s6, plain, spl0_1 | spl0_4, inference(sat_conversion,[],[f217])).
+cnf(s144, plain, ~spl0_4, inference(sat_conversion,[],[f329])).
+cnf(s610, plain, spl0_99, inference(sat_conversion,[],[f1988])).
+cnf(s612, plain, ~spl0_2 | ~spl0_99, inference(sat_conversion,[],[f1993])).
+cnf(s613, plain, ~spl0_2, inference(rat,[],[s612,s610])).
+cnf(s622, plain, spl0_1, inference(rat,[],[s6,s144])).
+cnf(s623, plain, $false, inference(rat,[],[s2,s613,s622])).
+fof(f1994,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s623])).
+% SZS output end Proof for t60_kurato_1__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.222 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1186 (million)
+% ------------------------------
+% ------------------------------

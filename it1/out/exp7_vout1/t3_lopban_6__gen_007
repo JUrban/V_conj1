@@ -1,0 +1,139 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_lopban_6__gen_007
+% SZS output start Proof for t3_lopban_6__gen_007
+fof(f1,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t3_lopban_6__gen_007',i_0_88)).
+fof(f29,negated_conjecture,(
+  m1_subset_1(esk18_0,k1_numbers)),
+  file('t3_lopban_6__gen_007',i_0_113)).
+fof(f33,negated_conjecture,(
+  ~r1_xxreal_0(esk18_0,k6_numbers)),
+  file('t3_lopban_6__gen_007',i_0_112)).
+fof(f40,axiom,(
+  ( ! [X0] : (v1_xxreal_0(X0) | ~v1_xreal_0(X0)) )),
+  file('t3_lopban_6__gen_007',i_0_7)).
+fof(f63,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | v1_xreal_0(X0)) )),
+  file('t3_lopban_6__gen_007',i_0_1)).
+fof(f76,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X0) | ~v1_xxreal_0(X1) | ~v1_xxreal_0(X0)) )),
+  file('t3_lopban_6__gen_007',i_0_90)).
+fof(f149,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) )),
+  file('t3_lopban_6__gen_007',t3_lopban_6__gen_006)).
+fof(f150,plain,(
+  ( ! [X0,X1] : (t3_lopban_6__gen_006 <=> (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f149])).
+fof(f158,plain,(
+  ! [X1,X0] : (t3_lopban_6__gen_006 <=> (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f150])).
+fof(f172,plain,(
+  ! [X1,X0] : ((t3_lopban_6__gen_006 | (~r1_xxreal_0(X0,k6_numbers) & ~r1_xxreal_0(X1,k6_numbers) & v1_xreal_0(X1) & v1_xreal_0(X0))) & ((r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) | ~t3_lopban_6__gen_006))),
+  inference(nnf_transformation,[],[f158])).
+fof(f173,plain,(
+  ! [X1,X0] : ((t3_lopban_6__gen_006 | (~r1_xxreal_0(X0,k6_numbers) & ~r1_xxreal_0(X1,k6_numbers) & v1_xreal_0(X1) & v1_xreal_0(X0))) & (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0) | ~t3_lopban_6__gen_006))),
+  inference(flattening,[],[f172])).
+fof(f174,plain,(
+  ! [X0,X1] : ((t3_lopban_6__gen_006 | (~r1_xxreal_0(X1,k6_numbers) & ~r1_xxreal_0(X0,k6_numbers) & v1_xreal_0(X0) & v1_xreal_0(X1))) & (r1_xxreal_0(X1,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0) | ~v1_xreal_0(X1) | ~t3_lopban_6__gen_006))),
+  inference(rectify,[],[f173])).
+fof(f195,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0) | ~v1_xreal_0(X1) | ~t3_lopban_6__gen_006) )),
+  inference(cnf_transformation,[],[f174])).
+fof(f197,plain,(
+  ( ! [X0] : (t3_lopban_6__gen_006 | v1_xreal_0(X0)) )),
+  inference(cnf_transformation,[],[f174])).
+fof(f199,plain,(
+  ( ! [X1] : (t3_lopban_6__gen_006 | ~r1_xxreal_0(X1,k6_numbers)) )),
+  inference(cnf_transformation,[],[f174])).
+fof(f215,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,X0) | ~v1_xxreal_0(X0)) )),
+  inference(condensation,[],[f76])).
+fof(f226,definition,(
+  spl0_3 <=> ! [X1] : v1_xreal_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f227,plain,(
+  ( ! [X1] : (v1_xreal_0(X1)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f226])).
+fof(f236,definition,(
+  spl0_5 <=> t3_lopban_6__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f240,definition,(
+  spl0_6 <=> ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f241,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f240])).
+fof(f242,plain,(
+  ~spl0_5 | spl0_6 | spl0_6),
+  inference(avatar_split_clause,[],[f195,f240,f240,f236])).
+fof(f244,plain,(
+  spl0_3 | spl0_5),
+  inference(avatar_split_clause,[],[f197,f236,f226])).
+fof(f246,definition,(
+  spl0_7 <=> ! [X0] : ~r1_xxreal_0(X0,k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f247,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,k6_numbers)) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f246])).
+fof(f249,plain,(
+  spl0_7 | spl0_5),
+  inference(avatar_split_clause,[],[f199,f236,f246])).
+fof(f344,plain,(
+  ~r1_xxreal_0(esk18_0,k1_xboole_0)),
+  inference(backward_demodulation,[],[f33,f1])).
+fof(f352,plain,(
+  ( ! [X0] : (v1_xxreal_0(X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f40,f227])).
+fof(f461,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k1_xboole_0) | ~v1_xreal_0(X0)) ) | ~spl0_6),
+  inference(forward_demodulation,[],[f241,f1])).
+fof(f492,plain,(
+  ~v1_xreal_0(esk18_0) | ~spl0_6),
+  inference(resolution,[],[f461,f344])).
+fof(f732,plain,(
+  v1_xreal_0(esk18_0)),
+  inference(resolution,[],[f63,f29])).
+fof(f735,plain,(
+  $false | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f732,f492])).
+fof(f736,plain,(
+  ~spl0_6),
+  inference(avatar_contradiction_clause,[],[f735])).
+fof(f797,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f215,f352])).
+fof(f802,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,k1_xboole_0)) ) | ~spl0_7),
+  inference(forward_demodulation,[],[f247,f1])).
+fof(f1281,plain,(
+  $false | (~spl0_3 | ~spl0_7)),
+  inference(resolution,[],[f797,f802])).
+fof(f1283,plain,(
+  ~spl0_3 | ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f1281])).
+cnf(s12, plain, spl0_6 | ~spl0_5 | spl0_6, inference(sat_conversion,[],[f242])).
+cnf(s13, plain, ~spl0_5 | spl0_6, inference(rat,[],[s12])).
+cnf(s17, plain, spl0_3 | spl0_5, inference(sat_conversion,[],[f244])).
+cnf(s21, plain, spl0_5 | spl0_7, inference(sat_conversion,[],[f249])).
+cnf(s395, plain, ~spl0_6, inference(sat_conversion,[],[f736])).
+cnf(s661, plain, ~spl0_3 | ~spl0_7, inference(sat_conversion,[],[f1283])).
+cnf(s666, plain, ~spl0_5, inference(rat,[],[s13,s395])).
+cnf(s667, plain, spl0_7, inference(rat,[],[s21,s666])).
+cnf(s668, plain, spl0_3, inference(rat,[],[s17,s666])).
+cnf(s669, plain, $false, inference(rat,[],[s661,s667,s668])).
+fof(f1284,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s669])).
+% SZS output end Proof for t3_lopban_6__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.192 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1161 (million)
+% ------------------------------
+% ------------------------------

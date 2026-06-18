@@ -1,0 +1,102 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t15_robbins4__gen_012
+% SZS output start Proof for t15_robbins4__gen_012
+fof(f73,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X2,X3)) )),
+  file('t15_robbins4__gen_012',i_0_24)).
+fof(f74,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X2,X3) != X1) )),
+  inference(reorient_equations,[],[f73])).
+fof(f77,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X1,X0)) )),
+  file('t15_robbins4__gen_012',i_0_1)).
+fof(f155,axiom,(
+  ( ! [X2,X3,X0,X1,X6,X7,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k4_enumset1(X3,X4,X5,X6,X7,X2)) )),
+  file('t15_robbins4__gen_012',i_0_34)).
+fof(f156,plain,(
+  ( ! [X2,X3,X0,X1,X6,X7,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | k4_enumset1(X3,X4,X5,X6,X7,X2) != X1) )),
+  inference(reorient_equations,[],[f155])).
+fof(f203,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k2_tarski(X2,X0) != X1 | ~r2_hidden(X0,X2)) )),
+  file('t15_robbins4__gen_012',t15_robbins4__gen_010)).
+fof(f204,plain,(
+  ( ! [X2,X0,X1] : (t15_robbins4__gen_010 <=> (X0 = X1 | k2_tarski(X2,X0) != X1 | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f203])).
+fof(f219,plain,(
+  ! [X2,X1,X0] : (t15_robbins4__gen_010 <=> (X0 = X1 | k2_tarski(X2,X0) != X1 | ~r2_hidden(X0,X2)))),
+  inference(closure,[],[f204])).
+fof(f245,plain,(
+  ! [X2,X1,X0] : ((t15_robbins4__gen_010 | (X0 != X1 & k2_tarski(X2,X0) = X1 & r2_hidden(X0,X2))) & ((X0 = X1 | k2_tarski(X2,X0) != X1 | ~r2_hidden(X0,X2)) | ~t15_robbins4__gen_010))),
+  inference(nnf_transformation,[],[f219])).
+fof(f246,plain,(
+  ! [X2,X1,X0] : ((t15_robbins4__gen_010 | (X0 != X1 & k2_tarski(X2,X0) = X1 & r2_hidden(X0,X2))) & (X0 = X1 | k2_tarski(X2,X0) != X1 | ~r2_hidden(X0,X2) | ~t15_robbins4__gen_010))),
+  inference(flattening,[],[f245])).
+fof(f247,plain,(
+  ! [X0,X1,X2] : ((t15_robbins4__gen_010 | (X1 != X2 & k2_tarski(X0,X2) = X1 & r2_hidden(X2,X0))) & (X1 = X2 | k2_tarski(X0,X2) != X1 | ~r2_hidden(X2,X0) | ~t15_robbins4__gen_010))),
+  inference(rectify,[],[f246])).
+fof(f283,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | k2_tarski(X0,X2) != X1 | ~r2_hidden(X2,X0) | ~t15_robbins4__gen_010) )),
+  inference(cnf_transformation,[],[f247])).
+fof(f286,plain,(
+  ( ! [X2,X1] : (t15_robbins4__gen_010 | X1 != X2) )),
+  inference(cnf_transformation,[],[f247])).
+fof(f299,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X2,X3) != X1) )),
+  inference(equality_resolution,[],[f74])).
+fof(f300,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X2,X3))) )),
+  inference(equality_resolution,[],[f299])).
+fof(f315,plain,(
+  ( ! [X2,X3,X1,X6,X7,X4,X5] : (r2_hidden(X2,X1) | k4_enumset1(X3,X4,X5,X6,X7,X2) != X1) )),
+  inference(equality_resolution,[],[f156])).
+fof(f316,plain,(
+  ( ! [X2,X3,X6,X7,X4,X5] : (r2_hidden(X2,k4_enumset1(X3,X4,X5,X6,X7,X2))) )),
+  inference(equality_resolution,[],[f315])).
+fof(f334,plain,(
+  t15_robbins4__gen_010),
+  inference(equality_resolution,[],[f286])).
+fof(f335,plain,(
+  ( ! [X2,X0] : (k2_tarski(X0,X2) = X2 | ~r2_hidden(X2,X0) | ~t15_robbins4__gen_010) )),
+  inference(equality_resolution,[],[f283])).
+fof(f388,definition,(
+  spl0_9 <=> ! [X2,X0] : (k2_tarski(X0,X2) = X2 | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f389,plain,(
+  ( ! [X2,X0] : (k2_tarski(X0,X2) = X2 | ~r2_hidden(X2,X0)) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f388])).
+fof(f400,plain,(
+  ( ! [X2,X1] : (k2_tarski(X2,X1) = X1 | ~r2_hidden(X1,X2)) )),
+  inference(global_subsumption,[],[f334,f335])).
+fof(f547,plain,(
+  spl0_9),
+  inference(avatar_split_clause,[],[f400,f388])).
+fof(f613,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | ~r2_hidden(X0,X1)) ) | ~spl0_9),
+  inference(superposition,[],[f300,f389])).
+fof(f615,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1)) ) | ~spl0_9),
+  inference(forward_subsumption_resolution,[],[f613,f77])).
+fof(f658,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f316,f615])).
+fof(f675,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f658])).
+cnf(s202, plain, spl0_9, inference(sat_conversion,[],[f547])).
+cnf(s292, plain, ~spl0_9, inference(sat_conversion,[],[f675])).
+cnf(s305, plain, $false, inference(rat,[],[s202,s292])).
+fof(f683,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s305])).
+% SZS output end Proof for t15_robbins4__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.173 s
+% Peak memory usage: 147 MB
+% Instructions burned: 961 (million)
+% ------------------------------
+% ------------------------------

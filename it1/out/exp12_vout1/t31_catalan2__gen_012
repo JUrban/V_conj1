@@ -1,0 +1,118 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t31_catalan2__gen_012
+% SZS output start Proof for t31_catalan2__gen_012
+fof(f3,negated_conjecture,(
+  v7_ordinal1(esk1_0)),
+  file('t31_catalan2__gen_012',i_0_29)).
+fof(f7,axiom,(
+  k3_xcmplx_0(np__2,np__2) = np__4),
+  file('t31_catalan2__gen_012',i_0_8)).
+fof(f8,plain,(
+  np__4 = k3_xcmplx_0(np__2,np__2)),
+  inference(reorient_equations,[],[f7])).
+fof(f18,negated_conjecture,(
+  k13_complex1(k24_binop_2(k23_binop_2(esk1_0,np__1),k23_binop_2(esk1_0,np__4)),np__2) != k5_card_1(k2_catalan2(k23_binop_2(np__4,esk1_0),np__2))),
+  file('t31_catalan2__gen_012',i_0_28)).
+fof(f35,axiom,(
+  ( ! [X2,X0,X1] : (k6_newton(X0,X1) = X2 | ~v7_ordinal1(X1) | ~v7_ordinal1(X0)) )),
+  file('t31_catalan2__gen_012',t31_catalan2__gen_002)).
+fof(f36,plain,(
+  ( ! [X2,X0,X1] : (t31_catalan2__gen_002 <=> (k6_newton(X0,X1) = X2 | ~v7_ordinal1(X1) | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f35])).
+fof(f61,plain,(
+  ! [X2,X1,X0] : (t31_catalan2__gen_002 <=> (k6_newton(X0,X1) = X2 | ~v7_ordinal1(X1) | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f36])).
+fof(f73,plain,(
+  ! [X2,X1,X0] : ((t31_catalan2__gen_002 | (k6_newton(X0,X1) != X2 & v7_ordinal1(X1) & v7_ordinal1(X0))) & ((k6_newton(X0,X1) = X2 | ~v7_ordinal1(X1) | ~v7_ordinal1(X0)) | ~t31_catalan2__gen_002))),
+  inference(nnf_transformation,[],[f61])).
+fof(f74,plain,(
+  ! [X2,X1,X0] : ((t31_catalan2__gen_002 | (k6_newton(X0,X1) != X2 & v7_ordinal1(X1) & v7_ordinal1(X0))) & (k6_newton(X0,X1) = X2 | ~v7_ordinal1(X1) | ~v7_ordinal1(X0) | ~t31_catalan2__gen_002))),
+  inference(flattening,[],[f73])).
+fof(f75,plain,(
+  ! [X0,X1,X2] : ((t31_catalan2__gen_002 | (k6_newton(X2,X1) != X0 & v7_ordinal1(X1) & v7_ordinal1(X2))) & (k6_newton(X2,X1) = X0 | ~v7_ordinal1(X1) | ~v7_ordinal1(X2) | ~t31_catalan2__gen_002))),
+  inference(rectify,[],[f74])).
+fof(f104,plain,(
+  ( ! [X2,X0,X1] : (k6_newton(X2,X1) = X0 | ~v7_ordinal1(X1) | ~v7_ordinal1(X2) | ~t31_catalan2__gen_002) )),
+  inference(cnf_transformation,[],[f75])).
+fof(f107,plain,(
+  ( ! [X2,X0,X1] : (t31_catalan2__gen_002 | k6_newton(X2,X1) != X0) )),
+  inference(cnf_transformation,[],[f75])).
+fof(f143,plain,(
+  t31_catalan2__gen_002),
+  inference(equality_resolution,[],[f107])).
+fof(f277,definition,(
+  spl0_29 <=> t31_catalan2__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f281,definition,(
+  spl0_30 <=> ! [X2,X0,X1] : (k6_newton(X2,X1) = X0 | ~v7_ordinal1(X2) | ~v7_ordinal1(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f282,plain,(
+  ( ! [X2,X0,X1] : (k6_newton(X2,X1) = X0 | ~v7_ordinal1(X2) | ~v7_ordinal1(X1)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f281])).
+fof(f283,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f104,f281,f277])).
+fof(f286,plain,(
+  spl0_29),
+  inference(avatar_split_clause,[],[f143,f277])).
+fof(f302,plain,(
+  k13_complex1(k24_binop_2(k23_binop_2(esk1_0,np__1),k23_binop_2(esk1_0,k3_xcmplx_0(np__2,np__2))),np__2) != k5_card_1(k2_catalan2(k23_binop_2(k3_xcmplx_0(np__2,np__2),esk1_0),np__2))),
+  inference(backward_demodulation,[],[f18,f8])).
+fof(f306,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | ~v7_ordinal1(X1) | ~v7_ordinal1(X2) | ~v7_ordinal1(X1) | ~v7_ordinal1(X2)) ) | ~spl0_30),
+  inference(superposition,[],[f282,f282])).
+fof(f310,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | ~v7_ordinal1(X1) | ~v7_ordinal1(X2)) ) | ~spl0_30),
+  inference(duplicate_literal_removal,[],[f306])).
+fof(f311,plain,(
+  ( ! [X2,X3,X0] : (X0 = X3 | ~v7_ordinal1(X2)) ) | ~spl0_30),
+  inference(condensation,[],[f310])).
+fof(f323,definition,(
+  spl0_36 <=> ! [X2] : ~v7_ordinal1(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f324,plain,(
+  ( ! [X2] : (~v7_ordinal1(X2)) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f323])).
+fof(f326,definition,(
+  spl0_37 <=> ! [X0,X3] : X0 = X3),
+  introduced(definition,[new_symbols(naming,[spl0_37])],[avatar_definition])).
+fof(f327,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_37),
+  inference(avatar_component_clause,[],[f326])).
+fof(f328,plain,(
+  spl0_36 | spl0_37 | ~spl0_30),
+  inference(avatar_split_clause,[],[f311,f281,f326,f323])).
+fof(f335,plain,(
+  $false | ~spl0_36),
+  inference(backward_subsumption_resolution,[],[f3,f324])).
+fof(f338,plain,(
+  ~spl0_36),
+  inference(avatar_contradiction_clause,[],[f335])).
+fof(f341,plain,(
+  $false | ~spl0_37),
+  inference(backward_subsumption_resolution,[],[f302,f327])).
+fof(f344,plain,(
+  ~spl0_37),
+  inference(avatar_contradiction_clause,[],[f341])).
+cnf(s72, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f283])).
+cnf(s78, plain, spl0_29, inference(sat_conversion,[],[f286])).
+cnf(s139, plain, ~spl0_30 | spl0_36 | spl0_37, inference(sat_conversion,[],[f328])).
+cnf(s146, plain, ~spl0_36, inference(sat_conversion,[],[f338])).
+cnf(s150, plain, ~spl0_37, inference(sat_conversion,[],[f344])).
+cnf(s157, plain, ~spl0_30, inference(rat,[],[s139,s150,s146])).
+cnf(s158, plain, $false, inference(rat,[],[s72,s157,s78])).
+fof(f347,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s158])).
+% SZS output end Proof for t31_catalan2__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.151 s
+% Peak memory usage: 145 MB
+% Instructions burned: 869 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,213 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t4_numbers__gen_012
+% SZS output start Proof for t4_numbers__gen_012
+fof(f24,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t4_numbers__gen_012',i_0_4)).
+fof(f25,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f24])).
+fof(f50,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X2 != k4_xboole_0(X1,X3) | ~r2_hidden(X0,X2)) )),
+  file('t4_numbers__gen_012',i_0_26)).
+fof(f51,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k4_xboole_0(X1,X3) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f50])).
+fof(f54,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 != k4_xboole_0(X1,X2) | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  file('t4_numbers__gen_012',i_0_25)).
+fof(f55,plain,(
+  ( ! [X2,X3,X0,X1] : (k4_xboole_0(X1,X2) != X0 | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  inference(reorient_equations,[],[f54])).
+fof(f96,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | r2_hidden(X0,k4_xboole_0(X1,X2))) )),
+  file('t4_numbers__gen_012',t4_numbers__gen_004)).
+fof(f97,plain,(
+  ( ! [X2,X0,X1] : (t4_numbers__gen_004 <=> (X0 = X1 | r2_hidden(X0,k4_xboole_0(X1,X2)))) )),
+  inference(claim_definition,[],[f96])).
+fof(f112,axiom,(
+  ( ! [X0] : (r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) )),
+  file('t4_numbers__gen_012',t4_numbers__gen_012)).
+fof(f113,plain,(
+  ( ! [X0] : (t4_numbers__gen_012 <=> r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) )),
+  inference(claim_definition,[],[f112])).
+fof(f117,plain,(
+  ! [X2,X1,X0] : (t4_numbers__gen_004 <=> (X0 = X1 | r2_hidden(X0,k4_xboole_0(X1,X2))))),
+  inference(closure,[],[f97])).
+fof(f125,plain,(
+  ! [X0] : (t4_numbers__gen_012 <=> r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0))),
+  inference(closure,[],[f113])).
+fof(f130,plain,(
+  ! [X2,X1,X0] : ((t4_numbers__gen_004 | (X0 != X1 & ~r2_hidden(X0,k4_xboole_0(X1,X2)))) & ((X0 = X1 | r2_hidden(X0,k4_xboole_0(X1,X2))) | ~t4_numbers__gen_004))),
+  inference(nnf_transformation,[],[f117])).
+fof(f131,plain,(
+  ! [X2,X1,X0] : ((t4_numbers__gen_004 | (X0 != X1 & ~r2_hidden(X0,k4_xboole_0(X1,X2)))) & (X0 = X1 | r2_hidden(X0,k4_xboole_0(X1,X2)) | ~t4_numbers__gen_004))),
+  inference(flattening,[],[f130])).
+fof(f132,plain,(
+  ! [X0,X1,X2] : ((t4_numbers__gen_004 | (X1 != X2 & ~r2_hidden(X2,k4_xboole_0(X1,X0)))) & (X1 = X2 | r2_hidden(X2,k4_xboole_0(X1,X0)) | ~t4_numbers__gen_004))),
+  inference(rectify,[],[f131])).
+fof(f149,plain,(
+  ! [X0] : ((t4_numbers__gen_012 | ~r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) & (r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0) | ~t4_numbers__gen_012))),
+  inference(nnf_transformation,[],[f125])).
+fof(f157,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | r2_hidden(X2,k4_xboole_0(X1,X0)) | ~t4_numbers__gen_004) )),
+  inference(cnf_transformation,[],[f132])).
+fof(f159,plain,(
+  ( ! [X2,X1] : (t4_numbers__gen_004 | X1 != X2) )),
+  inference(cnf_transformation,[],[f132])).
+fof(f182,plain,(
+  ( ! [X0] : (r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0) | ~t4_numbers__gen_012) )),
+  inference(cnf_transformation,[],[f149])).
+fof(f183,plain,(
+  ( ! [X0] : (t4_numbers__gen_012 | ~r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) )),
+  inference(cnf_transformation,[],[f149])).
+fof(f185,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f25])).
+fof(f186,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f185])).
+fof(f190,plain,(
+  ( ! [X3,X0,X1] : (~r2_hidden(X0,k4_xboole_0(X1,X3)) | r2_hidden(X0,X1)) )),
+  inference(equality_resolution,[],[f51])).
+fof(f191,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2)) | ~r2_hidden(X3,X2)) )),
+  inference(equality_resolution,[],[f55])).
+fof(f198,plain,(
+  t4_numbers__gen_004),
+  inference(equality_resolution,[],[f159])).
+fof(f202,definition,(
+  spl0_1 <=> t4_numbers__gen_012),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f206,definition,(
+  spl0_2 <=> ! [X0] : r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f207,plain,(
+  ( ! [X0] : (r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f206])).
+fof(f208,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f182,f206,f202])).
+fof(f210,definition,(
+  spl0_3 <=> ! [X0] : ~r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f211,plain,(
+  ( ! [X0] : (~r2_hidden(k2_tarski(k1_tarski(X0),k1_tarski(X0)),X0)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f210])).
+fof(f212,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f183,f202,f210])).
+fof(f218,definition,(
+  spl0_5 <=> k1_xboole_0 = k4_xboole_0(k1_tarski(k1_xboole_0),k1_tarski(k1_xboole_0))),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f219,plain,(
+  k1_xboole_0 != k4_xboole_0(k1_tarski(k1_xboole_0),k1_tarski(k1_xboole_0)) | spl0_5),
+  inference(avatar_component_clause,[],[f218])).
+fof(f220,plain,(
+  k1_xboole_0 = k4_xboole_0(k1_tarski(k1_xboole_0),k1_tarski(k1_xboole_0)) | ~spl0_5),
+  inference(avatar_component_clause,[],[f218])).
+fof(f314,definition,(
+  spl0_28 <=> ! [X2,X0] : ~r2_hidden(X2,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f315,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_28),
+  inference(avatar_component_clause,[],[f314])).
+fof(f319,definition,(
+  spl0_29 <=> t4_numbers__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f323,definition,(
+  spl0_30 <=> ! [X2,X0,X1] : (X1 = X2 | r2_hidden(X2,k4_xboole_0(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f324,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | X1 = X2) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f323])).
+fof(f325,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f157,f323,f319])).
+fof(f330,plain,(
+  spl0_29),
+  inference(avatar_split_clause,[],[f198,f319])).
+fof(f402,plain,(
+  ( ! [X0] : (~r2_hidden(X0,k1_xboole_0) | r2_hidden(X0,k1_tarski(k1_xboole_0))) ) | ~spl0_5),
+  inference(superposition,[],[f190,f220])).
+fof(f415,plain,(
+  ( ! [X0,X1] : (k2_tarski(k1_tarski(k4_xboole_0(X0,X1)),k1_tarski(k4_xboole_0(X0,X1))) = X0) ) | (~spl0_3 | ~spl0_30)),
+  inference(resolution,[],[f324,f211])).
+fof(f416,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | X0 = X1) ) | ~spl0_30),
+  inference(resolution,[],[f324,f190])).
+fof(f422,plain,(
+  ( ! [X0] : (k2_tarski(k1_tarski(X0),k1_tarski(X0)) = X0) ) | (~spl0_3 | ~spl0_30)),
+  inference(resolution,[],[f416,f211])).
+fof(f427,plain,(
+  ( ! [X0,X1] : (k4_xboole_0(X0,X1) = X0) ) | (~spl0_3 | ~spl0_30)),
+  inference(backward_demodulation,[],[f415,f422])).
+fof(f432,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,X1) | ~r2_hidden(X3,X2)) ) | (~spl0_3 | ~spl0_30)),
+  inference(backward_demodulation,[],[f191,f427])).
+fof(f444,plain,(
+  ( ! [X2,X3] : (~r2_hidden(X3,X2)) ) | (~spl0_3 | ~spl0_30)),
+  inference(condensation,[],[f432])).
+fof(f461,plain,(
+  spl0_28 | ~spl0_3 | ~spl0_30),
+  inference(avatar_split_clause,[],[f444,f323,f210,f314])).
+fof(f478,plain,(
+  $false | ~spl0_28),
+  inference(backward_subsumption_resolution,[],[f186,f315])).
+fof(f496,plain,(
+  ~spl0_28),
+  inference(avatar_contradiction_clause,[],[f478])).
+fof(f548,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | X0 = X2) ) | ~spl0_30),
+  inference(resolution,[],[f191,f324])).
+fof(f555,plain,(
+  ( ! [X0] : (~r2_hidden(X0,k1_xboole_0) | ~r2_hidden(X0,k1_tarski(k1_xboole_0))) ) | ~spl0_5),
+  inference(superposition,[],[f191,f220])).
+fof(f557,plain,(
+  ( ! [X0] : (~r2_hidden(X0,k1_xboole_0)) ) | ~spl0_5),
+  inference(forward_subsumption_resolution,[],[f555,f402])).
+fof(f562,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_30),
+  inference(resolution,[],[f548,f186])).
+fof(f587,plain,(
+  $false | (~spl0_2 | ~spl0_5)),
+  inference(resolution,[],[f557,f207])).
+fof(f592,plain,(
+  ~spl0_2 | ~spl0_5),
+  inference(avatar_contradiction_clause,[],[f587])).
+fof(f593,plain,(
+  $false | (spl0_5 | ~spl0_30)),
+  inference(forward_subsumption_resolution,[],[f219,f562])).
+fof(f594,plain,(
+  spl0_5 | ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f593])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f208])).
+cnf(s4, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f212])).
+cnf(s50, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f325])).
+cnf(s54, plain, spl0_29, inference(sat_conversion,[],[f330])).
+cnf(s192, plain, ~spl0_3 | spl0_28 | ~spl0_30, inference(sat_conversion,[],[f461])).
+cnf(s209, plain, ~spl0_28, inference(sat_conversion,[],[f496])).
+cnf(s294, plain, ~spl0_2 | ~spl0_5, inference(sat_conversion,[],[f592])).
+cnf(s297, plain, spl0_5 | ~spl0_30, inference(sat_conversion,[],[f594])).
+cnf(s299, plain, ~spl0_3 | ~spl0_30, inference(rat,[],[s192,s209])).
+cnf(s301, plain, spl0_30, inference(rat,[],[s50,s54])).
+cnf(s303, plain, spl0_5, inference(rat,[],[s297,s301])).
+cnf(s304, plain, ~spl0_3, inference(rat,[],[s299,s301])).
+cnf(s305, plain, ~spl0_2, inference(rat,[],[s294,s303])).
+cnf(s309, plain, spl0_1, inference(rat,[],[s4,s304])).
+cnf(s310, plain, $false, inference(rat,[],[s2,s305,s309])).
+fof(f597,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s310])).
+% SZS output end Proof for t4_numbers__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.190 s
+% Peak memory usage: 146 MB
+% Instructions burned: 955 (million)
+% ------------------------------
+% ------------------------------

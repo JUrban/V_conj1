@@ -1,0 +1,121 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t38_turing_1__gen_009
+% SZS output start Proof for t38_turing_1__gen_009
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t38_turing_1__gen_009',i_0_67)).
+fof(f2,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t38_turing_1__gen_009',i_0_68)).
+fof(f6,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t38_turing_1__gen_009',i_0_43)).
+fof(f15,axiom,(
+  m1_subset_1(k1_xboole_0,k4_ordinal1)),
+  file('t38_turing_1__gen_009',i_0_93)).
+fof(f26,axiom,(
+  ~v1_xboole_0(np__4)),
+  file('t38_turing_1__gen_009',i_0_91)).
+fof(f130,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1) | ~m1_subset_1(k6_numbers,k5_numbers)) )),
+  file('t38_turing_1__gen_009',t38_turing_1__gen_002)).
+fof(f131,plain,(
+  ( ! [X0,X1] : (t38_turing_1__gen_002 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~m1_subset_1(k6_numbers,k5_numbers))) )),
+  inference(claim_definition,[],[f130])).
+fof(f147,plain,(
+  ! [X1,X0] : (t38_turing_1__gen_002 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~m1_subset_1(k6_numbers,k5_numbers)))),
+  inference(closure,[],[f131])).
+fof(f158,plain,(
+  ! [X1,X0] : ((t38_turing_1__gen_002 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & m1_subset_1(k6_numbers,k5_numbers))) & ((v1_xboole_0(X0) | v1_xboole_0(X1) | ~m1_subset_1(k6_numbers,k5_numbers)) | ~t38_turing_1__gen_002))),
+  inference(nnf_transformation,[],[f147])).
+fof(f159,plain,(
+  ! [X1,X0] : ((t38_turing_1__gen_002 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & m1_subset_1(k6_numbers,k5_numbers))) & (v1_xboole_0(X0) | v1_xboole_0(X1) | ~m1_subset_1(k6_numbers,k5_numbers) | ~t38_turing_1__gen_002))),
+  inference(flattening,[],[f158])).
+fof(f160,plain,(
+  ! [X0,X1] : ((t38_turing_1__gen_002 | (~v1_xboole_0(X1) & ~v1_xboole_0(X0) & m1_subset_1(k6_numbers,k5_numbers))) & (v1_xboole_0(X1) | v1_xboole_0(X0) | ~m1_subset_1(k6_numbers,k5_numbers) | ~t38_turing_1__gen_002))),
+  inference(rectify,[],[f159])).
+fof(f184,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | v1_xboole_0(X0) | ~m1_subset_1(k6_numbers,k5_numbers) | ~t38_turing_1__gen_002) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f187,plain,(
+  ( ! [X1] : (t38_turing_1__gen_002 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f237,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(k6_numbers,k5_numbers) | ~t38_turing_1__gen_002) )),
+  inference(condensation,[],[f184])).
+fof(f293,definition,(
+  spl0_14 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_14])],[avatar_definition])).
+fof(f294,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_14),
+  inference(avatar_component_clause,[],[f293])).
+fof(f301,definition,(
+  spl0_16 <=> m1_subset_1(k6_numbers,k5_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f303,plain,(
+  ~m1_subset_1(k6_numbers,k5_numbers) | spl0_16),
+  inference(avatar_component_clause,[],[f301])).
+fof(f309,definition,(
+  spl0_18 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f310,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f309])).
+fof(f358,definition,(
+  spl0_28 <=> t38_turing_1__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f361,plain,(
+  ~spl0_28 | ~spl0_16 | spl0_18),
+  inference(avatar_split_clause,[],[f237,f309,f301,f358])).
+fof(f364,plain,(
+  spl0_14 | spl0_28),
+  inference(avatar_split_clause,[],[f187,f358,f293])).
+fof(f419,plain,(
+  v1_xboole_0(k6_numbers)),
+  inference(backward_demodulation,[],[f6,f2])).
+fof(f420,plain,(
+  m1_subset_1(k6_numbers,k4_ordinal1)),
+  inference(backward_demodulation,[],[f15,f2])).
+fof(f547,plain,(
+  $false | ~spl0_14),
+  inference(backward_subsumption_resolution,[],[f419,f294])).
+fof(f549,plain,(
+  ~spl0_14),
+  inference(avatar_contradiction_clause,[],[f547])).
+fof(f574,plain,(
+  $false | ~spl0_18),
+  inference(backward_subsumption_resolution,[],[f26,f310])).
+fof(f578,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f574])).
+fof(f689,plain,(
+  ~m1_subset_1(k6_numbers,k4_ordinal1) | spl0_16),
+  inference(forward_demodulation,[],[f303,f1])).
+fof(f702,plain,(
+  $false | spl0_16),
+  inference(forward_subsumption_resolution,[],[f689,f420])).
+fof(f703,plain,(
+  spl0_16),
+  inference(avatar_contradiction_clause,[],[f702])).
+cnf(s60, plain, ~spl0_16 | spl0_18 | ~spl0_28, inference(sat_conversion,[],[f361])).
+cnf(s66, plain, spl0_14 | spl0_28, inference(sat_conversion,[],[f364])).
+cnf(s225, plain, ~spl0_14, inference(sat_conversion,[],[f549])).
+cnf(s259, plain, ~spl0_18, inference(sat_conversion,[],[f578])).
+cnf(s325, plain, spl0_16, inference(sat_conversion,[],[f703])).
+cnf(s341, plain, spl0_28, inference(rat,[],[s66,s225])).
+cnf(s342, plain, $false, inference(rat,[],[s60,s341,s259,s325])).
+fof(f713,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s342])).
+% SZS output end Proof for t38_turing_1__gen_009
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.187 s
+% Peak memory usage: 146 MB
+% Instructions burned: 870 (million)
+% ------------------------------
+% ------------------------------

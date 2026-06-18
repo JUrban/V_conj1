@@ -1,0 +1,96 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t6_abian__gen_005
+% SZS output start Proof for t6_abian__gen_005
+fof(f20,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(esk11_2(X0,X1))) )),
+  file('t6_abian__gen_005',i_0_61)).
+fof(f30,negated_conjecture,(
+  ~v1_xboole_0(esk16_0)),
+  file('t6_abian__gen_005',i_0_110)).
+fof(f147,axiom,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X0)) )),
+  file('t6_abian__gen_005',t6_abian__gen_003)).
+fof(f148,plain,(
+  ( ! [X2,X0,X1] : (t6_abian__gen_003 <=> (~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X0))) )),
+  inference(claim_definition,[],[f147])).
+fof(f156,plain,(
+  ! [X2,X1,X0] : (t6_abian__gen_003 <=> (~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X0)))),
+  inference(closure,[],[f148])).
+fof(f163,plain,(
+  ! [X2,X1,X0] : ((t6_abian__gen_003 | (v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2) & v1_xboole_0(X0))) & ((~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X0)) | ~t6_abian__gen_003))),
+  inference(nnf_transformation,[],[f156])).
+fof(f164,plain,(
+  ! [X2,X1,X0] : ((t6_abian__gen_003 | (v1_xboole_0(X0) & v1_xboole_0(X1) & v1_xboole_0(X2) & v1_xboole_0(X0))) & (~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_xboole_0(X0) | ~t6_abian__gen_003))),
+  inference(flattening,[],[f163])).
+fof(f165,plain,(
+  ! [X0,X1,X2] : ((t6_abian__gen_003 | (v1_xboole_0(X2) & v1_xboole_0(X1) & v1_xboole_0(X0) & v1_xboole_0(X2))) & (~v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~v1_xboole_0(X2) | ~t6_abian__gen_003))),
+  inference(rectify,[],[f164])).
+fof(f177,plain,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~v1_xboole_0(X2) | ~t6_abian__gen_003) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f181,plain,(
+  ( ! [X2] : (t6_abian__gen_003 | v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f210,plain,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X2) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t6_abian__gen_003) )),
+  inference(duplicate_literal_removal,[],[f177])).
+fof(f211,plain,(
+  ( ! [X0,X1] : (~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t6_abian__gen_003) )),
+  inference(condensation,[],[f210])).
+fof(f212,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0) | ~t6_abian__gen_003) )),
+  inference(condensation,[],[f211])).
+fof(f230,definition,(
+  spl0_5 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f231,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f230])).
+fof(f258,definition,(
+  spl0_12 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f259,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f258])).
+fof(f262,definition,(
+  spl0_13 <=> t6_abian__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f265,plain,(
+  ~spl0_13 | spl0_5),
+  inference(avatar_split_clause,[],[f212,f230,f262])).
+fof(f269,plain,(
+  spl0_12 | spl0_13),
+  inference(avatar_split_clause,[],[f181,f262,f258])).
+fof(f329,plain,(
+  $false | ~spl0_5),
+  inference(backward_subsumption_resolution,[],[f20,f231])).
+fof(f332,plain,(
+  ~spl0_5),
+  inference(avatar_contradiction_clause,[],[f329])).
+fof(f349,plain,(
+  $false | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f30,f259])).
+fof(f352,plain,(
+  ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f349])).
+cnf(s22, plain, spl0_5 | ~spl0_13, inference(sat_conversion,[],[f265])).
+cnf(s30, plain, spl0_12 | spl0_13, inference(sat_conversion,[],[f269])).
+cnf(s155, plain, ~spl0_5, inference(sat_conversion,[],[f332])).
+cnf(s194, plain, ~spl0_12, inference(sat_conversion,[],[f352])).
+cnf(s205, plain, spl0_13, inference(rat,[],[s30,s194])).
+cnf(s206, plain, $false, inference(rat,[],[s22,s205,s155])).
+fof(f403,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s206])).
+% SZS output end Proof for t6_abian__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.191 s
+% Peak memory usage: 146 MB
+% Instructions burned: 849 (million)
+% ------------------------------
+% ------------------------------

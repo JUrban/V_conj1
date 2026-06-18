@@ -1,0 +1,111 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t9_necklace__gen_009
+% SZS output start Proof for t9_necklace__gen_009
+fof(f6,negated_conjecture,(
+  k2_funct_1(k16_funcop_1(esk2_0,esk3_0)) != k16_funcop_1(esk3_0,esk2_0)),
+  file('t9_necklace__gen_009',i_0_16)).
+fof(f9,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t9_necklace__gen_009',i_0_3)).
+fof(f10,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f9])).
+fof(f11,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X2 != k1_tarski(X1) | ~r2_hidden(X0,X2)) )),
+  file('t9_necklace__gen_009',i_0_4)).
+fof(f12,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k1_tarski(X1) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f11])).
+fof(f35,axiom,(
+  ( ! [X2,X0,X1] : (k1_tarski(X0) = k1_tarski(k16_funcop_1(X1,X2))) )),
+  file('t9_necklace__gen_009',t9_necklace__gen_006)).
+fof(f36,plain,(
+  ( ! [X2,X0,X1] : (t9_necklace__gen_006 <=> k1_tarski(X0) = k1_tarski(k16_funcop_1(X1,X2))) )),
+  inference(claim_definition,[],[f35])).
+fof(f49,plain,(
+  ! [X2,X1,X0] : (t9_necklace__gen_006 <=> k1_tarski(X0) = k1_tarski(k16_funcop_1(X1,X2)))),
+  inference(closure,[],[f36])).
+fof(f62,plain,(
+  ! [X2,X1,X0] : ((t9_necklace__gen_006 | k1_tarski(X0) != k1_tarski(k16_funcop_1(X1,X2))) & (k1_tarski(X0) = k1_tarski(k16_funcop_1(X1,X2)) | ~t9_necklace__gen_006))),
+  inference(nnf_transformation,[],[f49])).
+fof(f63,plain,(
+  ! [X0,X1,X2] : ((t9_necklace__gen_006 | k1_tarski(X2) != k1_tarski(k16_funcop_1(X1,X0))) & (k1_tarski(X2) = k1_tarski(k16_funcop_1(X1,X0)) | ~t9_necklace__gen_006))),
+  inference(rectify,[],[f62])).
+fof(f81,plain,(
+  ( ! [X2,X0,X1] : (k1_tarski(X2) = k1_tarski(k16_funcop_1(X1,X0)) | ~t9_necklace__gen_006) )),
+  inference(cnf_transformation,[],[f63])).
+fof(f82,plain,(
+  ( ! [X2,X0,X1] : (t9_necklace__gen_006 | k1_tarski(X2) != k1_tarski(k16_funcop_1(X1,X0))) )),
+  inference(cnf_transformation,[],[f63])).
+fof(f90,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f10])).
+fof(f91,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f90])).
+fof(f92,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,k1_tarski(X1)) | X0 = X1) )),
+  inference(equality_resolution,[],[f12])).
+fof(f135,definition,(
+  spl0_11 <=> t9_necklace__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f139,definition,(
+  spl0_12 <=> ! [X2,X0,X1] : k1_tarski(X2) = k1_tarski(k16_funcop_1(X1,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f140,plain,(
+  ( ! [X2,X0,X1] : (k1_tarski(X2) = k1_tarski(k16_funcop_1(X1,X0))) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f139])).
+fof(f141,plain,(
+  ~spl0_11 | spl0_12),
+  inference(avatar_split_clause,[],[f81,f139,f135])).
+fof(f143,definition,(
+  spl0_13 <=> ! [X2,X0,X1] : k1_tarski(X2) != k1_tarski(k16_funcop_1(X1,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f144,plain,(
+  ( ! [X2,X0,X1] : (k1_tarski(X2) != k1_tarski(k16_funcop_1(X1,X0))) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f143])).
+fof(f145,plain,(
+  spl0_13 | spl0_11),
+  inference(avatar_split_clause,[],[f82,f135,f143])).
+fof(f278,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k1_tarski(k16_funcop_1(X0,X1)))) ) | ~spl0_12),
+  inference(superposition,[],[f91,f140])).
+fof(f279,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X2,k1_tarski(k16_funcop_1(X0,X1))) | X2 = X3) ) | ~spl0_12),
+  inference(superposition,[],[f92,f140])).
+fof(f282,plain,(
+  ( ! [X2,X3] : (X2 = X3) ) | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f279,f278])).
+fof(f301,plain,(
+  $false | ~spl0_13),
+  inference(equality_resolution,[],[f144])).
+fof(f302,plain,(
+  ~spl0_13),
+  inference(avatar_contradiction_clause,[],[f301])).
+fof(f313,plain,(
+  $false | ~spl0_12),
+  inference(forward_subsumption_resolution,[],[f6,f282])).
+fof(f314,plain,(
+  ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f313])).
+cnf(s16, plain, ~spl0_11 | spl0_12, inference(sat_conversion,[],[f141])).
+cnf(s18, plain, spl0_11 | spl0_13, inference(sat_conversion,[],[f145])).
+cnf(s153, plain, ~spl0_13, inference(sat_conversion,[],[f302])).
+cnf(s167, plain, ~spl0_12, inference(sat_conversion,[],[f314])).
+cnf(s168, plain, spl0_11, inference(rat,[],[s18,s153])).
+cnf(s169, plain, $false, inference(rat,[],[s16,s167,s168])).
+fof(f315,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s169])).
+% SZS output end Proof for t9_necklace__gen_009
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.139 s
+% Peak memory usage: 147 MB
+% Instructions burned: 907 (million)
+% ------------------------------
+% ------------------------------

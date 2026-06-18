@@ -1,0 +1,428 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t101_xcmplx_1__gen_001
+% SZS output start Proof for t101_xcmplx_1__gen_001
+fof(f1,negated_conjecture,(
+  v1_xcmplx_0(esk1_0)),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f2,negated_conjecture,(
+  v1_xcmplx_0(esk2_0)),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f3,negated_conjecture,(
+  v1_xcmplx_0(esk3_0)),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f5,axiom,(
+  m1_subset_1(np__1,k1_numbers)),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f8,negated_conjecture,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(esk1_0,esk2_0),esk3_0)),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f9,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f10,axiom,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,X1) = k3_xcmplx_0(X1,X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f11,axiom,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k7_xcmplx_0(X0,X1)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1)) = k7_xcmplx_0(X0,X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f13,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X0,X1) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(reorient_equations,[],[f12])).
+fof(f14,axiom,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f15,axiom,(
+  ( ! [X0] : (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0)) )),
+  file('t101_xcmplx_1__gen_001',unknown)).
+fof(f16,plain,(
+  ( ! [X0] : (t101_xcmplx_1__gen_001 <=> (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0))) )),
+  inference(claim_definition,[],[f15])).
+fof(f17,plain,(
+  ! [X0] : (t101_xcmplx_1__gen_001 <=> (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0)))),
+  inference(closure,[],[f16])).
+fof(f18,plain,(
+  ! [X0] : ((t101_xcmplx_1__gen_001 | (k7_xcmplx_0(X0,esk3_0) != k3_xcmplx_0(esk3_0,X0) & v1_xcmplx_0(X0))) & ((k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0)) | ~t101_xcmplx_1__gen_001))),
+  inference(nnf_transformation,[],[f17])).
+fof(f19,plain,(
+  ! [X0] : ((t101_xcmplx_1__gen_001 | (k7_xcmplx_0(X0,esk3_0) != k3_xcmplx_0(esk3_0,X0) & v1_xcmplx_0(X0))) & (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0) | ~t101_xcmplx_1__gen_001))),
+  inference(flattening,[],[f18])).
+fof(f20,plain,(
+  ( ! [X0] : (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0) | ~t101_xcmplx_1__gen_001) )),
+  inference(cnf_transformation,[],[f19])).
+fof(f21,plain,(
+  ( ! [X0] : (t101_xcmplx_1__gen_001 | v1_xcmplx_0(X0)) )),
+  inference(cnf_transformation,[],[f19])).
+fof(f24,definition,(
+  spl0_1 <=> t101_xcmplx_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f28,definition,(
+  spl0_2 <=> ! [X0] : (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f29,plain,(
+  ( ! [X0] : (k7_xcmplx_0(X0,esk3_0) = k3_xcmplx_0(esk3_0,X0) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f28])).
+fof(f30,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f20,f28,f24])).
+fof(f32,definition,(
+  spl0_3 <=> ! [X0] : v1_xcmplx_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f33,plain,(
+  ( ! [X0] : (v1_xcmplx_0(X0)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f32])).
+fof(f34,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f21,f24,f32])).
+fof(f39,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,X1) = k3_xcmplx_0(X1,X0) | ~v1_xcmplx_0(X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f10,f33])).
+fof(f41,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X0,X1) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f13,f33])).
+fof(f42,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f14,f33])).
+fof(f43,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,X1) = k3_xcmplx_0(X1,X0)) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f39,f33])).
+fof(f44,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X0,X1) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1))) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f41,f33])).
+fof(f45,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) | ~v1_xcmplx_0(X0)) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f42,f33])).
+fof(f46,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2))) ) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f45,f33])).
+fof(f47,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2))) ) | ~spl0_3),
+  inference(forward_demodulation,[],[f46,f44])).
+fof(f54,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X2,X0),k7_xcmplx_0(np__1,X1)) = k3_xcmplx_0(X2,k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1)))) ) | ~spl0_3),
+  inference(superposition,[],[f47,f44])).
+fof(f74,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X1,X0) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),X1)) ) | ~spl0_3),
+  inference(superposition,[],[f44,f43])).
+fof(f198,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X2,X1),k7_xcmplx_0(np__1,X0)) = k3_xcmplx_0(X2,k3_xcmplx_0(k7_xcmplx_0(np__1,X0),X1))) ) | ~spl0_3),
+  inference(superposition,[],[f47,f74])).
+fof(f512,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2)) = k3_xcmplx_0(X1,k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X2)))) ) | ~spl0_3),
+  inference(superposition,[],[f54,f43])).
+fof(f539,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(X0,k3_xcmplx_0(X1,k7_xcmplx_0(np__1,X2)))) ) | ~spl0_3),
+  inference(superposition,[],[f47,f54])).
+fof(f581,plain,(
+  v1_xcmplx_0(np__1)),
+  inference(resolution,[],[f5,f9])).
+fof(f887,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k3_xcmplx_0(X1,k7_xcmplx_0(np__1,X2)),X0)) ) | ~spl0_3),
+  inference(superposition,[],[f43,f539])).
+fof(f1007,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1)),X2)) ) | ~spl0_3),
+  inference(superposition,[],[f43,f887])).
+fof(f1189,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k3_xcmplx_0(esk1_0,k7_xcmplx_0(np__1,esk2_0)),esk3_0) | ~spl0_3),
+  inference(superposition,[],[f8,f1007])).
+fof(f1247,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(esk3_0,k3_xcmplx_0(esk1_0,k7_xcmplx_0(np__1,esk2_0))) | ~spl0_3),
+  inference(forward_demodulation,[],[f1189,f43])).
+fof(f1267,plain,(
+  k3_xcmplx_0(esk3_0,k3_xcmplx_0(esk1_0,k7_xcmplx_0(np__1,esk2_0))) != k3_xcmplx_0(esk1_0,k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0)) | ~spl0_3),
+  inference(forward_demodulation,[],[f1247,f43])).
+fof(f1272,plain,(
+  k3_xcmplx_0(esk3_0,k3_xcmplx_0(esk1_0,k7_xcmplx_0(np__1,esk2_0))) != k3_xcmplx_0(k3_xcmplx_0(esk1_0,esk3_0),k7_xcmplx_0(np__1,esk2_0)) | ~spl0_3),
+  inference(forward_demodulation,[],[f1267,f198])).
+fof(f1273,plain,(
+  $false | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f1272,f512])).
+fof(f1274,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f1273])).
+fof(f1299,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(esk3_0,k7_xcmplx_0(esk1_0,esk2_0)) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(k7_xcmplx_0(esk1_0,esk2_0))),
+  inference(superposition,[],[f8,f10])).
+fof(f1300,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f14,f10])).
+fof(f1302,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k3_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) )),
+  inference(duplicate_literal_removal,[],[f1300])).
+fof(f1305,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(esk3_0,k7_xcmplx_0(esk1_0,esk2_0)) | ~v1_xcmplx_0(k7_xcmplx_0(esk1_0,esk2_0))),
+  inference(forward_subsumption_resolution,[],[f1299,f3])).
+fof(f1307,definition,(
+  spl0_5 <=> v1_xcmplx_0(k7_xcmplx_0(esk1_0,esk2_0))),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f1309,plain,(
+  ~v1_xcmplx_0(k7_xcmplx_0(esk1_0,esk2_0)) | spl0_5),
+  inference(avatar_component_clause,[],[f1307])).
+fof(f1311,definition,(
+  spl0_6 <=> k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) = k3_xcmplx_0(esk3_0,k7_xcmplx_0(esk1_0,esk2_0))),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f1313,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(esk3_0,k7_xcmplx_0(esk1_0,esk2_0)) | spl0_6),
+  inference(avatar_component_clause,[],[f1311])).
+fof(f1315,plain,(
+  ~spl0_5 | ~spl0_6),
+  inference(avatar_split_clause,[],[f1305,f1311,f1307])).
+fof(f1316,plain,(
+  ~v1_xcmplx_0(esk2_0) | ~v1_xcmplx_0(esk1_0) | spl0_5),
+  inference(resolution,[],[f1309,f11])).
+fof(f1317,plain,(
+  ~v1_xcmplx_0(esk1_0) | spl0_5),
+  inference(forward_subsumption_resolution,[],[f1316,f2])).
+fof(f1318,plain,(
+  $false | spl0_5),
+  inference(forward_subsumption_resolution,[],[f1317,f1])).
+fof(f1319,plain,(
+  spl0_5),
+  inference(avatar_contradiction_clause,[],[f1318])).
+fof(f1325,plain,(
+  ( ! [X0] : (k3_xcmplx_0(esk3_0,X0) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,esk3_0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f29,f13])).
+fof(f1326,plain,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f11,f13])).
+fof(f1329,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(k3_xcmplx_0(X0,X1))) )),
+  inference(superposition,[],[f14,f13])).
+fof(f1331,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X0,X1) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),X0) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f10,f13])).
+fof(f1334,plain,(
+  ( ! [X0,X1] : (k7_xcmplx_0(X0,X1) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),X0) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) )),
+  inference(duplicate_literal_removal,[],[f1331])).
+fof(f1336,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k3_xcmplx_0(X0,X1))) )),
+  inference(duplicate_literal_removal,[],[f1329])).
+fof(f1337,plain,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(np__1,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(duplicate_literal_removal,[],[f1326])).
+fof(f1338,plain,(
+  ( ! [X0] : (k3_xcmplx_0(esk3_0,X0) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,esk3_0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(esk3_0)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f1325])).
+fof(f1345,plain,(
+  ( ! [X0] : (k3_xcmplx_0(esk3_0,X0) = k3_xcmplx_0(X0,k7_xcmplx_0(np__1,esk3_0)) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f1338,f3])).
+fof(f1370,definition,(
+  spl0_9 <=> v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f1371,plain,(
+  v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | ~spl0_9),
+  inference(avatar_component_clause,[],[f1370])).
+fof(f1372,plain,(
+  ~v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | spl0_9),
+  inference(avatar_component_clause,[],[f1370])).
+fof(f1431,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2)) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k3_xcmplx_0(X0,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) )),
+  inference(superposition,[],[f1336,f10])).
+fof(f1464,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,X1),k7_xcmplx_0(np__1,X2)) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k3_xcmplx_0(X0,X1))) )),
+  inference(duplicate_literal_removal,[],[f1431])).
+fof(f1564,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k7_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f1302,f13])).
+fof(f1574,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f14,f1302])).
+fof(f1583,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(X1,k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) )),
+  inference(duplicate_literal_removal,[],[f1574])).
+fof(f1592,plain,(
+  ( ! [X2,X0,X1] : (k7_xcmplx_0(k7_xcmplx_0(X0,X1),X2) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X1)) | ~v1_xcmplx_0(X1)) )),
+  inference(duplicate_literal_removal,[],[f1564])).
+fof(f1638,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),X1) | ~v1_xcmplx_0(k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) )),
+  inference(superposition,[],[f10,f1583])).
+fof(f1642,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),X1) | ~v1_xcmplx_0(k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) )),
+  inference(duplicate_literal_removal,[],[f1638])).
+fof(f1683,plain,(
+  ( ! [X2,X0,X1] : (k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f1642,f11])).
+fof(f1758,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)),k7_xcmplx_0(np__1,X3)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),k7_xcmplx_0(X1,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f1336,f1683])).
+fof(f1770,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)),k7_xcmplx_0(np__1,X3)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),k7_xcmplx_0(X1,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k7_xcmplx_0(X0,X2)) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2))) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) )),
+  inference(duplicate_literal_removal,[],[f1758])).
+fof(f1806,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2)),k7_xcmplx_0(np__1,X3)) = k3_xcmplx_0(k7_xcmplx_0(X0,X2),k7_xcmplx_0(X1,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X1,X2))) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f1770,f11])).
+fof(f1963,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(X1,X0)) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X0)) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f29,f1592])).
+fof(f1997,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(X1,X0)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X0)) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f1963,f3])).
+fof(f2002,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,X0)) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f1997,f11])).
+fof(f2027,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k7_xcmplx_0(esk1_0,esk3_0)) | ~v1_xcmplx_0(esk1_0) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | ~v1_xcmplx_0(esk2_0) | (~spl0_2 | spl0_6)),
+  inference(superposition,[],[f1313,f2002])).
+fof(f2084,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k7_xcmplx_0(esk1_0,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | ~v1_xcmplx_0(esk2_0) | (~spl0_2 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f2027,f1])).
+fof(f2100,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k7_xcmplx_0(esk1_0,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | (~spl0_2 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f2084,f2])).
+fof(f2105,definition,(
+  spl0_16 <=> k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) = k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k7_xcmplx_0(esk1_0,esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f2107,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k7_xcmplx_0(esk1_0,esk3_0)) | spl0_16),
+  inference(avatar_component_clause,[],[f2105])).
+fof(f2108,plain,(
+  ~spl0_9 | ~spl0_16 | ~spl0_2 | spl0_6),
+  inference(avatar_split_clause,[],[f2100,f1311,f28,f2105,f1370])).
+fof(f2110,plain,(
+  ~v1_xcmplx_0(esk2_0) | ~v1_xcmplx_0(np__1) | spl0_9),
+  inference(resolution,[],[f1372,f11])).
+fof(f2111,plain,(
+  ~v1_xcmplx_0(np__1) | spl0_9),
+  inference(forward_subsumption_resolution,[],[f2110,f2])).
+fof(f2112,plain,(
+  $false | spl0_9),
+  inference(forward_subsumption_resolution,[],[f2111,f581])).
+fof(f2113,plain,(
+  spl0_9),
+  inference(avatar_contradiction_clause,[],[f2112])).
+fof(f2114,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | ~v1_xcmplx_0(esk1_0) | (~spl0_2 | spl0_16)),
+  inference(superposition,[],[f2107,f29])).
+fof(f2121,plain,(
+  k3_xcmplx_0(k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),esk3_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | (~spl0_2 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f2114,f1])).
+fof(f2502,plain,(
+  k3_xcmplx_0(k7_xcmplx_0(esk3_0,esk2_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | ~v1_xcmplx_0(k7_xcmplx_0(np__1,esk2_0)) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(esk2_0) | (~spl0_2 | spl0_16)),
+  inference(superposition,[],[f2121,f1334])).
+fof(f2548,plain,(
+  k3_xcmplx_0(k7_xcmplx_0(esk3_0,esk2_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(esk2_0) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f2502,f1371])).
+fof(f2554,plain,(
+  k3_xcmplx_0(k7_xcmplx_0(esk3_0,esk2_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | ~v1_xcmplx_0(esk2_0) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f2548,f3])).
+fof(f2560,plain,(
+  k3_xcmplx_0(k7_xcmplx_0(esk3_0,esk2_0),esk1_0) != k3_xcmplx_0(k7_xcmplx_0(np__1,esk2_0),k3_xcmplx_0(esk3_0,esk1_0)) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f2554,f2])).
+fof(f3165,plain,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X0,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(np__1)) )),
+  inference(superposition,[],[f1337,f1583])).
+fof(f3185,plain,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X0,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(np__1)) )),
+  inference(duplicate_literal_removal,[],[f3165])).
+fof(f3194,plain,(
+  ( ! [X0,X1] : (v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X0,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f3185,f581])).
+fof(f4144,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(X0,X1),k7_xcmplx_0(X2,X3)) = k3_xcmplx_0(k7_xcmplx_0(X2,X1),k7_xcmplx_0(X0,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k7_xcmplx_0(X2,X1)) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X2,X1))) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X2,X1))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f1464,f1806])).
+fof(f4228,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(X0,X1),k7_xcmplx_0(X2,X3)) = k3_xcmplx_0(k7_xcmplx_0(X2,X1),k7_xcmplx_0(X0,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k7_xcmplx_0(X2,X1)) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X2,X1))) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1)) )),
+  inference(duplicate_literal_removal,[],[f4144])).
+fof(f4325,plain,(
+  ( ! [X2,X3,X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(X0,X1),k7_xcmplx_0(X2,X3)) = k3_xcmplx_0(k7_xcmplx_0(X2,X1),k7_xcmplx_0(X0,X3)) | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(k3_xcmplx_0(X0,k7_xcmplx_0(X2,X1))) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X1)) )),
+  inference(forward_subsumption_resolution,[],[f4228,f11])).
+fof(f4542,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(X1,X0)) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(np__1) | ~v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X1,X0))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f1345,f4325])).
+fof(f4675,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(X1,X0)) | ~v1_xcmplx_0(np__1) | ~v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X1,X0))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4542,f3])).
+fof(f4759,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k7_xcmplx_0(X1,X0)) | ~v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X1,X0))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4675,f581])).
+fof(f4794,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(k3_xcmplx_0(np__1,k7_xcmplx_0(X1,X0))) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4759,f11])).
+fof(f4807,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X1,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4794,f3194])).
+fof(f4827,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X0,X1)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),k3_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f4807,f29])).
+fof(f4860,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f1583,f4807])).
+fof(f4862,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(k7_xcmplx_0(esk3_0,X0),X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f1683,f4807])).
+fof(f4910,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(k7_xcmplx_0(esk3_0,X0),X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(esk3_0)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f4862])).
+fof(f4912,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(esk3_0)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f4860])).
+fof(f4934,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(esk3_0,k7_xcmplx_0(X0,X1)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X1),k3_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f4827])).
+fof(f4955,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(k7_xcmplx_0(esk3_0,X0),X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4910,f3])).
+fof(f4957,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k7_xcmplx_0(X1,esk3_0)) = k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f4912,f3])).
+fof(f6399,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k3_xcmplx_0(esk3_0,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(esk3_0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f1583,f4934])).
+fof(f6428,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k3_xcmplx_0(esk3_0,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(esk3_0)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f6399])).
+fof(f6463,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) = k3_xcmplx_0(k7_xcmplx_0(np__1,X0),k3_xcmplx_0(esk3_0,X1)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f6428,f3])).
+fof(f20698,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(esk3_0,X0),X1) = k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_2),
+  inference(superposition,[],[f4957,f4955])).
+fof(f20817,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(k7_xcmplx_0(esk3_0,X0),X1) = k3_xcmplx_0(X1,k7_xcmplx_0(esk3_0,X0)) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X1)) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f20698])).
+fof(f25823,plain,(
+  k3_xcmplx_0(esk1_0,k7_xcmplx_0(esk3_0,esk2_0)) != k3_xcmplx_0(k7_xcmplx_0(esk3_0,esk2_0),esk1_0) | ~v1_xcmplx_0(esk2_0) | ~v1_xcmplx_0(esk1_0) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(superposition,[],[f2560,f6463])).
+fof(f25998,plain,(
+  ~v1_xcmplx_0(esk2_0) | ~v1_xcmplx_0(esk1_0) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f25823,f20817])).
+fof(f26105,plain,(
+  ~v1_xcmplx_0(esk1_0) | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f25998,f2])).
+fof(f26163,plain,(
+  $false | (~spl0_2 | ~spl0_9 | spl0_16)),
+  inference(forward_subsumption_resolution,[],[f26105,f1])).
+fof(f26164,plain,(
+  ~spl0_2 | ~spl0_9 | spl0_16),
+  inference(avatar_contradiction_clause,[],[f26163])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f30])).
+cnf(s4, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f34])).
+cnf(s181, plain, ~spl0_3, inference(sat_conversion,[],[f1274])).
+cnf(s210, plain, ~spl0_5 | ~spl0_6, inference(sat_conversion,[],[f1315])).
+cnf(s212, plain, spl0_5, inference(sat_conversion,[],[f1319])).
+cnf(s365, plain, ~spl0_2 | spl0_6 | ~spl0_9 | ~spl0_16, inference(sat_conversion,[],[f2108])).
+cnf(s369, plain, spl0_9, inference(sat_conversion,[],[f2113])).
+cnf(s3904, plain, ~spl0_2 | ~spl0_9 | spl0_16, inference(sat_conversion,[],[f26164])).
+cnf(s3933, plain, ~spl0_2 | spl0_6 | ~spl0_16, inference(rat,[],[s365,s369])).
+cnf(s3943, plain, ~spl0_6, inference(rat,[],[s210,s212])).
+cnf(s3945, plain, spl0_1, inference(rat,[],[s4,s181])).
+cnf(s3946, plain, spl0_2, inference(rat,[],[s2,s3945])).
+cnf(s3947, plain, spl0_16, inference(rat,[],[s3904,s369,s3946])).
+cnf(s3955, plain, $false, inference(rat,[],[s3933,s3943,s3947,s3946])).
+fof(f26178,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s3955])).
+% SZS output end Proof for t101_xcmplx_1__gen_001
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.705 s
+% Peak memory usage: 174 MB
+% Instructions burned: 4347 (million)
+% ------------------------------
+% ------------------------------

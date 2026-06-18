@@ -1,0 +1,151 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t3_scmisort__gen_006
+% SZS output start Proof for t3_scmisort__gen_006
+fof(f2,negated_conjecture,(
+  v1_funct_1(esk11_0)),
+  file('t3_scmisort__gen_006',i_0_126)).
+fof(f3,negated_conjecture,(
+  v1_relat_1(esk11_0)),
+  file('t3_scmisort__gen_006',i_0_129)).
+fof(f15,negated_conjecture,(
+  r2_hidden(esk12_0,k9_xtuple_0(esk11_0))),
+  file('t3_scmisort__gen_006',i_0_122)).
+fof(f16,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(esk8_2(X0,X1))) )),
+  file('t3_scmisort__gen_006',i_0_91)).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (v1_relat_1(k2_zfmisc_1(X0,X1))) )),
+  file('t3_scmisort__gen_006',i_0_81)).
+fof(f29,axiom,(
+  ( ! [X0,X1] : (k9_xtuple_0(k2_zfmisc_1(X0,k1_tarski(X1))) = X0) )),
+  file('t3_scmisort__gen_006',i_0_104)).
+fof(f38,negated_conjecture,(
+  k4_sf_mastr(k1_funct_4(esk11_0,k2_zfmisc_1(k1_tarski(esk12_0),k1_tarski(esk13_0)))) != k4_sf_mastr(esk11_0)),
+  file('t3_scmisort__gen_006',i_0_118)).
+fof(f53,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t3_scmisort__gen_006',i_0_116)).
+fof(f106,axiom,(
+  ( ! [X2,X0,X1] : (k1_funct_4(X0,k2_zfmisc_1(k1_tarski(X1),k1_tarski(X2))) = k2_funct_7(X0,X1,X2) | ~v1_funct_1(X0) | ~v1_relat_1(X0) | ~r2_hidden(X1,k9_xtuple_0(X0))) )),
+  file('t3_scmisort__gen_006',i_0_43)).
+fof(f107,plain,(
+  ( ! [X2,X0,X1] : (k2_funct_7(X0,X1,X2) = k1_funct_4(X0,k2_zfmisc_1(k1_tarski(X1),k1_tarski(X2))) | ~v1_funct_1(X0) | ~v1_relat_1(X0) | ~r2_hidden(X1,k9_xtuple_0(X0))) )),
+  inference(reorient_equations,[],[f106])).
+fof(f144,axiom,(
+  ( ! [X0,X1] : (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)) )),
+  file('t3_scmisort__gen_006',t3_scmisort__gen_001)).
+fof(f145,plain,(
+  ( ! [X0,X1] : (t3_scmisort__gen_001 <=> (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0))) )),
+  inference(claim_definition,[],[f144])).
+fof(f157,plain,(
+  ! [X1,X0] : (t3_scmisort__gen_001 <=> (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)))),
+  inference(closure,[],[f145])).
+fof(f163,plain,(
+  ! [X1,X0] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X0) != X1 & ~r2_hidden(X1,k9_xtuple_0(X0)) & v1_relat_1(X0))) & ((k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0)) | ~t3_scmisort__gen_001))),
+  inference(nnf_transformation,[],[f157])).
+fof(f164,plain,(
+  ! [X1,X0] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X0) != X1 & ~r2_hidden(X1,k9_xtuple_0(X0)) & v1_relat_1(X0))) & (k4_sf_mastr(X0) = X1 | r2_hidden(X1,k9_xtuple_0(X0)) | ~v1_relat_1(X0) | ~t3_scmisort__gen_001))),
+  inference(flattening,[],[f163])).
+fof(f165,plain,(
+  ! [X0,X1] : ((t3_scmisort__gen_001 | (k4_sf_mastr(X1) != X0 & ~r2_hidden(X0,k9_xtuple_0(X1)) & v1_relat_1(X1))) & (k4_sf_mastr(X1) = X0 | r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | ~t3_scmisort__gen_001))),
+  inference(rectify,[],[f164])).
+fof(f179,plain,(
+  ( ! [X0,X1] : (k4_sf_mastr(X1) = X0 | r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | ~t3_scmisort__gen_001) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f182,plain,(
+  ( ! [X0,X1] : (t3_scmisort__gen_001 | k4_sf_mastr(X1) != X0) )),
+  inference(cnf_transformation,[],[f165])).
+fof(f220,plain,(
+  t3_scmisort__gen_001),
+  inference(equality_resolution,[],[f182])).
+fof(f306,definition,(
+  spl0_20 <=> t3_scmisort__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f310,definition,(
+  spl0_21 <=> ! [X0,X1] : (k4_sf_mastr(X1) = X0 | ~v1_relat_1(X1) | r2_hidden(X0,k9_xtuple_0(X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f311,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,k9_xtuple_0(X1)) | ~v1_relat_1(X1) | k4_sf_mastr(X1) = X0) ) | ~spl0_21),
+  inference(avatar_component_clause,[],[f310])).
+fof(f312,plain,(
+  ~spl0_20 | spl0_21),
+  inference(avatar_split_clause,[],[f179,f310,f306])).
+fof(f318,plain,(
+  spl0_20),
+  inference(avatar_split_clause,[],[f220,f306])).
+fof(f576,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X1,X0) | ~v1_relat_1(k2_zfmisc_1(X0,k1_tarski(X2))) | k4_sf_mastr(k2_zfmisc_1(X0,k1_tarski(X2))) = X1) ) | ~spl0_21),
+  inference(superposition,[],[f311,f29])).
+fof(f577,plain,(
+  ( ! [X2,X0,X1] : (k4_sf_mastr(k2_zfmisc_1(X0,k1_tarski(X2))) = X1 | r2_hidden(X1,X0)) ) | ~spl0_21),
+  inference(forward_subsumption_resolution,[],[f576,f18])).
+fof(f582,plain,(
+  ( ! [X3,X0,X1] : (r2_hidden(X3,X1) | X0 = X3 | r2_hidden(X0,X1)) ) | ~spl0_21),
+  inference(superposition,[],[f577,f577])).
+fof(f705,plain,(
+  k4_sf_mastr(esk11_0) != k4_sf_mastr(k2_funct_7(esk11_0,esk12_0,esk13_0)) | ~v1_funct_1(esk11_0) | ~v1_relat_1(esk11_0) | ~r2_hidden(esk12_0,k9_xtuple_0(esk11_0))),
+  inference(superposition,[],[f38,f107])).
+fof(f714,plain,(
+  k4_sf_mastr(esk11_0) != k4_sf_mastr(k2_funct_7(esk11_0,esk12_0,esk13_0)) | ~v1_relat_1(esk11_0) | ~r2_hidden(esk12_0,k9_xtuple_0(esk11_0))),
+  inference(forward_subsumption_resolution,[],[f705,f2])).
+fof(f717,plain,(
+  k4_sf_mastr(esk11_0) != k4_sf_mastr(k2_funct_7(esk11_0,esk12_0,esk13_0)) | ~r2_hidden(esk12_0,k9_xtuple_0(esk11_0))),
+  inference(forward_subsumption_resolution,[],[f714,f3])).
+fof(f719,plain,(
+  k4_sf_mastr(esk11_0) != k4_sf_mastr(k2_funct_7(esk11_0,esk12_0,esk13_0))),
+  inference(forward_subsumption_resolution,[],[f717,f15])).
+fof(f811,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | r2_hidden(X0,X2) | ~v1_xboole_0(X2)) ) | ~spl0_21),
+  inference(resolution,[],[f582,f53])).
+fof(f812,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | ~v1_xboole_0(X2)) ) | ~spl0_21),
+  inference(forward_subsumption_resolution,[],[f811,f53])).
+fof(f814,definition,(
+  spl0_30 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f815,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f814])).
+fof(f817,definition,(
+  spl0_31 <=> ! [X0,X1] : X0 = X1),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f818,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_31),
+  inference(avatar_component_clause,[],[f817])).
+fof(f819,plain,(
+  spl0_30 | spl0_31 | ~spl0_21),
+  inference(avatar_split_clause,[],[f812,f310,f817,f814])).
+fof(f845,plain,(
+  $false | ~spl0_30),
+  inference(backward_subsumption_resolution,[],[f16,f815])).
+fof(f849,plain,(
+  ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f845])).
+fof(f881,plain,(
+  $false | ~spl0_31),
+  inference(backward_subsumption_resolution,[],[f719,f818])).
+fof(f889,plain,(
+  ~spl0_31),
+  inference(avatar_contradiction_clause,[],[f881])).
+cnf(s38, plain, ~spl0_20 | spl0_21, inference(sat_conversion,[],[f312])).
+cnf(s44, plain, spl0_20, inference(sat_conversion,[],[f318])).
+cnf(s432, plain, ~spl0_21 | spl0_30 | spl0_31, inference(sat_conversion,[],[f819])).
+cnf(s436, plain, ~spl0_30, inference(sat_conversion,[],[f849])).
+cnf(s456, plain, ~spl0_31, inference(sat_conversion,[],[f889])).
+cnf(s479, plain, ~spl0_21, inference(rat,[],[s432,s456,s436])).
+cnf(s480, plain, $false, inference(rat,[],[s38,s479,s44])).
+fof(f892,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s480])).
+% SZS output end Proof for t3_scmisort__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.217 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1095 (million)
+% ------------------------------
+% ------------------------------

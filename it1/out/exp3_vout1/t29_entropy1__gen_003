@@ -1,0 +1,193 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t29_entropy1__gen_003
+% SZS output start Proof for t29_entropy1__gen_003
+fof(f1,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t29_entropy1__gen_003',i_0_67)).
+fof(f2,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t29_entropy1__gen_003',i_0_68)).
+fof(f6,axiom,(
+  v6_membered(k4_ordinal1)),
+  file('t29_entropy1__gen_003',i_0_50)).
+fof(f10,axiom,(
+  v2_xxreal_0(np__1)),
+  file('t29_entropy1__gen_003',i_0_100)).
+fof(f11,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t29_entropy1__gen_003',i_0_44)).
+fof(f24,axiom,(
+  m1_subset_1(k1_xboole_0,k4_ordinal1)),
+  file('t29_entropy1__gen_003',i_0_108)).
+fof(f30,axiom,(
+  m1_subset_1(k5_numbers,k1_zfmisc_1(k1_numbers))),
+  file('t29_entropy1__gen_003',i_0_35)).
+fof(f38,axiom,(
+  ~v1_xboole_0(k1_numbers)),
+  file('t29_entropy1__gen_003',i_0_43)).
+fof(f39,axiom,(
+  ~v1_xboole_0(k4_ordinal1)),
+  file('t29_entropy1__gen_003',i_0_52)).
+fof(f48,axiom,(
+  ( ! [X0] : (~v7_ordinal1(X0) | v1_xxreal_0(X0)) )),
+  file('t29_entropy1__gen_003',i_0_11)).
+fof(f56,axiom,(
+  ( ! [X0] : (~v1_xboole_0(X0) | ~v2_xxreal_0(X0) | ~v1_xxreal_0(X0)) )),
+  file('t29_entropy1__gen_003',i_0_15)).
+fof(f73,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v6_membered(X1) | v7_ordinal1(X0)) )),
+  file('t29_entropy1__gen_003',i_0_3)).
+fof(f107,axiom,(
+  ( ! [X2,X0,X1] : (m2_subset_1(X2,X0,X1) | v1_xboole_0(X1) | v1_xboole_0(X0) | ~m1_subset_1(X2,X1) | ~m1_subset_1(X1,k1_zfmisc_1(X0))) )),
+  file('t29_entropy1__gen_003',i_0_72)).
+fof(f131,axiom,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers)) )),
+  file('t29_entropy1__gen_003',t29_entropy1__gen_001)).
+fof(f132,plain,(
+  ( ! [X0] : (t29_entropy1__gen_001 <=> (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers))) )),
+  inference(claim_definition,[],[f131])).
+fof(f137,plain,(
+  ! [X0] : (t29_entropy1__gen_001 <=> (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers)))),
+  inference(closure,[],[f132])).
+fof(f140,plain,(
+  ! [X0] : ((t29_entropy1__gen_001 | (~v2_xxreal_0(X0) & m2_subset_1(X0,k1_numbers,k5_numbers))) & ((v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers)) | ~t29_entropy1__gen_001))),
+  inference(nnf_transformation,[],[f137])).
+fof(f141,plain,(
+  ! [X0] : ((t29_entropy1__gen_001 | (~v2_xxreal_0(X0) & m2_subset_1(X0,k1_numbers,k5_numbers))) & (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers) | ~t29_entropy1__gen_001))),
+  inference(flattening,[],[f140])).
+fof(f146,plain,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers) | ~t29_entropy1__gen_001) )),
+  inference(cnf_transformation,[],[f141])).
+fof(f148,plain,(
+  ( ! [X0] : (t29_entropy1__gen_001 | ~v2_xxreal_0(X0)) )),
+  inference(cnf_transformation,[],[f141])).
+fof(f197,definition,(
+  spl0_10 <=> t29_entropy1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f201,definition,(
+  spl0_11 <=> ! [X0] : (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f202,plain,(
+  ( ! [X0] : (v2_xxreal_0(X0) | ~m2_subset_1(X0,k1_numbers,k5_numbers)) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f201])).
+fof(f203,plain,(
+  ~spl0_10 | spl0_11),
+  inference(avatar_split_clause,[],[f146,f201,f197])).
+fof(f209,definition,(
+  spl0_13 <=> ! [X0] : ~v2_xxreal_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f210,plain,(
+  ( ! [X0] : (~v2_xxreal_0(X0)) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f209])).
+fof(f211,plain,(
+  spl0_13 | spl0_10),
+  inference(avatar_split_clause,[],[f148,f197,f209])).
+fof(f236,plain,(
+  v1_xboole_0(k6_numbers)),
+  inference(backward_demodulation,[],[f11,f2])).
+fof(f237,plain,(
+  m1_subset_1(k6_numbers,k4_ordinal1)),
+  inference(backward_demodulation,[],[f24,f2])).
+fof(f241,plain,(
+  m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(backward_demodulation,[],[f30,f1])).
+fof(f275,plain,(
+  ( ! [X0] : (~m2_subset_1(X0,k1_numbers,k4_ordinal1) | v2_xxreal_0(X0)) ) | ~spl0_11),
+  inference(forward_demodulation,[],[f202,f1])).
+fof(f795,definition,(
+  spl0_39 <=> v2_xxreal_0(k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_39])],[avatar_definition])).
+fof(f796,plain,(
+  ~v2_xxreal_0(k6_numbers) | spl0_39),
+  inference(avatar_component_clause,[],[f795])).
+fof(f797,plain,(
+  v2_xxreal_0(k6_numbers) | ~spl0_39),
+  inference(avatar_component_clause,[],[f795])).
+fof(f1987,definition,(
+  spl0_60 <=> v7_ordinal1(k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_60])],[avatar_definition])).
+fof(f1988,plain,(
+  v7_ordinal1(k6_numbers) | ~spl0_60),
+  inference(avatar_component_clause,[],[f1987])).
+fof(f1989,plain,(
+  ~v7_ordinal1(k6_numbers) | spl0_60),
+  inference(avatar_component_clause,[],[f1987])).
+fof(f4273,plain,(
+  ~v6_membered(k4_ordinal1) | v7_ordinal1(k6_numbers)),
+  inference(resolution,[],[f237,f73])).
+fof(f4275,plain,(
+  v7_ordinal1(k6_numbers)),
+  inference(forward_subsumption_resolution,[],[f4273,f6])).
+fof(f4278,plain,(
+  $false | spl0_60),
+  inference(forward_subsumption_resolution,[],[f4275,f1989])).
+fof(f4279,plain,(
+  spl0_60),
+  inference(avatar_contradiction_clause,[],[f4278])).
+fof(f4313,plain,(
+  v1_xxreal_0(k6_numbers) | ~spl0_60),
+  inference(resolution,[],[f1988,f48])).
+fof(f4713,plain,(
+  ~v2_xxreal_0(k6_numbers) | ~v1_xxreal_0(k6_numbers)),
+  inference(resolution,[],[f236,f56])).
+fof(f4716,plain,(
+  ~v1_xxreal_0(k6_numbers) | ~spl0_39),
+  inference(forward_subsumption_resolution,[],[f4713,f797])).
+fof(f4717,plain,(
+  $false | (~spl0_39 | ~spl0_60)),
+  inference(forward_subsumption_resolution,[],[f4716,f4313])).
+fof(f4718,plain,(
+  ~spl0_39 | ~spl0_60),
+  inference(avatar_contradiction_clause,[],[f4717])).
+fof(f6881,plain,(
+  ( ! [X0] : (v1_xboole_0(k4_ordinal1) | v1_xboole_0(k1_numbers) | ~m1_subset_1(X0,k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers)) | v2_xxreal_0(X0)) ) | ~spl0_11),
+  inference(resolution,[],[f107,f275])).
+fof(f6886,plain,(
+  ( ! [X0] : (v1_xboole_0(k1_numbers) | ~m1_subset_1(X0,k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers)) | v2_xxreal_0(X0)) ) | ~spl0_11),
+  inference(forward_subsumption_resolution,[],[f6881,f39])).
+fof(f6889,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers)) | v2_xxreal_0(X0)) ) | ~spl0_11),
+  inference(forward_subsumption_resolution,[],[f6886,f38])).
+fof(f6892,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v2_xxreal_0(X0)) ) | ~spl0_11),
+  inference(forward_subsumption_resolution,[],[f6889,f241])).
+fof(f8210,plain,(
+  v2_xxreal_0(k6_numbers) | ~spl0_11),
+  inference(resolution,[],[f6892,f237])).
+fof(f8220,plain,(
+  $false | (~spl0_11 | spl0_39)),
+  inference(forward_subsumption_resolution,[],[f8210,f796])).
+fof(f8221,plain,(
+  ~spl0_11 | spl0_39),
+  inference(avatar_contradiction_clause,[],[f8220])).
+fof(f8247,plain,(
+  $false | ~spl0_13),
+  inference(backward_subsumption_resolution,[],[f10,f210])).
+fof(f8261,plain,(
+  ~spl0_13),
+  inference(avatar_contradiction_clause,[],[f8247])).
+cnf(s16, plain, ~spl0_10 | spl0_11, inference(sat_conversion,[],[f203])).
+cnf(s20, plain, spl0_10 | spl0_13, inference(sat_conversion,[],[f211])).
+cnf(s1568, plain, spl0_60, inference(sat_conversion,[],[f4279])).
+cnf(s1693, plain, ~spl0_39 | ~spl0_60, inference(sat_conversion,[],[f4718])).
+cnf(s3276, plain, ~spl0_11 | spl0_39, inference(sat_conversion,[],[f8221])).
+cnf(s3280, plain, ~spl0_13, inference(sat_conversion,[],[f8261])).
+cnf(s3400, plain, ~spl0_39, inference(rat,[],[s1693,s1568])).
+cnf(s3401, plain, ~spl0_11, inference(rat,[],[s3276,s3400])).
+cnf(s3447, plain, spl0_10, inference(rat,[],[s20,s3280])).
+cnf(s3448, plain, $false, inference(rat,[],[s16,s3401,s3447])).
+fof(f8501,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s3448])).
+% SZS output end Proof for t29_entropy1__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.526 s
+% Peak memory usage: 157 MB
+% Instructions burned: 3529 (million)
+% ------------------------------
+% ------------------------------

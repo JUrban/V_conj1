@@ -1,0 +1,196 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t33_roughs_1__gen_008
+% SZS output start Proof for t33_roughs_1__gen_008
+fof(f1,negated_conjecture,(
+  l1_orders_2(esk3_0)),
+  file('t33_roughs_1__gen_008',i_0_28)).
+fof(f3,negated_conjecture,(
+  m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0)))),
+  file('t33_roughs_1__gen_008',i_0_27)).
+fof(f4,negated_conjecture,(
+  ~v2_struct_0(esk3_0)),
+  file('t33_roughs_1__gen_008',i_0_30)).
+fof(f5,negated_conjecture,(
+  k3_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0)) != k3_roughs_1(esk3_0,esk4_0)),
+  file('t33_roughs_1__gen_008',i_0_26)).
+fof(f6,plain,(
+  k3_roughs_1(esk3_0,esk4_0) != k3_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0))),
+  inference(reorient_equations,[],[f5])).
+fof(f17,axiom,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1 | ~r1_tarski(X0,X1)) )),
+  file('t33_roughs_1__gen_008',i_0_2)).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk1_2(X0,X1),X0) | r1_tarski(X0,X1)) )),
+  file('t33_roughs_1__gen_008',i_0_6)).
+fof(f20,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(esk1_2(X0,X1),X1) | r1_tarski(X0,X1)) )),
+  file('t33_roughs_1__gen_008',i_0_5)).
+fof(f21,axiom,(
+  ( ! [X0,X1] : (k3_roughs_1(X0,X1) = a_2_0_roughs_1(X0,X1) | v2_struct_0(X0) | ~l1_orders_2(X0) | ~m1_subset_1(X1,k1_zfmisc_1(u1_struct_0(X0)))) )),
+  file('t33_roughs_1__gen_008',i_0_8)).
+fof(f23,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(k3_roughs_1(X0,X1),k1_zfmisc_1(u1_struct_0(X0))) | v2_struct_0(X0) | ~l1_orders_2(X0) | ~m1_subset_1(X1,k1_zfmisc_1(u1_struct_0(X0)))) )),
+  file('t33_roughs_1__gen_008',i_0_9)).
+fof(f33,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,a_2_0_roughs_1(X2,X3))) )),
+  file('t33_roughs_1__gen_008',t33_roughs_1__gen_001)).
+fof(f34,plain,(
+  ( ! [X2,X3,X0,X1] : (t33_roughs_1__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,a_2_0_roughs_1(X2,X3)))) )),
+  inference(claim_definition,[],[f33])).
+fof(f49,plain,(
+  ! [X3,X2,X1,X0] : (t33_roughs_1__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,a_2_0_roughs_1(X2,X3))))),
+  inference(closure,[],[f34])).
+fof(f56,plain,(
+  ! [X3,X2,X1,X0] : ((t33_roughs_1__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,a_2_0_roughs_1(X2,X3)))) & ((r2_hidden(X0,X1) | ~r2_hidden(X0,a_2_0_roughs_1(X2,X3))) | ~t33_roughs_1__gen_001))),
+  inference(nnf_transformation,[],[f49])).
+fof(f57,plain,(
+  ! [X3,X2,X1,X0] : ((t33_roughs_1__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,a_2_0_roughs_1(X2,X3)))) & (r2_hidden(X0,X1) | ~r2_hidden(X0,a_2_0_roughs_1(X2,X3)) | ~t33_roughs_1__gen_001))),
+  inference(flattening,[],[f56])).
+fof(f58,plain,(
+  ! [X0,X1,X2,X3] : ((t33_roughs_1__gen_001 | (~r2_hidden(X3,X2) & r2_hidden(X3,a_2_0_roughs_1(X1,X0)))) & (r2_hidden(X3,X2) | ~r2_hidden(X3,a_2_0_roughs_1(X1,X0)) | ~t33_roughs_1__gen_001))),
+  inference(rectify,[],[f57])).
+fof(f73,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X3,X2) | ~r2_hidden(X3,a_2_0_roughs_1(X1,X0)) | ~t33_roughs_1__gen_001) )),
+  inference(cnf_transformation,[],[f58])).
+fof(f75,plain,(
+  ( ! [X2,X3] : (t33_roughs_1__gen_001 | ~r2_hidden(X3,X2)) )),
+  inference(cnf_transformation,[],[f58])).
+fof(f121,definition,(
+  spl0_5 <=> m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f122,plain,(
+  m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0))) | ~spl0_5),
+  inference(avatar_component_clause,[],[f121])).
+fof(f123,plain,(
+  ~m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0))) | spl0_5),
+  inference(avatar_component_clause,[],[f121])).
+fof(f125,definition,(
+  spl0_6 <=> v2_struct_0(esk3_0)),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f126,plain,(
+  ~v2_struct_0(esk3_0) | spl0_6),
+  inference(avatar_component_clause,[],[f125])).
+fof(f193,definition,(
+  spl0_21 <=> t33_roughs_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f197,definition,(
+  spl0_22 <=> ! [X0,X3,X2,X1] : (r2_hidden(X3,X2) | ~r2_hidden(X3,a_2_0_roughs_1(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f198,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X3,a_2_0_roughs_1(X1,X0)) | r2_hidden(X3,X2)) ) | ~spl0_22),
+  inference(avatar_component_clause,[],[f197])).
+fof(f199,plain,(
+  ~spl0_21 | spl0_22),
+  inference(avatar_split_clause,[],[f73,f197,f193])).
+fof(f205,definition,(
+  spl0_24 <=> ! [X2,X3] : ~r2_hidden(X3,X2)),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f206,plain,(
+  ( ! [X2,X3] : (~r2_hidden(X3,X2)) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f205])).
+fof(f207,plain,(
+  spl0_24 | spl0_21),
+  inference(avatar_split_clause,[],[f75,f193,f205])).
+fof(f208,plain,(
+  ~spl0_6),
+  inference(avatar_split_clause,[],[f4,f125])).
+fof(f240,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(esk1_2(a_2_0_roughs_1(X0,X1),X2),X3) | r1_tarski(a_2_0_roughs_1(X0,X1),X2)) ) | ~spl0_22),
+  inference(resolution,[],[f198,f18])).
+fof(f242,plain,(
+  ( ! [X2,X0,X1] : (r1_tarski(a_2_0_roughs_1(X0,X1),X2) | r1_tarski(a_2_0_roughs_1(X0,X1),X2)) ) | ~spl0_22),
+  inference(resolution,[],[f240,f20])).
+fof(f248,plain,(
+  ( ! [X2,X0,X1] : (r1_tarski(a_2_0_roughs_1(X0,X1),X2)) ) | ~spl0_22),
+  inference(duplicate_literal_removal,[],[f242])).
+fof(f294,plain,(
+  k3_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0)) | v2_struct_0(esk3_0) | ~l1_orders_2(esk3_0) | ~m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0)))),
+  inference(superposition,[],[f6,f21])).
+fof(f309,plain,(
+  k3_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0)) | ~l1_orders_2(esk3_0) | ~m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0))) | spl0_6),
+  inference(forward_subsumption_resolution,[],[f294,f126])).
+fof(f310,plain,(
+  k3_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0)) | ~m1_subset_1(k3_roughs_1(esk3_0,esk4_0),k1_zfmisc_1(u1_struct_0(esk3_0))) | spl0_6),
+  inference(forward_subsumption_resolution,[],[f309,f1])).
+fof(f311,plain,(
+  k3_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,k3_roughs_1(esk3_0,esk4_0)) | (~spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f310,f122])).
+fof(f365,plain,(
+  a_2_0_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0)) | v2_struct_0(esk3_0) | ~l1_orders_2(esk3_0) | ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | (~spl0_5 | spl0_6)),
+  inference(superposition,[],[f311,f21])).
+fof(f366,plain,(
+  a_2_0_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0)) | ~l1_orders_2(esk3_0) | ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | (~spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f365,f126])).
+fof(f369,plain,(
+  a_2_0_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0)) | ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | (~spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f366,f1])).
+fof(f374,plain,(
+  a_2_0_roughs_1(esk3_0,esk4_0) != a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0)) | (~spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f369,f3])).
+fof(f404,plain,(
+  ~r1_tarski(a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0)),a_2_0_roughs_1(esk3_0,esk4_0)) | ~r1_tarski(a_2_0_roughs_1(esk3_0,esk4_0),a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0))) | (~spl0_5 | spl0_6)),
+  inference(extensionality_resolution,[],[f17,f374])).
+fof(f407,plain,(
+  ~r1_tarski(a_2_0_roughs_1(esk3_0,esk4_0),a_2_0_roughs_1(esk3_0,a_2_0_roughs_1(esk3_0,esk4_0))) | (~spl0_5 | spl0_6 | ~spl0_22)),
+  inference(forward_subsumption_resolution,[],[f404,f248])).
+fof(f410,plain,(
+  $false | (~spl0_5 | spl0_6 | ~spl0_22)),
+  inference(forward_subsumption_resolution,[],[f407,f248])).
+fof(f411,plain,(
+  ~spl0_5 | spl0_6 | ~spl0_22),
+  inference(avatar_contradiction_clause,[],[f410])).
+fof(f412,plain,(
+  v2_struct_0(esk3_0) | ~l1_orders_2(esk3_0) | ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | spl0_5),
+  inference(resolution,[],[f123,f23])).
+fof(f415,plain,(
+  ~l1_orders_2(esk3_0) | ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | (spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f412,f126])).
+fof(f416,plain,(
+  ~m1_subset_1(esk4_0,k1_zfmisc_1(u1_struct_0(esk3_0))) | (spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f415,f1])).
+fof(f417,plain,(
+  $false | (spl0_5 | spl0_6)),
+  inference(forward_subsumption_resolution,[],[f416,f3])).
+fof(f418,plain,(
+  spl0_5 | spl0_6),
+  inference(avatar_contradiction_clause,[],[f417])).
+fof(f443,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1)) ) | ~spl0_24),
+  inference(backward_subsumption_resolution,[],[f18,f206])).
+fof(f450,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1) ) | ~spl0_24),
+  inference(backward_subsumption_resolution,[],[f17,f443])).
+fof(f479,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_24),
+  inference(forward_subsumption_resolution,[],[f450,f443])).
+fof(f482,plain,(
+  $false | ~spl0_24),
+  inference(backward_subsumption_resolution,[],[f6,f479])).
+fof(f485,plain,(
+  ~spl0_24),
+  inference(avatar_contradiction_clause,[],[f482])).
+cnf(s42, plain, ~spl0_21 | spl0_22, inference(sat_conversion,[],[f199])).
+cnf(s46, plain, spl0_21 | spl0_24, inference(sat_conversion,[],[f207])).
+cnf(s72, plain, ~spl0_6, inference(sat_conversion,[],[f208])).
+cnf(s209, plain, ~spl0_5 | spl0_6 | ~spl0_22, inference(sat_conversion,[],[f411])).
+cnf(s214, plain, spl0_5 | spl0_6, inference(sat_conversion,[],[f418])).
+cnf(s241, plain, ~spl0_24, inference(sat_conversion,[],[f485])).
+cnf(s243, plain, spl0_5, inference(rat,[],[s214,s72])).
+cnf(s244, plain, ~spl0_22, inference(rat,[],[s209,s72,s243])).
+cnf(s245, plain, spl0_21, inference(rat,[],[s46,s241])).
+cnf(s246, plain, $false, inference(rat,[],[s42,s244,s245])).
+fof(f487,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s246])).
+% SZS output end Proof for t33_roughs_1__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.215 s
+% Peak memory usage: 146 MB
+% Instructions burned: 956 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,176 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t41_goboard6__gen_014
+% SZS output start Proof for t41_goboard6__gen_014
+fof(f2,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t41_goboard6__gen_014',i_0_67)).
+fof(f5,axiom,(
+  v1_xboole_0(np__0)),
+  file('t41_goboard6__gen_014',i_0_78)).
+fof(f13,axiom,(
+  m1_subset_1(np__1,k1_numbers)),
+  file('t41_goboard6__gen_014',i_0_82)).
+fof(f35,axiom,(
+  ~r1_xxreal_0(np__1,np__0)),
+  file('t41_goboard6__gen_014',i_0_72)).
+fof(f40,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t41_goboard6__gen_014',i_0_116)).
+fof(f41,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f40])).
+fof(f45,axiom,(
+  ( ! [X0] : (v1_xxreal_0(X0) | ~v1_xreal_0(X0)) )),
+  file('t41_goboard6__gen_014',i_0_9)).
+fof(f68,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers) | v1_xreal_0(X0)) )),
+  file('t41_goboard6__gen_014',i_0_4)).
+fof(f69,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t41_goboard6__gen_014',i_0_18)).
+fof(f70,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f69])).
+fof(f86,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | r1_xxreal_0(X0,X1) | ~v1_xxreal_0(X0) | ~v1_xxreal_0(X1)) )),
+  file('t41_goboard6__gen_014',i_0_15)).
+fof(f160,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,k6_numbers) | ~r2_hidden(X0,k1_tarski(X1)) | ~v1_xreal_0(X0)) )),
+  file('t41_goboard6__gen_014',t41_goboard6__gen_002)).
+fof(f161,plain,(
+  ( ! [X0,X1] : (t41_goboard6__gen_002 <=> (r1_xxreal_0(X0,k6_numbers) | ~r2_hidden(X0,k1_tarski(X1)) | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f160])).
+fof(f187,plain,(
+  ! [X1,X0] : (t41_goboard6__gen_002 <=> (r1_xxreal_0(X0,k6_numbers) | ~r2_hidden(X0,k1_tarski(X1)) | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f161])).
+fof(f201,plain,(
+  ! [X1,X0] : ((t41_goboard6__gen_002 | (~r1_xxreal_0(X0,k6_numbers) & r2_hidden(X0,k1_tarski(X1)) & v1_xreal_0(X0))) & ((r1_xxreal_0(X0,k6_numbers) | ~r2_hidden(X0,k1_tarski(X1)) | ~v1_xreal_0(X0)) | ~t41_goboard6__gen_002))),
+  inference(nnf_transformation,[],[f187])).
+fof(f202,plain,(
+  ! [X1,X0] : ((t41_goboard6__gen_002 | (~r1_xxreal_0(X0,k6_numbers) & r2_hidden(X0,k1_tarski(X1)) & v1_xreal_0(X0))) & (r1_xxreal_0(X0,k6_numbers) | ~r2_hidden(X0,k1_tarski(X1)) | ~v1_xreal_0(X0) | ~t41_goboard6__gen_002))),
+  inference(flattening,[],[f201])).
+fof(f203,plain,(
+  ! [X0,X1] : ((t41_goboard6__gen_002 | (~r1_xxreal_0(X1,k6_numbers) & r2_hidden(X1,k1_tarski(X0)) & v1_xreal_0(X1))) & (r1_xxreal_0(X1,k6_numbers) | ~r2_hidden(X1,k1_tarski(X0)) | ~v1_xreal_0(X1) | ~t41_goboard6__gen_002))),
+  inference(rectify,[],[f202])).
+fof(f240,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,k6_numbers) | ~r2_hidden(X1,k1_tarski(X0)) | ~v1_xreal_0(X1) | ~t41_goboard6__gen_002) )),
+  inference(cnf_transformation,[],[f203])).
+fof(f241,plain,(
+  ( ! [X1] : (t41_goboard6__gen_002 | v1_xreal_0(X1)) )),
+  inference(cnf_transformation,[],[f203])).
+fof(f243,plain,(
+  ( ! [X1] : (t41_goboard6__gen_002 | ~r1_xxreal_0(X1,k6_numbers)) )),
+  inference(cnf_transformation,[],[f203])).
+fof(f293,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f70])).
+fof(f294,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f293])).
+fof(f401,definition,(
+  spl0_24 <=> ! [X0] : v1_xxreal_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f402,plain,(
+  ( ! [X0] : (v1_xxreal_0(X0)) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f401])).
+fof(f406,definition,(
+  spl0_25 <=> ! [X0] : ~r1_xxreal_0(X0,k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f407,plain,(
+  ( ! [X0] : (~r1_xxreal_0(X0,k6_numbers)) ) | ~spl0_25),
+  inference(avatar_component_clause,[],[f406])).
+fof(f450,definition,(
+  spl0_35 <=> ! [X1] : v1_xreal_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f451,plain,(
+  ( ! [X1] : (v1_xreal_0(X1)) ) | ~spl0_35),
+  inference(avatar_component_clause,[],[f450])).
+fof(f501,definition,(
+  spl0_46 <=> t41_goboard6__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_46])],[avatar_definition])).
+fof(f505,definition,(
+  spl0_47 <=> ! [X0,X1] : (r1_xxreal_0(X1,k6_numbers) | ~v1_xreal_0(X1) | ~r2_hidden(X1,k1_tarski(X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_47])],[avatar_definition])).
+fof(f506,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X1,k1_tarski(X0)) | ~v1_xreal_0(X1) | r1_xxreal_0(X1,k6_numbers)) ) | ~spl0_47),
+  inference(avatar_component_clause,[],[f505])).
+fof(f507,plain,(
+  ~spl0_46 | spl0_47),
+  inference(avatar_split_clause,[],[f240,f505,f501])).
+fof(f508,plain,(
+  spl0_35 | spl0_46),
+  inference(avatar_split_clause,[],[f241,f501,f450])).
+fof(f513,plain,(
+  spl0_25 | spl0_46),
+  inference(avatar_split_clause,[],[f243,f501,f406])).
+fof(f524,plain,(
+  ( ! [X0] : (k6_numbers = X0 | ~v1_xboole_0(X0)) )),
+  inference(backward_demodulation,[],[f41,f2])).
+fof(f569,plain,(
+  ( ! [X0] : (v1_xxreal_0(X0)) ) | ~spl0_35),
+  inference(backward_subsumption_resolution,[],[f45,f451])).
+fof(f608,plain,(
+  spl0_24 | ~spl0_35),
+  inference(avatar_split_clause,[],[f569,f450,f401])).
+fof(f633,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | r1_xxreal_0(X1,X0) | ~v1_xxreal_0(X1)) ) | ~spl0_24),
+  inference(backward_subsumption_resolution,[],[f86,f402])).
+fof(f640,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | r1_xxreal_0(X0,X1)) ) | ~spl0_24),
+  inference(forward_subsumption_resolution,[],[f633,f402])).
+fof(f841,plain,(
+  ( ! [X0] : (r1_xxreal_0(k6_numbers,X0)) ) | (~spl0_24 | ~spl0_25)),
+  inference(resolution,[],[f407,f640])).
+fof(f940,plain,(
+  $false | (~spl0_24 | ~spl0_25)),
+  inference(resolution,[],[f841,f407])).
+fof(f945,plain,(
+  ~spl0_24 | ~spl0_25),
+  inference(avatar_contradiction_clause,[],[f940])).
+fof(f1117,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)) ) | ~spl0_47),
+  inference(resolution,[],[f506,f294])).
+fof(f1129,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~v1_xreal_0(X1) | ~v1_xboole_0(X0)) ) | ~spl0_47),
+  inference(superposition,[],[f1117,f524])).
+fof(f1344,plain,(
+  v1_xreal_0(np__1)),
+  inference(resolution,[],[f13,f68])).
+fof(f6105,plain,(
+  ~v1_xreal_0(np__1) | ~v1_xboole_0(np__0) | ~spl0_47),
+  inference(resolution,[],[f1129,f35])).
+fof(f6146,plain,(
+  ~v1_xboole_0(np__0) | ~spl0_47),
+  inference(forward_subsumption_resolution,[],[f6105,f1344])).
+fof(f6149,plain,(
+  $false | ~spl0_47),
+  inference(forward_subsumption_resolution,[],[f6146,f5])).
+fof(f6150,plain,(
+  ~spl0_47),
+  inference(avatar_contradiction_clause,[],[f6149])).
+cnf(s100, plain, ~spl0_46 | spl0_47, inference(sat_conversion,[],[f507])).
+cnf(s102, plain, spl0_35 | spl0_46, inference(sat_conversion,[],[f508])).
+cnf(s106, plain, spl0_25 | spl0_46, inference(sat_conversion,[],[f513])).
+cnf(s292, plain, spl0_24 | ~spl0_35, inference(sat_conversion,[],[f608])).
+cnf(s521, plain, ~spl0_24 | ~spl0_25, inference(sat_conversion,[],[f945])).
+cnf(s1994, plain, ~spl0_47, inference(sat_conversion,[],[f6150])).
+cnf(s1997, plain, ~spl0_46, inference(rat,[],[s100,s1994])).
+cnf(s1998, plain, spl0_25, inference(rat,[],[s106,s1997])).
+cnf(s2000, plain, spl0_35, inference(rat,[],[s102,s1997])).
+cnf(s2001, plain, ~spl0_24, inference(rat,[],[s521,s1998])).
+cnf(s2003, plain, $false, inference(rat,[],[s292,s2000,s2001])).
+fof(f6151,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s2003])).
+% SZS output end Proof for t41_goboard6__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.304 s
+% Peak memory usage: 151 MB
+% Instructions burned: 1809 (million)
+% ------------------------------
+% ------------------------------

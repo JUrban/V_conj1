@@ -1,0 +1,210 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t4_topreal1__gen_012
+% SZS output start Proof for t4_topreal1__gen_012
+fof(f3,axiom,(
+  v3_membered(k1_numbers)),
+  file('t4_topreal1__gen_012',i_0_21)).
+fof(f16,negated_conjecture,(
+  r1_xxreal_0(k18_euclid(esk4_0),k18_euclid(esk5_0))),
+  file('t4_topreal1__gen_012',i_0_76)).
+fof(f17,negated_conjecture,(
+  m1_subset_1(esk4_0,u1_struct_0(k15_euclid(np__2)))),
+  file('t4_topreal1__gen_012',i_0_79)).
+fof(f18,negated_conjecture,(
+  m1_subset_1(esk5_0,u1_struct_0(k15_euclid(np__2)))),
+  file('t4_topreal1__gen_012',i_0_78)).
+fof(f19,negated_conjecture,(
+  m1_subset_1(esk6_0,u1_struct_0(k15_euclid(np__2)))),
+  file('t4_topreal1__gen_012',i_0_77)).
+fof(f46,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v3_membered(X1) | v1_xreal_0(X0)) )),
+  file('t4_topreal1__gen_012',i_0_1)).
+fof(f61,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,u1_struct_0(k15_euclid(np__2))) | m1_subset_1(k18_euclid(X0),k1_numbers)) )),
+  file('t4_topreal1__gen_012',i_0_13)).
+fof(f63,negated_conjecture,(
+  ~r1_xxreal_0(k18_euclid(esk4_0),k18_euclid(esk6_0)) | ~r1_xxreal_0(k18_euclid(esk6_0),k18_euclid(esk5_0))),
+  file('t4_topreal1__gen_012',i_0_74)).
+fof(f88,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) )),
+  file('t4_topreal1__gen_012',t4_topreal1__gen_003)).
+fof(f89,plain,(
+  ( ! [X0,X1] : (t4_topreal1__gen_003 <=> (r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f88])).
+fof(f110,plain,(
+  ! [X1,X0] : (t4_topreal1__gen_003 <=> (r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f89])).
+fof(f124,plain,(
+  ! [X1,X0] : ((t4_topreal1__gen_003 | (~r1_xxreal_0(X0,X1) & v1_xreal_0(X1) & v1_xreal_0(X0))) & ((r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) | ~t4_topreal1__gen_003))),
+  inference(nnf_transformation,[],[f110])).
+fof(f125,plain,(
+  ! [X1,X0] : ((t4_topreal1__gen_003 | (~r1_xxreal_0(X0,X1) & v1_xreal_0(X1) & v1_xreal_0(X0))) & (r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0) | ~t4_topreal1__gen_003))),
+  inference(flattening,[],[f124])).
+fof(f126,plain,(
+  ! [X0,X1] : ((t4_topreal1__gen_003 | (~r1_xxreal_0(X1,X0) & v1_xreal_0(X0) & v1_xreal_0(X1))) & (r1_xxreal_0(X1,X0) | ~v1_xreal_0(X0) | ~v1_xreal_0(X1) | ~t4_topreal1__gen_003))),
+  inference(rectify,[],[f125])).
+fof(f160,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~v1_xreal_0(X0) | ~v1_xreal_0(X1) | ~t4_topreal1__gen_003) )),
+  inference(cnf_transformation,[],[f126])).
+fof(f163,plain,(
+  ( ! [X0,X1] : (t4_topreal1__gen_003 | ~r1_xxreal_0(X1,X0)) )),
+  inference(cnf_transformation,[],[f126])).
+fof(f255,definition,(
+  spl0_11 <=> ! [X2,X1] : ~r1_xxreal_0(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f256,plain,(
+  ( ! [X2,X1] : (~r1_xxreal_0(X2,X1)) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f255])).
+fof(f354,definition,(
+  spl0_32 <=> t4_topreal1__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f358,definition,(
+  spl0_33 <=> ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f359,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X1,X0) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f358])).
+fof(f360,plain,(
+  ~spl0_32 | spl0_33),
+  inference(avatar_split_clause,[],[f160,f358,f354])).
+fof(f363,plain,(
+  spl0_11 | spl0_32),
+  inference(avatar_split_clause,[],[f163,f354,f255])).
+fof(f387,definition,(
+  spl0_38 <=> r1_xxreal_0(k18_euclid(esk6_0),k18_euclid(esk5_0))),
+  introduced(definition,[new_symbols(naming,[spl0_38])],[avatar_definition])).
+fof(f389,plain,(
+  ~r1_xxreal_0(k18_euclid(esk6_0),k18_euclid(esk5_0)) | spl0_38),
+  inference(avatar_component_clause,[],[f387])).
+fof(f391,definition,(
+  spl0_39 <=> r1_xxreal_0(k18_euclid(esk4_0),k18_euclid(esk6_0))),
+  introduced(definition,[new_symbols(naming,[spl0_39])],[avatar_definition])).
+fof(f393,plain,(
+  ~r1_xxreal_0(k18_euclid(esk4_0),k18_euclid(esk6_0)) | spl0_39),
+  inference(avatar_component_clause,[],[f391])).
+fof(f394,plain,(
+  ~spl0_38 | ~spl0_39),
+  inference(avatar_split_clause,[],[f63,f391,f387])).
+fof(f425,plain,(
+  $false | ~spl0_11),
+  inference(backward_subsumption_resolution,[],[f16,f256])).
+fof(f428,plain,(
+  ~spl0_11),
+  inference(avatar_contradiction_clause,[],[f425])).
+fof(f640,plain,(
+  ~v1_xreal_0(k18_euclid(esk6_0)) | ~v1_xreal_0(k18_euclid(esk5_0)) | (~spl0_33 | spl0_38)),
+  inference(resolution,[],[f359,f389])).
+fof(f647,definition,(
+  spl0_52 <=> v1_xreal_0(k18_euclid(esk4_0))),
+  introduced(definition,[new_symbols(naming,[spl0_52])],[avatar_definition])).
+fof(f648,plain,(
+  v1_xreal_0(k18_euclid(esk4_0)) | ~spl0_52),
+  inference(avatar_component_clause,[],[f647])).
+fof(f649,plain,(
+  ~v1_xreal_0(k18_euclid(esk4_0)) | spl0_52),
+  inference(avatar_component_clause,[],[f647])).
+fof(f651,definition,(
+  spl0_53 <=> v1_xreal_0(k18_euclid(esk6_0))),
+  introduced(definition,[new_symbols(naming,[spl0_53])],[avatar_definition])).
+fof(f652,plain,(
+  v1_xreal_0(k18_euclid(esk6_0)) | ~spl0_53),
+  inference(avatar_component_clause,[],[f651])).
+fof(f653,plain,(
+  ~v1_xreal_0(k18_euclid(esk6_0)) | spl0_53),
+  inference(avatar_component_clause,[],[f651])).
+fof(f657,definition,(
+  spl0_54 <=> v1_xreal_0(k18_euclid(esk5_0))),
+  introduced(definition,[new_symbols(naming,[spl0_54])],[avatar_definition])).
+fof(f659,plain,(
+  ~v1_xreal_0(k18_euclid(esk5_0)) | spl0_54),
+  inference(avatar_component_clause,[],[f657])).
+fof(f660,plain,(
+  ~spl0_54 | ~spl0_53 | ~spl0_33 | spl0_38),
+  inference(avatar_split_clause,[],[f640,f387,f358,f651,f657])).
+fof(f685,plain,(
+  m1_subset_1(k18_euclid(esk4_0),k1_numbers)),
+  inference(resolution,[],[f61,f17])).
+fof(f686,plain,(
+  m1_subset_1(k18_euclid(esk6_0),k1_numbers)),
+  inference(resolution,[],[f61,f19])).
+fof(f687,plain,(
+  m1_subset_1(k18_euclid(esk5_0),k1_numbers)),
+  inference(resolution,[],[f61,f18])).
+fof(f689,plain,(
+  ~v3_membered(k1_numbers) | v1_xreal_0(k18_euclid(esk6_0))),
+  inference(resolution,[],[f686,f46])).
+fof(f690,plain,(
+  v1_xreal_0(k18_euclid(esk6_0))),
+  inference(forward_subsumption_resolution,[],[f689,f3])).
+fof(f693,plain,(
+  $false | spl0_53),
+  inference(forward_subsumption_resolution,[],[f690,f653])).
+fof(f694,plain,(
+  spl0_53),
+  inference(avatar_contradiction_clause,[],[f693])).
+fof(f696,plain,(
+  ~v3_membered(k1_numbers) | v1_xreal_0(k18_euclid(esk4_0))),
+  inference(resolution,[],[f685,f46])).
+fof(f697,plain,(
+  v1_xreal_0(k18_euclid(esk4_0))),
+  inference(forward_subsumption_resolution,[],[f696,f3])).
+fof(f700,plain,(
+  $false | spl0_52),
+  inference(forward_subsumption_resolution,[],[f697,f649])).
+fof(f701,plain,(
+  spl0_52),
+  inference(avatar_contradiction_clause,[],[f700])).
+fof(f703,plain,(
+  ~v3_membered(k1_numbers) | v1_xreal_0(k18_euclid(esk5_0))),
+  inference(resolution,[],[f687,f46])).
+fof(f704,plain,(
+  v1_xreal_0(k18_euclid(esk5_0))),
+  inference(forward_subsumption_resolution,[],[f703,f3])).
+fof(f707,plain,(
+  $false | spl0_54),
+  inference(forward_subsumption_resolution,[],[f704,f659])).
+fof(f708,plain,(
+  spl0_54),
+  inference(avatar_contradiction_clause,[],[f707])).
+fof(f709,plain,(
+  ~v1_xreal_0(k18_euclid(esk4_0)) | ~v1_xreal_0(k18_euclid(esk6_0)) | (~spl0_33 | spl0_39)),
+  inference(resolution,[],[f393,f359])).
+fof(f710,plain,(
+  ~v1_xreal_0(k18_euclid(esk6_0)) | (~spl0_33 | spl0_39 | ~spl0_52)),
+  inference(forward_subsumption_resolution,[],[f709,f648])).
+fof(f711,plain,(
+  $false | (~spl0_33 | spl0_39 | ~spl0_52 | ~spl0_53)),
+  inference(forward_subsumption_resolution,[],[f710,f652])).
+fof(f712,plain,(
+  ~spl0_33 | spl0_39 | ~spl0_52 | ~spl0_53),
+  inference(avatar_contradiction_clause,[],[f711])).
+cnf(s84, plain, ~spl0_32 | spl0_33, inference(sat_conversion,[],[f360])).
+cnf(s90, plain, spl0_11 | spl0_32, inference(sat_conversion,[],[f363])).
+cnf(s127, plain, ~spl0_38 | ~spl0_39, inference(sat_conversion,[],[f394])).
+cnf(s191, plain, ~spl0_11, inference(sat_conversion,[],[f428])).
+cnf(s388, plain, ~spl0_33 | spl0_38 | ~spl0_53 | ~spl0_54, inference(sat_conversion,[],[f660])).
+cnf(s403, plain, spl0_53, inference(sat_conversion,[],[f694])).
+cnf(s410, plain, spl0_52, inference(sat_conversion,[],[f701])).
+cnf(s415, plain, spl0_54, inference(sat_conversion,[],[f708])).
+cnf(s419, plain, ~spl0_33 | spl0_39 | ~spl0_52 | ~spl0_53, inference(sat_conversion,[],[f712])).
+cnf(s420, plain, ~spl0_33 | spl0_38, inference(rat,[],[s388,s415,s403])).
+cnf(s424, plain, spl0_32, inference(rat,[],[s90,s191])).
+cnf(s425, plain, spl0_33, inference(rat,[],[s84,s424])).
+cnf(s426, plain, spl0_39, inference(rat,[],[s419,s403,s410,s425])).
+cnf(s427, plain, spl0_38, inference(rat,[],[s420,s425])).
+cnf(s430, plain, $false, inference(rat,[],[s127,s426,s427])).
+fof(f713,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s430])).
+% SZS output end Proof for t4_topreal1__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.177 s
+% Peak memory usage: 146 MB
+% Instructions burned: 947 (million)
+% ------------------------------
+% ------------------------------

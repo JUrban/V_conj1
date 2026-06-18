@@ -1,0 +1,141 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t64_rewrite3__gen_009
+% SZS output start Proof for t64_rewrite3__gen_009
+fof(f1,axiom,(
+  k4_ordinal1 = k5_numbers),
+  file('t64_rewrite3__gen_009',i_0_63)).
+fof(f3,axiom,(
+  v6_membered(k4_ordinal1)),
+  file('t64_rewrite3__gen_009',i_0_45)).
+fof(f12,axiom,(
+  ( ! [X0] : (v1_xboole_0(k4_afinsq_1(X0))) )),
+  file('t64_rewrite3__gen_009',i_0_38)).
+fof(f16,axiom,(
+  m1_subset_1(k1_xboole_0,k4_ordinal1)),
+  file('t64_rewrite3__gen_009',i_0_71)).
+fof(f34,negated_conjecture,(
+  ~v1_xboole_0(esk5_0)),
+  file('t64_rewrite3__gen_009',i_0_93)).
+fof(f44,axiom,(
+  ( ! [X0] : (~v3_xxreal_0(X0) | ~v7_ordinal1(X0)) )),
+  file('t64_rewrite3__gen_009',i_0_9)).
+fof(f60,axiom,(
+  ( ! [X0,X1] : (v7_ordinal1(X0) | ~v6_membered(X1) | ~m1_subset_1(X0,X1)) )),
+  file('t64_rewrite3__gen_009',i_0_3)).
+fof(f100,axiom,(
+  ( ! [X0,X1] : (v3_xxreal_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)) )),
+  file('t64_rewrite3__gen_009',t64_rewrite3__gen_004)).
+fof(f101,plain,(
+  ( ! [X0,X1] : (t64_rewrite3__gen_004 <=> (v3_xxreal_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f100])).
+fof(f116,plain,(
+  ! [X1,X0] : (t64_rewrite3__gen_004 <=> (v3_xxreal_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f101])).
+fof(f128,plain,(
+  ! [X1,X0] : ((t64_rewrite3__gen_004 | (~v3_xxreal_0(X0) & ~v1_xboole_0(X1) & v7_ordinal1(X0))) & ((v3_xxreal_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)) | ~t64_rewrite3__gen_004))),
+  inference(nnf_transformation,[],[f116])).
+fof(f129,plain,(
+  ! [X1,X0] : ((t64_rewrite3__gen_004 | (~v3_xxreal_0(X0) & ~v1_xboole_0(X1) & v7_ordinal1(X0))) & (v3_xxreal_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0) | ~t64_rewrite3__gen_004))),
+  inference(flattening,[],[f128])).
+fof(f130,plain,(
+  ! [X0,X1] : ((t64_rewrite3__gen_004 | (~v3_xxreal_0(X1) & ~v1_xboole_0(X0) & v7_ordinal1(X1))) & (v3_xxreal_0(X1) | v1_xboole_0(X0) | ~v7_ordinal1(X1) | ~t64_rewrite3__gen_004))),
+  inference(rectify,[],[f129])).
+fof(f152,plain,(
+  ( ! [X0,X1] : (v3_xxreal_0(X1) | v1_xboole_0(X0) | ~v7_ordinal1(X1) | ~t64_rewrite3__gen_004) )),
+  inference(cnf_transformation,[],[f130])).
+fof(f154,plain,(
+  ( ! [X0] : (t64_rewrite3__gen_004 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f130])).
+fof(f252,definition,(
+  spl0_20 <=> ! [X2] : ~v7_ordinal1(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f253,plain,(
+  ( ! [X2] : (~v7_ordinal1(X2)) ) | ~spl0_20),
+  inference(avatar_component_clause,[],[f252])).
+fof(f256,definition,(
+  spl0_21 <=> t64_rewrite3__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f260,definition,(
+  spl0_22 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f261,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_22),
+  inference(avatar_component_clause,[],[f260])).
+fof(f263,definition,(
+  spl0_23 <=> ! [X1] : (v3_xxreal_0(X1) | ~v7_ordinal1(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f264,plain,(
+  ( ! [X1] : (v3_xxreal_0(X1) | ~v7_ordinal1(X1)) ) | ~spl0_23),
+  inference(avatar_component_clause,[],[f263])).
+fof(f265,plain,(
+  ~spl0_21 | spl0_22 | spl0_23),
+  inference(avatar_split_clause,[],[f152,f263,f260,f256])).
+fof(f268,definition,(
+  spl0_24 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f269,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f268])).
+fof(f270,plain,(
+  spl0_24 | spl0_21),
+  inference(avatar_split_clause,[],[f154,f256,f268])).
+fof(f323,plain,(
+  v6_membered(k5_numbers)),
+  inference(backward_demodulation,[],[f3,f1])).
+fof(f324,plain,(
+  m1_subset_1(k1_xboole_0,k5_numbers)),
+  inference(backward_demodulation,[],[f16,f1])).
+fof(f333,plain,(
+  $false | ~spl0_22),
+  inference(backward_subsumption_resolution,[],[f34,f261])).
+fof(f335,plain,(
+  ~spl0_22),
+  inference(avatar_contradiction_clause,[],[f333])).
+fof(f346,plain,(
+  ( ! [X1] : (~v7_ordinal1(X1)) ) | ~spl0_23),
+  inference(forward_subsumption_resolution,[],[f264,f44])).
+fof(f347,plain,(
+  spl0_20 | ~spl0_23),
+  inference(avatar_split_clause,[],[f346,f263,f252])).
+fof(f351,plain,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,X1) | ~v6_membered(X1)) ) | ~spl0_20),
+  inference(backward_subsumption_resolution,[],[f60,f253])).
+fof(f744,plain,(
+  ~v6_membered(k5_numbers) | ~spl0_20),
+  inference(resolution,[],[f351,f324])).
+fof(f762,plain,(
+  $false | ~spl0_20),
+  inference(forward_subsumption_resolution,[],[f744,f323])).
+fof(f763,plain,(
+  ~spl0_20),
+  inference(avatar_contradiction_clause,[],[f762])).
+fof(f798,plain,(
+  $false | ~spl0_24),
+  inference(backward_subsumption_resolution,[],[f12,f269])).
+fof(f801,plain,(
+  ~spl0_24),
+  inference(avatar_contradiction_clause,[],[f798])).
+cnf(s34, plain, ~spl0_21 | spl0_22 | spl0_23, inference(sat_conversion,[],[f265])).
+cnf(s38, plain, spl0_21 | spl0_24, inference(sat_conversion,[],[f270])).
+cnf(s161, plain, ~spl0_22, inference(sat_conversion,[],[f335])).
+cnf(s187, plain, spl0_20 | ~spl0_23, inference(sat_conversion,[],[f347])).
+cnf(s338, plain, ~spl0_20, inference(sat_conversion,[],[f763])).
+cnf(s342, plain, ~spl0_24, inference(sat_conversion,[],[f801])).
+cnf(s387, plain, ~spl0_23, inference(rat,[],[s187,s338])).
+cnf(s388, plain, spl0_21, inference(rat,[],[s38,s342])).
+cnf(s389, plain, $false, inference(rat,[],[s34,s387,s161,s388])).
+fof(f818,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s389])).
+% SZS output end Proof for t64_rewrite3__gen_009
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.197 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1025 (million)
+% ------------------------------
+% ------------------------------

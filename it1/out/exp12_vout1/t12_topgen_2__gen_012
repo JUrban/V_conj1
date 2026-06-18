@@ -1,0 +1,112 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t12_topgen_2__gen_012
+% SZS output start Proof for t12_topgen_2__gen_012
+fof(f4,axiom,(
+  ( ! [X0] : (m1_eqrel_1(k10_eqrel_1(X0),X0)) )),
+  file('t12_topgen_2__gen_012',i_0_27)).
+fof(f5,negated_conjecture,(
+  k1_card_1(k10_eqrel_1(esk8_0)) != k1_card_1(esk8_0)),
+  file('t12_topgen_2__gen_012',i_0_60)).
+fof(f12,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~m1_eqrel_1(X0,k1_xboole_0)) )),
+  file('t12_topgen_2__gen_012',i_0_50)).
+fof(f13,plain,(
+  ( ! [X0] : (~m1_eqrel_1(X0,k1_xboole_0) | k1_xboole_0 = X0) )),
+  inference(reorient_equations,[],[f12])).
+fof(f14,axiom,(
+  ( ! [X0,X1] : (k1_card_1(X0) != k1_card_1(X1) | r2_wellord2(X0,X1)) )),
+  file('t12_topgen_2__gen_012',i_0_57)).
+fof(f15,axiom,(
+  ( ! [X0,X1] : (k1_card_1(X0) = k1_card_1(X1) | ~r2_wellord2(X0,X1)) )),
+  file('t12_topgen_2__gen_012',i_0_58)).
+fof(f77,axiom,(
+  ( ! [X0] : (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0))) )),
+  file('t12_topgen_2__gen_012',t12_topgen_2__gen_004)).
+fof(f78,plain,(
+  ( ! [X0] : (t12_topgen_2__gen_004 <=> (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0)))) )),
+  inference(claim_definition,[],[f77])).
+fof(f101,plain,(
+  ! [X0] : (t12_topgen_2__gen_004 <=> (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0))))),
+  inference(closure,[],[f78])).
+fof(f119,plain,(
+  ! [X0] : ((t12_topgen_2__gen_004 | (k1_xboole_0 != X0 & ~r2_wellord2(X0,k10_eqrel_1(esk8_0)))) & ((k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0))) | ~t12_topgen_2__gen_004))),
+  inference(nnf_transformation,[],[f101])).
+fof(f120,plain,(
+  ! [X0] : ((t12_topgen_2__gen_004 | (k1_xboole_0 != X0 & ~r2_wellord2(X0,k10_eqrel_1(esk8_0)))) & (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0)) | ~t12_topgen_2__gen_004))),
+  inference(flattening,[],[f119])).
+fof(f155,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0)) | ~t12_topgen_2__gen_004) )),
+  inference(cnf_transformation,[],[f120])).
+fof(f157,plain,(
+  ( ! [X0] : (t12_topgen_2__gen_004 | k1_xboole_0 != X0) )),
+  inference(cnf_transformation,[],[f120])).
+fof(f194,plain,(
+  t12_topgen_2__gen_004),
+  inference(equality_resolution,[],[f157])).
+fof(f337,definition,(
+  spl0_35 <=> t12_topgen_2__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f341,definition,(
+  spl0_36 <=> ! [X0] : (k1_xboole_0 = X0 | r2_wellord2(X0,k10_eqrel_1(esk8_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f342,plain,(
+  ( ! [X0] : (r2_wellord2(X0,k10_eqrel_1(esk8_0)) | k1_xboole_0 = X0) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f341])).
+fof(f343,plain,(
+  ~spl0_35 | spl0_36),
+  inference(avatar_split_clause,[],[f155,f341,f337])).
+fof(f345,plain,(
+  spl0_35),
+  inference(avatar_split_clause,[],[f194,f337])).
+fof(f452,plain,(
+  ( ! [X0] : (r2_wellord2(X0,X0)) )),
+  inference(equality_resolution,[],[f14])).
+fof(f549,plain,(
+  k1_xboole_0 = k10_eqrel_1(k1_xboole_0)),
+  inference(resolution,[],[f13,f4])).
+fof(f644,plain,(
+  ( ! [X0] : (k1_card_1(esk8_0) != k1_card_1(X0) | ~r2_wellord2(k10_eqrel_1(esk8_0),X0)) )),
+  inference(superposition,[],[f5,f15])).
+fof(f655,plain,(
+  ( ! [X0] : (k1_card_1(esk8_0) != k1_card_1(X0) | ~r2_wellord2(X0,k10_eqrel_1(esk8_0))) )),
+  inference(superposition,[],[f5,f15])).
+fof(f1038,plain,(
+  ~r2_wellord2(k10_eqrel_1(esk8_0),esk8_0)),
+  inference(equality_resolution,[],[f644])).
+fof(f1620,plain,(
+  ~r2_wellord2(esk8_0,k10_eqrel_1(esk8_0))),
+  inference(equality_resolution,[],[f655])).
+fof(f1621,plain,(
+  k1_xboole_0 = esk8_0 | ~spl0_36),
+  inference(resolution,[],[f1620,f342])).
+fof(f1663,plain,(
+  ~r2_wellord2(k10_eqrel_1(k1_xboole_0),k1_xboole_0) | ~spl0_36),
+  inference(backward_demodulation,[],[f1038,f1621])).
+fof(f1706,plain,(
+  ~r2_wellord2(k1_xboole_0,k1_xboole_0) | ~spl0_36),
+  inference(forward_demodulation,[],[f1663,f549])).
+fof(f1754,plain,(
+  $false | ~spl0_36),
+  inference(forward_subsumption_resolution,[],[f1706,f452])).
+fof(f1755,plain,(
+  ~spl0_36),
+  inference(avatar_contradiction_clause,[],[f1754])).
+cnf(s60, plain, ~spl0_35 | spl0_36, inference(sat_conversion,[],[f343])).
+cnf(s64, plain, spl0_35, inference(sat_conversion,[],[f345])).
+cnf(s945, plain, ~spl0_36, inference(sat_conversion,[],[f1755])).
+cnf(s989, plain, $false, inference(rat,[],[s60,s945,s64])).
+fof(f1816,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s989])).
+% SZS output end Proof for t12_topgen_2__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.215 s
+% Peak memory usage: 149 MB
+% Instructions burned: 1257 (million)
+% ------------------------------
+% ------------------------------

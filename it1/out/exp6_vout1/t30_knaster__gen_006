@@ -1,0 +1,233 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t30_knaster__gen_006
+% SZS output start Proof for t30_knaster__gen_006
+fof(f5,axiom,(
+  ( ! [X0] : (v1_card_1(k1_card_1(X0))) )),
+  file('t30_knaster__gen_006',i_0_20)).
+fof(f8,axiom,(
+  ( ! [X0] : (r2_wellord2(X0,X0)) )),
+  file('t30_knaster__gen_006',i_0_33)).
+fof(f14,axiom,(
+  ( ! [X0] : (v3_ordinal1(X0) | ~v1_card_1(X0)) )),
+  file('t30_knaster__gen_006',i_0_1)).
+fof(f18,axiom,(
+  ( ! [X0] : (r2_hidden(X0,k2_card_1(X0)) | ~v3_ordinal1(X0)) )),
+  file('t30_knaster__gen_006',i_0_45)).
+fof(f25,axiom,(
+  ( ! [X0,X1] : (X0 = k1_card_1(X1) | ~v1_card_1(X0) | ~r2_wellord2(X1,X0)) )),
+  file('t30_knaster__gen_006',i_0_4)).
+fof(f26,plain,(
+  ( ! [X0,X1] : (k1_card_1(X1) = X0 | ~v1_card_1(X0) | ~r2_wellord2(X1,X0)) )),
+  inference(reorient_equations,[],[f25])).
+fof(f42,axiom,(
+  ( ! [X0,X1] : (~r1_ordinal1(X0,X1) | ~v1_card_1(X1) | ~r2_hidden(X1,X0) | ~v1_card_1(X0)) )),
+  file('t30_knaster__gen_006',i_0_50)).
+fof(f44,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X0,k2_card_1(X1)) | ~v1_card_1(X1) | ~v1_card_1(X0) | r1_ordinal1(X0,X1)) )),
+  file('t30_knaster__gen_006',i_0_52)).
+fof(f76,axiom,(
+  ( ! [X0,X1] : (r2_hidden(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)) )),
+  file('t30_knaster__gen_006',t30_knaster__gen_002)).
+fof(f77,plain,(
+  ( ! [X0,X1] : (t30_knaster__gen_002 <=> (r2_hidden(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1))) )),
+  inference(claim_definition,[],[f76])).
+fof(f78,axiom,(
+  ( ! [X0,X1] : (r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)) )),
+  file('t30_knaster__gen_006',t30_knaster__gen_003)).
+fof(f79,plain,(
+  ( ! [X0,X1] : (t30_knaster__gen_003 <=> (r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1))) )),
+  inference(claim_definition,[],[f78])).
+fof(f87,plain,(
+  ! [X1,X0] : (t30_knaster__gen_002 <=> (r2_hidden(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)))),
+  inference(closure,[],[f77])).
+fof(f88,plain,(
+  ! [X1,X0] : (t30_knaster__gen_003 <=> (r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)))),
+  inference(closure,[],[f79])).
+fof(f95,plain,(
+  ! [X1,X0] : ((t30_knaster__gen_002 | (~r2_hidden(k1_card_1(k1_card_1(X0)),X1) & v3_ordinal1(X1))) & ((r2_hidden(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)) | ~t30_knaster__gen_002))),
+  inference(nnf_transformation,[],[f87])).
+fof(f96,plain,(
+  ! [X1,X0] : ((t30_knaster__gen_002 | (~r2_hidden(k1_card_1(k1_card_1(X0)),X1) & v3_ordinal1(X1))) & (r2_hidden(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1) | ~t30_knaster__gen_002))),
+  inference(flattening,[],[f95])).
+fof(f97,plain,(
+  ! [X0,X1] : ((t30_knaster__gen_002 | (~r2_hidden(k1_card_1(k1_card_1(X1)),X0) & v3_ordinal1(X0))) & (r2_hidden(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0) | ~t30_knaster__gen_002))),
+  inference(rectify,[],[f96])).
+fof(f98,plain,(
+  ! [X1,X0] : ((t30_knaster__gen_003 | (~r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) & v3_ordinal1(X1))) & ((r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1)) | ~t30_knaster__gen_003))),
+  inference(nnf_transformation,[],[f88])).
+fof(f99,plain,(
+  ! [X1,X0] : ((t30_knaster__gen_003 | (~r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) & v3_ordinal1(X1))) & (r1_ordinal1(k1_card_1(k1_card_1(X0)),X1) | ~v3_ordinal1(X1) | ~t30_knaster__gen_003))),
+  inference(flattening,[],[f98])).
+fof(f100,plain,(
+  ! [X0,X1] : ((t30_knaster__gen_003 | (~r1_ordinal1(k1_card_1(k1_card_1(X1)),X0) & v3_ordinal1(X0))) & (r1_ordinal1(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0) | ~t30_knaster__gen_003))),
+  inference(rectify,[],[f99])).
+fof(f113,plain,(
+  ( ! [X0,X1] : (r2_hidden(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0) | ~t30_knaster__gen_002) )),
+  inference(cnf_transformation,[],[f97])).
+fof(f114,plain,(
+  ( ! [X0] : (t30_knaster__gen_002 | v3_ordinal1(X0)) )),
+  inference(cnf_transformation,[],[f97])).
+fof(f115,plain,(
+  ( ! [X0,X1] : (t30_knaster__gen_002 | ~r2_hidden(k1_card_1(k1_card_1(X1)),X0)) )),
+  inference(cnf_transformation,[],[f97])).
+fof(f116,plain,(
+  ( ! [X0,X1] : (r1_ordinal1(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0) | ~t30_knaster__gen_003) )),
+  inference(cnf_transformation,[],[f100])).
+fof(f117,plain,(
+  ( ! [X0] : (t30_knaster__gen_003 | v3_ordinal1(X0)) )),
+  inference(cnf_transformation,[],[f100])).
+fof(f145,definition,(
+  spl0_3 <=> ! [X0] : v3_ordinal1(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f146,plain,(
+  ( ! [X0] : (v3_ordinal1(X0)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f145])).
+fof(f187,definition,(
+  spl0_13 <=> t30_knaster__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f191,definition,(
+  spl0_14 <=> ! [X0,X1] : (r1_ordinal1(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_14])],[avatar_definition])).
+fof(f192,plain,(
+  ( ! [X0,X1] : (r1_ordinal1(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0)) ) | ~spl0_14),
+  inference(avatar_component_clause,[],[f191])).
+fof(f193,plain,(
+  ~spl0_13 | spl0_14),
+  inference(avatar_split_clause,[],[f116,f191,f187])).
+fof(f194,plain,(
+  spl0_3 | spl0_13),
+  inference(avatar_split_clause,[],[f117,f187,f145])).
+fof(f197,definition,(
+  spl0_15 <=> t30_knaster__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f201,definition,(
+  spl0_16 <=> ! [X0,X1] : (r2_hidden(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f202,plain,(
+  ( ! [X0,X1] : (r2_hidden(k1_card_1(k1_card_1(X1)),X0) | ~v3_ordinal1(X0)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f201])).
+fof(f203,plain,(
+  ~spl0_15 | spl0_16),
+  inference(avatar_split_clause,[],[f113,f201,f197])).
+fof(f204,plain,(
+  spl0_3 | spl0_15),
+  inference(avatar_split_clause,[],[f114,f197,f145])).
+fof(f206,definition,(
+  spl0_17 <=> ! [X0,X1] : ~r2_hidden(k1_card_1(k1_card_1(X1)),X0)),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f207,plain,(
+  ( ! [X0,X1] : (~r2_hidden(k1_card_1(k1_card_1(X1)),X0)) ) | ~spl0_17),
+  inference(avatar_component_clause,[],[f206])).
+fof(f208,plain,(
+  spl0_17 | spl0_15),
+  inference(avatar_split_clause,[],[f115,f197,f206])).
+fof(f222,plain,(
+  ( ! [X0] : (r2_hidden(X0,k2_card_1(X0))) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f18,f146])).
+fof(f231,plain,(
+  ( ! [X0,X1] : (r2_hidden(k1_card_1(k1_card_1(X1)),X0)) ) | (~spl0_3 | ~spl0_16)),
+  inference(forward_subsumption_resolution,[],[f202,f146])).
+fof(f488,plain,(
+  ( ! [X0] : (~v1_card_1(X0) | ~v1_card_1(X0) | r1_ordinal1(X0,X0)) ) | ~spl0_3),
+  inference(resolution,[],[f44,f222])).
+fof(f494,plain,(
+  ( ! [X0] : (r1_ordinal1(X0,X0) | ~v1_card_1(X0)) ) | ~spl0_3),
+  inference(duplicate_literal_removal,[],[f488])).
+fof(f502,plain,(
+  ( ! [X0] : (~v1_card_1(X0) | ~v1_card_1(X0) | ~r2_hidden(X0,X0) | ~v1_card_1(X0)) ) | ~spl0_3),
+  inference(resolution,[],[f494,f42])).
+fof(f503,plain,(
+  ( ! [X0] : (~r2_hidden(X0,X0) | ~v1_card_1(X0)) ) | ~spl0_3),
+  inference(duplicate_literal_removal,[],[f502])).
+fof(f522,plain,(
+  ( ! [X0] : (~v1_card_1(k1_card_1(k1_card_1(X0)))) ) | (~spl0_3 | ~spl0_16)),
+  inference(resolution,[],[f231,f503])).
+fof(f529,plain,(
+  $false | (~spl0_3 | ~spl0_16)),
+  inference(forward_subsumption_resolution,[],[f522,f5])).
+fof(f530,plain,(
+  ~spl0_3 | ~spl0_16),
+  inference(avatar_contradiction_clause,[],[f529])).
+fof(f532,plain,(
+  $false | (~spl0_3 | ~spl0_17)),
+  inference(resolution,[],[f207,f222])).
+fof(f536,plain,(
+  ~spl0_3 | ~spl0_17),
+  inference(avatar_contradiction_clause,[],[f532])).
+fof(f557,plain,(
+  ( ! [X2,X0,X1] : (~r2_wellord2(k1_card_1(X1),X0) | ~v3_ordinal1(X2) | ~v1_card_1(X0) | r1_ordinal1(X0,X2)) ) | ~spl0_14),
+  inference(superposition,[],[f192,f26])).
+fof(f707,definition,(
+  spl0_30 <=> v3_ordinal1(k1_card_1(u1_struct_0(esk10_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f708,plain,(
+  v3_ordinal1(k1_card_1(u1_struct_0(esk10_0))) | ~spl0_30),
+  inference(avatar_component_clause,[],[f707])).
+fof(f709,plain,(
+  ~v3_ordinal1(k1_card_1(u1_struct_0(esk10_0))) | spl0_30),
+  inference(avatar_component_clause,[],[f707])).
+fof(f714,plain,(
+  ~v1_card_1(k1_card_1(u1_struct_0(esk10_0))) | spl0_30),
+  inference(resolution,[],[f709,f14])).
+fof(f717,plain,(
+  $false | spl0_30),
+  inference(forward_subsumption_resolution,[],[f714,f5])).
+fof(f718,plain,(
+  spl0_30),
+  inference(avatar_contradiction_clause,[],[f717])).
+fof(f800,plain,(
+  ( ! [X0,X1] : (~v3_ordinal1(X0) | ~v1_card_1(k1_card_1(X1)) | r1_ordinal1(k1_card_1(X1),X0)) ) | ~spl0_14),
+  inference(resolution,[],[f557,f8])).
+fof(f802,plain,(
+  ( ! [X0,X1] : (r1_ordinal1(k1_card_1(X1),X0) | ~v3_ordinal1(X0)) ) | ~spl0_14),
+  inference(forward_subsumption_resolution,[],[f800,f5])).
+fof(f808,plain,(
+  ( ! [X0,X1] : (~v3_ordinal1(X0) | ~v1_card_1(X0) | ~r2_hidden(X0,k1_card_1(X1)) | ~v1_card_1(k1_card_1(X1))) ) | ~spl0_14),
+  inference(resolution,[],[f802,f42])).
+fof(f810,plain,(
+  ( ! [X0,X1] : (~v1_card_1(X0) | ~r2_hidden(X0,k1_card_1(X1)) | ~v1_card_1(k1_card_1(X1))) ) | ~spl0_14),
+  inference(forward_subsumption_resolution,[],[f808,f14])).
+fof(f812,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,k1_card_1(X1)) | ~v1_card_1(X0)) ) | ~spl0_14),
+  inference(forward_subsumption_resolution,[],[f810,f5])).
+fof(f815,plain,(
+  ( ! [X0,X1] : (~v1_card_1(k1_card_1(k1_card_1(X0))) | ~v3_ordinal1(k1_card_1(X1))) ) | (~spl0_14 | ~spl0_16)),
+  inference(resolution,[],[f812,f202])).
+fof(f818,plain,(
+  ( ! [X1] : (~v3_ordinal1(k1_card_1(X1))) ) | (~spl0_14 | ~spl0_16)),
+  inference(forward_subsumption_resolution,[],[f815,f5])).
+fof(f821,plain,(
+  $false | (~spl0_14 | ~spl0_16 | ~spl0_30)),
+  inference(backward_subsumption_resolution,[],[f708,f818])).
+fof(f822,plain,(
+  ~spl0_14 | ~spl0_16 | ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f821])).
+cnf(s24, plain, ~spl0_13 | spl0_14, inference(sat_conversion,[],[f193])).
+cnf(s26, plain, spl0_3 | spl0_13, inference(sat_conversion,[],[f194])).
+cnf(s30, plain, ~spl0_15 | spl0_16, inference(sat_conversion,[],[f203])).
+cnf(s32, plain, spl0_3 | spl0_15, inference(sat_conversion,[],[f204])).
+cnf(s34, plain, spl0_15 | spl0_17, inference(sat_conversion,[],[f208])).
+cnf(s341, plain, ~spl0_3 | ~spl0_16, inference(sat_conversion,[],[f530])).
+cnf(s344, plain, ~spl0_3 | ~spl0_17, inference(sat_conversion,[],[f536])).
+cnf(s450, plain, spl0_30, inference(sat_conversion,[],[f718])).
+cnf(s500, plain, ~spl0_14 | ~spl0_16 | ~spl0_30, inference(sat_conversion,[],[f822])).
+cnf(s510, plain, spl0_3, inference(rat,[],[s500,s24,s30,s26,s32,s450])).
+cnf(s511, plain, ~spl0_17, inference(rat,[],[s344,s510])).
+cnf(s512, plain, ~spl0_16, inference(rat,[],[s341,s510])).
+cnf(s513, plain, spl0_15, inference(rat,[],[s34,s511])).
+cnf(s514, plain, $false, inference(rat,[],[s30,s512,s513])).
+fof(f824,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s514])).
+% SZS output end Proof for t30_knaster__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.210 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1085 (million)
+% ------------------------------
+% ------------------------------

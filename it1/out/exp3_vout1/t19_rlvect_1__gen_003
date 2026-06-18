@@ -1,0 +1,150 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t19_rlvect_1__gen_003
+% SZS output start Proof for t19_rlvect_1__gen_003
+fof(f5,negated_conjecture,(
+  l1_rlvect_1(esk5_0)),
+  file('t19_rlvect_1__gen_003',i_0_26)).
+fof(f7,negated_conjecture,(
+  v8_rlvect_1(esk5_0)),
+  file('t19_rlvect_1__gen_003',i_0_27)).
+fof(f18,negated_conjecture,(
+  m1_subset_1(esk6_0,u1_struct_0(esk5_0))),
+  file('t19_rlvect_1__gen_003',i_0_25)).
+fof(f20,negated_conjecture,(
+  k4_struct_0(esk5_0) != esk6_0),
+  file('t19_rlvect_1__gen_003',i_0_23)).
+fof(f21,plain,(
+  esk6_0 != k4_struct_0(esk5_0)),
+  inference(reorient_equations,[],[f20])).
+fof(f22,negated_conjecture,(
+  ~v2_struct_0(esk5_0)),
+  file('t19_rlvect_1__gen_003',i_0_35)).
+fof(f31,axiom,(
+  ( ! [X0,X1] : (k1_rlvect_1(X0,X1,np__1) = X1 | v2_struct_0(X0) | ~l1_rlvect_1(X0) | ~v8_rlvect_1(X0) | ~m1_subset_1(X1,u1_struct_0(X0))) )),
+  file('t19_rlvect_1__gen_003',i_0_11)).
+fof(f48,axiom,(
+  ( ! [X0] : (k1_rlvect_1(esk5_0,X0,np__1) = k4_struct_0(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) )),
+  file('t19_rlvect_1__gen_003',t19_rlvect_1__gen_003)).
+fof(f49,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = k1_rlvect_1(esk5_0,X0,np__1) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) )),
+  inference(reorient_equations,[],[f48])).
+fof(f50,plain,(
+  ( ! [X0] : (t19_rlvect_1__gen_003 <=> (k1_rlvect_1(esk5_0,X0,np__1) = k4_struct_0(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0)))) )),
+  inference(claim_definition,[],[f49])).
+fof(f53,plain,(
+  ! [X0] : (t19_rlvect_1__gen_003 <=> (k1_rlvect_1(esk5_0,X0,np__1) = k4_struct_0(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))))),
+  inference(closure,[],[f50])).
+fof(f58,plain,(
+  ! [X0] : ((t19_rlvect_1__gen_003 | (k4_struct_0(esk5_0) != k1_rlvect_1(esk5_0,X0,np__1) & m1_subset_1(X0,u1_struct_0(esk5_0)))) & ((k1_rlvect_1(esk5_0,X0,np__1) = k4_struct_0(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) | ~t19_rlvect_1__gen_003))),
+  inference(nnf_transformation,[],[f53])).
+fof(f59,plain,(
+  ! [X0] : ((t19_rlvect_1__gen_003 | (k4_struct_0(esk5_0) != k1_rlvect_1(esk5_0,X0,np__1) & m1_subset_1(X0,u1_struct_0(esk5_0)))) & (k1_rlvect_1(esk5_0,X0,np__1) = k4_struct_0(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0)) | ~t19_rlvect_1__gen_003))),
+  inference(flattening,[],[f58])).
+fof(f66,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = k1_rlvect_1(esk5_0,X0,np__1) | ~m1_subset_1(X0,u1_struct_0(esk5_0)) | ~t19_rlvect_1__gen_003) )),
+  inference(cnf_transformation,[],[f59])).
+fof(f67,plain,(
+  ( ! [X0] : (t19_rlvect_1__gen_003 | m1_subset_1(X0,u1_struct_0(esk5_0))) )),
+  inference(cnf_transformation,[],[f59])).
+fof(f68,plain,(
+  ( ! [X0] : (t19_rlvect_1__gen_003 | k4_struct_0(esk5_0) != k1_rlvect_1(esk5_0,X0,np__1)) )),
+  inference(cnf_transformation,[],[f59])).
+fof(f71,definition,(
+  spl0_1 <=> t19_rlvect_1__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f75,definition,(
+  spl0_2 <=> ! [X0] : (k4_struct_0(esk5_0) = k1_rlvect_1(esk5_0,X0,np__1) | ~m1_subset_1(X0,u1_struct_0(esk5_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f76,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = k1_rlvect_1(esk5_0,X0,np__1) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f75])).
+fof(f77,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f66,f75,f71])).
+fof(f79,definition,(
+  spl0_3 <=> ! [X0] : m1_subset_1(X0,u1_struct_0(esk5_0))),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f80,plain,(
+  ( ! [X0] : (m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f79])).
+fof(f81,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f67,f71,f79])).
+fof(f83,definition,(
+  spl0_4 <=> ! [X0] : k4_struct_0(esk5_0) != k1_rlvect_1(esk5_0,X0,np__1)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f84,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != k1_rlvect_1(esk5_0,X0,np__1)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f83])).
+fof(f85,plain,(
+  spl0_4 | spl0_1),
+  inference(avatar_split_clause,[],[f68,f71,f83])).
+fof(f134,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != X0 | v2_struct_0(esk5_0) | ~l1_rlvect_1(esk5_0) | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_4),
+  inference(superposition,[],[f84,f31])).
+fof(f135,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != X0 | ~l1_rlvect_1(esk5_0) | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_4),
+  inference(forward_subsumption_resolution,[],[f134,f22])).
+fof(f136,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != X0 | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_4),
+  inference(forward_subsumption_resolution,[],[f135,f5])).
+fof(f137,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != X0 | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_4),
+  inference(forward_subsumption_resolution,[],[f136,f7])).
+fof(f138,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) != X0) ) | (~spl0_3 | ~spl0_4)),
+  inference(forward_subsumption_resolution,[],[f137,f80])).
+fof(f205,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = X0 | v2_struct_0(esk5_0) | ~l1_rlvect_1(esk5_0) | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0)) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_2),
+  inference(superposition,[],[f31,f76])).
+fof(f206,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = X0 | v2_struct_0(esk5_0) | ~l1_rlvect_1(esk5_0) | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f205])).
+fof(f208,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = X0 | ~l1_rlvect_1(esk5_0) | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f206,f22])).
+fof(f210,plain,(
+  ( ! [X0] : (k4_struct_0(esk5_0) = X0 | ~v8_rlvect_1(esk5_0) | ~m1_subset_1(X0,u1_struct_0(esk5_0))) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f208,f5])).
+fof(f212,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,u1_struct_0(esk5_0)) | k4_struct_0(esk5_0) = X0) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f210,f7])).
+fof(f214,plain,(
+  esk6_0 = k4_struct_0(esk5_0) | ~spl0_2),
+  inference(resolution,[],[f212,f18])).
+fof(f215,plain,(
+  $false | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f214,f21])).
+fof(f216,plain,(
+  ~spl0_2),
+  inference(avatar_contradiction_clause,[],[f215])).
+fof(f221,plain,(
+  $false | (~spl0_3 | ~spl0_4)),
+  inference(equality_resolution,[],[f138])).
+fof(f222,plain,(
+  ~spl0_3 | ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f221])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f77])).
+cnf(s4, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f81])).
+cnf(s6, plain, spl0_1 | spl0_4, inference(sat_conversion,[],[f85])).
+cnf(s110, plain, ~spl0_2, inference(sat_conversion,[],[f216])).
+cnf(s119, plain, ~spl0_3 | ~spl0_4, inference(sat_conversion,[],[f222])).
+cnf(s120, plain, ~spl0_1, inference(rat,[],[s2,s110])).
+cnf(s121, plain, spl0_4, inference(rat,[],[s6,s120])).
+cnf(s122, plain, spl0_3, inference(rat,[],[s4,s120])).
+cnf(s124, plain, $false, inference(rat,[],[s119,s121,s122])).
+fof(f223,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s124])).
+% SZS output end Proof for t19_rlvect_1__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.178 s
+% Peak memory usage: 146 MB
+% Instructions burned: 914 (million)
+% ------------------------------
+% ------------------------------

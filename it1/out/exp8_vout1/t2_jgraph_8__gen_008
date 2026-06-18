@@ -1,0 +1,120 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t2_jgraph_8__gen_008
+% SZS output start Proof for t2_jgraph_8__gen_008
+fof(f3,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t2_jgraph_8__gen_008',i_0_49)).
+fof(f18,negated_conjecture,(
+  k1_rltopsp1(k15_euclid(esk6_0),esk7_0,esk8_0) != esk9_0),
+  file('t2_jgraph_8__gen_008',i_0_107)).
+fof(f19,plain,(
+  esk9_0 != k1_rltopsp1(k15_euclid(esk6_0),esk7_0,esk8_0)),
+  inference(reorient_equations,[],[f18])).
+fof(f20,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t2_jgraph_8__gen_008',i_0_102)).
+fof(f21,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f20])).
+fof(f48,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t2_jgraph_8__gen_008',i_0_104)).
+fof(f67,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk2_2(X0,X1),X0) | r1_tarski(X0,X1)) )),
+  file('t2_jgraph_8__gen_008',i_0_18)).
+fof(f156,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r1_tarski(X1,esk9_0) | ~r1_tarski(X0,esk9_0)) )),
+  file('t2_jgraph_8__gen_008',t2_jgraph_8__gen_005)).
+fof(f157,plain,(
+  ( ! [X0,X1] : (t2_jgraph_8__gen_005 <=> (~v1_xboole_0(X0) | ~r1_tarski(X1,esk9_0) | ~r1_tarski(X0,esk9_0))) )),
+  inference(claim_definition,[],[f156])).
+fof(f168,plain,(
+  ! [X1,X0] : (t2_jgraph_8__gen_005 <=> (~v1_xboole_0(X0) | ~r1_tarski(X1,esk9_0) | ~r1_tarski(X0,esk9_0)))),
+  inference(closure,[],[f157])).
+fof(f183,plain,(
+  ! [X1,X0] : ((t2_jgraph_8__gen_005 | (v1_xboole_0(X0) & r1_tarski(X1,esk9_0) & r1_tarski(X0,esk9_0))) & ((~v1_xboole_0(X0) | ~r1_tarski(X1,esk9_0) | ~r1_tarski(X0,esk9_0)) | ~t2_jgraph_8__gen_005))),
+  inference(nnf_transformation,[],[f168])).
+fof(f184,plain,(
+  ! [X1,X0] : ((t2_jgraph_8__gen_005 | (v1_xboole_0(X0) & r1_tarski(X1,esk9_0) & r1_tarski(X0,esk9_0))) & (~v1_xboole_0(X0) | ~r1_tarski(X1,esk9_0) | ~r1_tarski(X0,esk9_0) | ~t2_jgraph_8__gen_005))),
+  inference(flattening,[],[f183])).
+fof(f185,plain,(
+  ! [X0,X1] : ((t2_jgraph_8__gen_005 | (v1_xboole_0(X1) & r1_tarski(X0,esk9_0) & r1_tarski(X1,esk9_0))) & (~v1_xboole_0(X1) | ~r1_tarski(X0,esk9_0) | ~r1_tarski(X1,esk9_0) | ~t2_jgraph_8__gen_005))),
+  inference(rectify,[],[f184])).
+fof(f208,plain,(
+  ( ! [X0,X1] : (~v1_xboole_0(X1) | ~r1_tarski(X0,esk9_0) | ~r1_tarski(X1,esk9_0) | ~t2_jgraph_8__gen_005) )),
+  inference(cnf_transformation,[],[f185])).
+fof(f211,plain,(
+  ( ! [X1] : (t2_jgraph_8__gen_005 | v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f185])).
+fof(f241,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1) | ~r1_tarski(X1,esk9_0) | ~t2_jgraph_8__gen_005) )),
+  inference(condensation,[],[f208])).
+fof(f291,definition,(
+  spl0_12 <=> t2_jgraph_8__gen_005),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f295,definition,(
+  spl0_13 <=> ! [X1] : (~v1_xboole_0(X1) | ~r1_tarski(X1,esk9_0))),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f296,plain,(
+  ( ! [X1] : (~r1_tarski(X1,esk9_0) | ~v1_xboole_0(X1)) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f295])).
+fof(f297,plain,(
+  ~spl0_12 | spl0_13),
+  inference(avatar_split_clause,[],[f241,f295,f291])).
+fof(f304,definition,(
+  spl0_15 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f305,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_15),
+  inference(avatar_component_clause,[],[f304])).
+fof(f306,plain,(
+  spl0_15 | spl0_12),
+  inference(avatar_split_clause,[],[f211,f291,f304])).
+fof(f370,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0) ) | ~spl0_15),
+  inference(backward_subsumption_resolution,[],[f21,f305])).
+fof(f580,plain,(
+  k1_xboole_0 != esk9_0 | ~spl0_15),
+  inference(forward_demodulation,[],[f19,f370])).
+fof(f607,plain,(
+  $false | ~spl0_15),
+  inference(forward_subsumption_resolution,[],[f580,f370])).
+fof(f608,plain,(
+  ~spl0_15),
+  inference(avatar_contradiction_clause,[],[f607])).
+fof(f6194,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | ~v1_xboole_0(X0)) )),
+  inference(resolution,[],[f48,f67])).
+fof(f10997,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0) | ~v1_xboole_0(X0)) ) | ~spl0_13),
+  inference(resolution,[],[f296,f6194])).
+fof(f11000,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_13),
+  inference(duplicate_literal_removal,[],[f10997])).
+fof(f11005,plain,(
+  $false | ~spl0_13),
+  inference(backward_subsumption_resolution,[],[f3,f11000])).
+fof(f11006,plain,(
+  ~spl0_13),
+  inference(avatar_contradiction_clause,[],[f11005])).
+cnf(s24, plain, ~spl0_12 | spl0_13, inference(sat_conversion,[],[f297])).
+cnf(s30, plain, spl0_12 | spl0_15, inference(sat_conversion,[],[f306])).
+cnf(s226, plain, ~spl0_15, inference(sat_conversion,[],[f608])).
+cnf(s3079, plain, ~spl0_13, inference(sat_conversion,[],[f11006])).
+cnf(s3092, plain, spl0_12, inference(rat,[],[s30,s226])).
+cnf(s3093, plain, $false, inference(rat,[],[s24,s3079,s3092])).
+fof(f11007,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s3093])).
+% SZS output end Proof for t2_jgraph_8__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.755 s
+% Peak memory usage: 167 MB
+% Instructions burned: 5568 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,73 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t47_armstrng__gen_008
+% SZS output start Proof for t47_armstrng__gen_008
+fof(f7,negated_conjecture,(
+  k13_armstrng(esk6_0,esk7_0) != k1_tarski(esk8_0)),
+  file('t47_armstrng__gen_008',i_0_32)).
+fof(f60,axiom,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(k2_tarski(k1_tarski(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X0),k1_tarski(X1))) = X2) )),
+  file('t47_armstrng__gen_008',t47_armstrng__gen_007)).
+fof(f61,plain,(
+  ( ! [X2,X0,X1] : (t47_armstrng__gen_007 <=> k2_xboole_0(k2_tarski(k1_tarski(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X0),k1_tarski(X1))) = X2) )),
+  inference(claim_definition,[],[f60])).
+fof(f70,plain,(
+  ! [X2,X1,X0] : (t47_armstrng__gen_007 <=> k2_xboole_0(k2_tarski(k1_tarski(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X0),k1_tarski(X1))) = X2)),
+  inference(closure,[],[f61])).
+fof(f84,plain,(
+  ! [X2,X1,X0] : ((t47_armstrng__gen_007 | k2_xboole_0(k2_tarski(k1_tarski(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X0),k1_tarski(X1))) != X2) & (k2_xboole_0(k2_tarski(k1_tarski(X0),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X0),k1_tarski(X1))) = X2 | ~t47_armstrng__gen_007))),
+  inference(nnf_transformation,[],[f70])).
+fof(f85,plain,(
+  ! [X0,X1,X2] : ((t47_armstrng__gen_007 | k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) != X0) & (k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) = X0 | ~t47_armstrng__gen_007))),
+  inference(rectify,[],[f84])).
+fof(f101,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) = X0 | ~t47_armstrng__gen_007) )),
+  inference(cnf_transformation,[],[f85])).
+fof(f102,plain,(
+  ( ! [X2,X0,X1] : (t47_armstrng__gen_007 | k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) != X0) )),
+  inference(cnf_transformation,[],[f85])).
+fof(f113,plain,(
+  t47_armstrng__gen_007),
+  inference(equality_resolution,[],[f102])).
+fof(f128,definition,(
+  spl0_4 <=> t47_armstrng__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f132,definition,(
+  spl0_5 <=> ! [X2,X0,X1] : k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) = X0),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f133,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(k2_tarski(k1_tarski(X2),k1_tarski(X1)),k2_tarski(k2_tarski(X1,X2),k1_tarski(X1))) = X0) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f132])).
+fof(f134,plain,(
+  ~spl0_4 | spl0_5),
+  inference(avatar_split_clause,[],[f101,f132,f128])).
+fof(f135,plain,(
+  spl0_4),
+  inference(avatar_split_clause,[],[f113,f128])).
+fof(f223,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_5),
+  inference(superposition,[],[f133,f133])).
+fof(f226,plain,(
+  $false | ~spl0_5),
+  inference(backward_subsumption_resolution,[],[f7,f223])).
+fof(f228,plain,(
+  ~spl0_5),
+  inference(avatar_contradiction_clause,[],[f226])).
+cnf(s6, plain, ~spl0_4 | spl0_5, inference(sat_conversion,[],[f134])).
+cnf(s8, plain, spl0_4, inference(sat_conversion,[],[f135])).
+cnf(s88, plain, ~spl0_5, inference(sat_conversion,[],[f228])).
+cnf(s89, plain, $false, inference(rat,[],[s6,s88,s8])).
+fof(f229,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s89])).
+% SZS output end Proof for t47_armstrng__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.156 s
+% Peak memory usage: 146 MB
+% Instructions burned: 874 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,115 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t28_sgraph1__gen_007
+% SZS output start Proof for t28_sgraph1__gen_007
+fof(f1,axiom,(
+  v1_zfmisc_1(esk15_0)),
+  file('t28_sgraph1__gen_007',i_0_56)).
+fof(f2,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk16_1(X0))) )),
+  file('t28_sgraph1__gen_007',i_0_58)).
+fof(f3,negated_conjecture,(
+  m1_sgraph1(esk21_0,esk20_0)),
+  file('t28_sgraph1__gen_007',i_0_95)).
+fof(f11,negated_conjecture,(
+  ~v1_xboole_0(esk20_0)),
+  file('t28_sgraph1__gen_007',i_0_96)).
+fof(f15,axiom,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_zfmisc_1(X0)) )),
+  file('t28_sgraph1__gen_007',i_0_4)).
+fof(f124,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | ~v1_finset_1(X1) | ~m1_sgraph1(X2,X0)) )),
+  file('t28_sgraph1__gen_007',t28_sgraph1__gen_005)).
+fof(f125,plain,(
+  ( ! [X2,X0,X1] : (t28_sgraph1__gen_005 <=> (v1_xboole_0(X0) | ~v1_finset_1(X1) | ~m1_sgraph1(X2,X0))) )),
+  inference(claim_definition,[],[f124])).
+fof(f135,plain,(
+  ! [X2,X1,X0] : (t28_sgraph1__gen_005 <=> (v1_xboole_0(X0) | ~v1_finset_1(X1) | ~m1_sgraph1(X2,X0)))),
+  inference(closure,[],[f125])).
+fof(f151,plain,(
+  ! [X2,X1,X0] : ((t28_sgraph1__gen_005 | (~v1_xboole_0(X0) & v1_finset_1(X1) & m1_sgraph1(X2,X0))) & ((v1_xboole_0(X0) | ~v1_finset_1(X1) | ~m1_sgraph1(X2,X0)) | ~t28_sgraph1__gen_005))),
+  inference(nnf_transformation,[],[f135])).
+fof(f152,plain,(
+  ! [X2,X1,X0] : ((t28_sgraph1__gen_005 | (~v1_xboole_0(X0) & v1_finset_1(X1) & m1_sgraph1(X2,X0))) & (v1_xboole_0(X0) | ~v1_finset_1(X1) | ~m1_sgraph1(X2,X0) | ~t28_sgraph1__gen_005))),
+  inference(flattening,[],[f151])).
+fof(f153,plain,(
+  ! [X0,X1,X2] : ((t28_sgraph1__gen_005 | (~v1_xboole_0(X2) & v1_finset_1(X1) & m1_sgraph1(X0,X2))) & (v1_xboole_0(X2) | ~v1_finset_1(X1) | ~m1_sgraph1(X0,X2) | ~t28_sgraph1__gen_005))),
+  inference(rectify,[],[f152])).
+fof(f173,plain,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X2) | ~v1_finset_1(X1) | ~m1_sgraph1(X0,X2) | ~t28_sgraph1__gen_005) )),
+  inference(cnf_transformation,[],[f153])).
+fof(f176,plain,(
+  ( ! [X2] : (t28_sgraph1__gen_005 | ~v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f153])).
+fof(f215,definition,(
+  spl0_3 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f216,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f215])).
+fof(f237,definition,(
+  spl0_8 <=> t28_sgraph1__gen_005),
+  introduced(definition,[new_symbols(naming,[spl0_8])],[avatar_definition])).
+fof(f241,definition,(
+  spl0_9 <=> ! [X1] : ~v1_finset_1(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f242,plain,(
+  ( ! [X1] : (~v1_finset_1(X1)) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f241])).
+fof(f244,definition,(
+  spl0_10 <=> ! [X2,X0] : (v1_xboole_0(X2) | ~m1_sgraph1(X0,X2))),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f245,plain,(
+  ( ! [X2,X0] : (~m1_sgraph1(X0,X2) | v1_xboole_0(X2)) ) | ~spl0_10),
+  inference(avatar_component_clause,[],[f244])).
+fof(f246,plain,(
+  ~spl0_8 | spl0_9 | spl0_10),
+  inference(avatar_split_clause,[],[f173,f244,f241,f237])).
+fof(f255,plain,(
+  spl0_3 | spl0_8),
+  inference(avatar_split_clause,[],[f176,f237,f215])).
+fof(f325,plain,(
+  $false | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f2,f216])).
+fof(f326,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f325])).
+fof(f329,plain,(
+  ( ! [X0] : (~v1_zfmisc_1(X0)) ) | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f15,f242])).
+fof(f356,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f1,f329])).
+fof(f357,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f356])).
+fof(f691,plain,(
+  v1_xboole_0(esk20_0) | ~spl0_10),
+  inference(resolution,[],[f245,f3])).
+fof(f692,plain,(
+  $false | ~spl0_10),
+  inference(forward_subsumption_resolution,[],[f691,f11])).
+fof(f693,plain,(
+  ~spl0_10),
+  inference(avatar_contradiction_clause,[],[f692])).
+cnf(s16, plain, ~spl0_8 | spl0_9 | spl0_10, inference(sat_conversion,[],[f246])).
+cnf(s22, plain, spl0_3 | spl0_8, inference(sat_conversion,[],[f255])).
+cnf(s144, plain, ~spl0_3, inference(sat_conversion,[],[f326])).
+cnf(s160, plain, ~spl0_9, inference(sat_conversion,[],[f357])).
+cnf(s435, plain, ~spl0_10, inference(sat_conversion,[],[f693])).
+cnf(s448, plain, spl0_8, inference(rat,[],[s22,s144])).
+cnf(s449, plain, $false, inference(rat,[],[s16,s435,s160,s448])).
+fof(f759,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s449])).
+% SZS output end Proof for t28_sgraph1__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.164 s
+% Peak memory usage: 147 MB
+% Instructions burned: 975 (million)
+% ------------------------------
+% ------------------------------

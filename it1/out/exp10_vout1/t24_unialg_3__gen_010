@@ -1,0 +1,133 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t24_unialg_3__gen_010
+% SZS output start Proof for t24_unialg_3__gen_010
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t24_unialg_3__gen_010',i_0_54)).
+fof(f15,negated_conjecture,(
+  k4_relat_1(u1_struct_0(k12_unialg_2(esk7_0))) != k5_unialg_3(esk7_0,esk7_0,esk8_0)),
+  file('t24_unialg_3__gen_010',i_0_81)).
+fof(f29,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t24_unialg_3__gen_010',i_0_80)).
+fof(f36,axiom,(
+  ( ! [X0,X1] : (X0 = X1 | ~r1_tarski(X1,X0) | ~r1_tarski(X0,X1)) )),
+  file('t24_unialg_3__gen_010',i_0_6)).
+fof(f41,axiom,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | r2_hidden(esk2_2(X0,X1),X0)) )),
+  file('t24_unialg_3__gen_010',i_0_21)).
+fof(f124,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1) | ~r2_hidden(X2,X0)) )),
+  file('t24_unialg_3__gen_010',t24_unialg_3__gen_004)).
+fof(f125,plain,(
+  ( ! [X2,X0,X1] : (t24_unialg_3__gen_004 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~r2_hidden(X2,X0))) )),
+  inference(claim_definition,[],[f124])).
+fof(f142,plain,(
+  ! [X2,X1,X0] : (t24_unialg_3__gen_004 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~r2_hidden(X2,X0)))),
+  inference(closure,[],[f125])).
+fof(f158,plain,(
+  ! [X2,X1,X0] : ((t24_unialg_3__gen_004 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & r2_hidden(X2,X0))) & ((v1_xboole_0(X0) | v1_xboole_0(X1) | ~r2_hidden(X2,X0)) | ~t24_unialg_3__gen_004))),
+  inference(nnf_transformation,[],[f142])).
+fof(f159,plain,(
+  ! [X2,X1,X0] : ((t24_unialg_3__gen_004 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & r2_hidden(X2,X0))) & (v1_xboole_0(X0) | v1_xboole_0(X1) | ~r2_hidden(X2,X0) | ~t24_unialg_3__gen_004))),
+  inference(flattening,[],[f158])).
+fof(f160,plain,(
+  ! [X0,X1,X2] : ((t24_unialg_3__gen_004 | (~v1_xboole_0(X2) & ~v1_xboole_0(X1) & r2_hidden(X0,X2))) & (v1_xboole_0(X2) | v1_xboole_0(X1) | ~r2_hidden(X0,X2) | ~t24_unialg_3__gen_004))),
+  inference(rectify,[],[f159])).
+fof(f191,plain,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X2) | v1_xboole_0(X1) | ~r2_hidden(X0,X2) | ~t24_unialg_3__gen_004) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f194,plain,(
+  ( ! [X2] : (t24_unialg_3__gen_004 | ~v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f160])).
+fof(f255,plain,(
+  ( ! [X2,X0] : (v1_xboole_0(X2) | ~r2_hidden(X0,X2) | ~t24_unialg_3__gen_004) )),
+  inference(condensation,[],[f191])).
+fof(f289,definition,(
+  spl0_9 <=> ! [X0,X1] : ~r2_hidden(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f290,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0)) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f289])).
+fof(f322,definition,(
+  spl0_16 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f323,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f322])).
+fof(f392,definition,(
+  spl0_31 <=> t24_unialg_3__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f396,definition,(
+  spl0_32 <=> ! [X2,X0] : (v1_xboole_0(X2) | ~r2_hidden(X0,X2))),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f397,plain,(
+  ( ! [X2,X0] : (v1_xboole_0(X2) | ~r2_hidden(X0,X2)) ) | ~spl0_32),
+  inference(avatar_component_clause,[],[f396])).
+fof(f398,plain,(
+  ~spl0_31 | spl0_32),
+  inference(avatar_split_clause,[],[f255,f396,f392])).
+fof(f404,plain,(
+  spl0_16 | spl0_31),
+  inference(avatar_split_clause,[],[f194,f392,f322])).
+fof(f415,definition,(
+  spl0_36 <=> ! [X0,X1] : r1_tarski(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f416,plain,(
+  ( ! [X0,X1] : (r1_tarski(X1,X0)) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f415])).
+fof(f493,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1)) ) | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f41,f290])).
+fof(f506,plain,(
+  $false | ~spl0_16),
+  inference(backward_subsumption_resolution,[],[f1,f323])).
+fof(f507,plain,(
+  ~spl0_16),
+  inference(avatar_contradiction_clause,[],[f506])).
+fof(f539,plain,(
+  spl0_36 | ~spl0_9),
+  inference(avatar_split_clause,[],[f493,f289,f415])).
+fof(f622,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~r1_tarski(X1,X0)) ) | ~spl0_36),
+  inference(backward_subsumption_resolution,[],[f36,f416])).
+fof(f635,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_36),
+  inference(forward_subsumption_resolution,[],[f622,f416])).
+fof(f659,plain,(
+  $false | ~spl0_36),
+  inference(backward_subsumption_resolution,[],[f15,f635])).
+fof(f661,plain,(
+  ~spl0_36),
+  inference(avatar_contradiction_clause,[],[f659])).
+fof(f680,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X0,X2)) ) | ~spl0_32),
+  inference(forward_subsumption_resolution,[],[f397,f29])).
+fof(f696,plain,(
+  spl0_9 | ~spl0_32),
+  inference(avatar_split_clause,[],[f680,f396,f289])).
+cnf(s80, plain, ~spl0_31 | spl0_32, inference(sat_conversion,[],[f398])).
+cnf(s86, plain, spl0_16 | spl0_31, inference(sat_conversion,[],[f404])).
+cnf(s217, plain, ~spl0_16, inference(sat_conversion,[],[f507])).
+cnf(s229, plain, ~spl0_9 | spl0_36, inference(sat_conversion,[],[f539])).
+cnf(s282, plain, ~spl0_36, inference(sat_conversion,[],[f661])).
+cnf(s329, plain, spl0_9 | ~spl0_32, inference(sat_conversion,[],[f696])).
+cnf(s346, plain, ~spl0_9, inference(rat,[],[s229,s282])).
+cnf(s347, plain, ~spl0_32, inference(rat,[],[s329,s346])).
+cnf(s354, plain, spl0_31, inference(rat,[],[s86,s217])).
+cnf(s355, plain, $false, inference(rat,[],[s80,s347,s354])).
+fof(f731,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s355])).
+% SZS output end Proof for t24_unialg_3__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.162 s
+% Peak memory usage: 145 MB
+% Instructions burned: 873 (million)
+% ------------------------------
+% ------------------------------

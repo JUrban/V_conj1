@@ -1,0 +1,126 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t24_pcomps_1__gen_001
+% SZS output start Proof for t24_pcomps_1__gen_001
+fof(f1,negated_conjecture,(
+  l1_pre_topc(esk13_0)),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f3,negated_conjecture,(
+  v2_pre_topc(esk13_0)),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f5,negated_conjecture,(
+  ~v2_struct_0(esk13_0)),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f6,negated_conjecture,(
+  ~v9_pre_topc(esk13_0)),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f21,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 != k4_xboole_0(X1,X2) | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f22,plain,(
+  ( ! [X2,X3,X0,X1] : (k4_xboole_0(X1,X2) != X0 | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  inference(reorient_equations,[],[f21])).
+fof(f25,axiom,(
+  ( ! [X0] : (v2_struct_0(X0) | v9_pre_topc(X0) | r2_hidden(esk7_1(X0),k3_subset_1(u1_struct_0(X0),esk8_1(X0))) | ~l1_pre_topc(X0) | ~v2_pre_topc(X0)) )),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f76,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~r2_hidden(X0,X1)) )),
+  file('t24_pcomps_1__gen_001',unknown)).
+fof(f77,plain,(
+  ( ! [X2,X0,X1] : (t24_pcomps_1__gen_001 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~r2_hidden(X0,X1))) )),
+  inference(claim_definition,[],[f76])).
+fof(f78,plain,(
+  ! [X2,X1,X0] : (t24_pcomps_1__gen_001 <=> (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~r2_hidden(X0,X1)))),
+  inference(closure,[],[f77])).
+fof(f79,plain,(
+  ! [X2,X1,X0] : ((t24_pcomps_1__gen_001 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2) & r2_hidden(X0,X1))) & ((r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~r2_hidden(X0,X1)) | ~t24_pcomps_1__gen_001))),
+  inference(nnf_transformation,[],[f78])).
+fof(f80,plain,(
+  ! [X2,X1,X0] : ((t24_pcomps_1__gen_001 | (~r2_hidden(X0,k4_xboole_0(X1,X2)) & r2_hidden(X0,X2) & r2_hidden(X0,X1))) & (r2_hidden(X0,k4_xboole_0(X1,X2)) | ~r2_hidden(X0,X2) | ~r2_hidden(X0,X1) | ~t24_pcomps_1__gen_001))),
+  inference(flattening,[],[f79])).
+fof(f81,plain,(
+  ! [X0,X1,X2] : ((t24_pcomps_1__gen_001 | (~r2_hidden(X2,k4_xboole_0(X1,X0)) & r2_hidden(X2,X0) & r2_hidden(X2,X1))) & (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~r2_hidden(X2,X1) | ~t24_pcomps_1__gen_001))),
+  inference(rectify,[],[f80])).
+fof(f82,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X0) | ~r2_hidden(X2,X1) | ~t24_pcomps_1__gen_001) )),
+  inference(cnf_transformation,[],[f81])).
+fof(f84,plain,(
+  ( ! [X2,X0] : (t24_pcomps_1__gen_001 | r2_hidden(X2,X0)) )),
+  inference(cnf_transformation,[],[f81])).
+fof(f87,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2)) | ~r2_hidden(X3,X2)) )),
+  inference(equality_resolution,[],[f22])).
+fof(f90,definition,(
+  spl0_1 <=> t24_pcomps_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f94,definition,(
+  spl0_2 <=> ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f95,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k4_xboole_0(X1,X0)) | ~r2_hidden(X2,X1) | ~r2_hidden(X2,X0)) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f94])).
+fof(f96,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f82,f94,f90])).
+fof(f98,definition,(
+  spl0_3 <=> ! [X2,X1] : r2_hidden(X2,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f99,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f98])).
+fof(f101,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f84,f90,f98])).
+fof(f107,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2))) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f87,f99])).
+fof(f124,plain,(
+  $false | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f107,f99])).
+fof(f125,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f124])).
+fof(f127,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,X1) | ~r2_hidden(X2,X0)) ) | ~spl0_2),
+  inference(global_subsumption,[],[f95,f87])).
+fof(f128,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_2),
+  inference(condensation,[],[f127])).
+fof(f142,plain,(
+  ( ! [X0] : (v9_pre_topc(X0) | v2_struct_0(X0) | ~l1_pre_topc(X0) | ~v2_pre_topc(X0)) ) | ~spl0_2),
+  inference(backward_subsumption_resolution,[],[f25,f128])).
+fof(f154,plain,(
+  v2_struct_0(esk13_0) | ~l1_pre_topc(esk13_0) | ~v2_pre_topc(esk13_0) | ~spl0_2),
+  inference(resolution,[],[f142,f6])).
+fof(f155,plain,(
+  ~l1_pre_topc(esk13_0) | ~v2_pre_topc(esk13_0) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f154,f5])).
+fof(f156,plain,(
+  ~v2_pre_topc(esk13_0) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f155,f1])).
+fof(f157,plain,(
+  $false | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f156,f3])).
+fof(f158,plain,(
+  ~spl0_2),
+  inference(avatar_contradiction_clause,[],[f157])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f96])).
+cnf(s6, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f101])).
+cnf(s68, plain, ~spl0_3, inference(sat_conversion,[],[f125])).
+cnf(s111, plain, ~spl0_2, inference(sat_conversion,[],[f158])).
+cnf(s112, plain, spl0_1, inference(rat,[],[s6,s68])).
+cnf(s113, plain, $false, inference(rat,[],[s2,s111,s112])).
+fof(f159,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s113])).
+% SZS output end Proof for t24_pcomps_1__gen_001
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.162 s
+% Peak memory usage: 146 MB
+% Instructions burned: 921 (million)
+% ------------------------------
+% ------------------------------

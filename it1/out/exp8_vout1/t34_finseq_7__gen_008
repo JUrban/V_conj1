@@ -1,0 +1,118 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t34_finseq_7__gen_008
+% SZS output start Proof for t34_finseq_7__gen_008
+fof(f4,negated_conjecture,(
+  m2_finseq_1(esk2_0,esk1_0)),
+  file('t34_finseq_7__gen_008',i_0_40)).
+fof(f14,negated_conjecture,(
+  ~v1_xboole_0(esk1_0)),
+  file('t34_finseq_7__gen_008',i_0_41)).
+fof(f15,negated_conjecture,(
+  k2_finseq_7(esk1_0,k2_finseq_7(esk1_0,esk2_0,esk3_0,esk5_0),esk5_0,esk4_0) != k2_finseq_7(esk1_0,k2_finseq_7(esk1_0,esk2_0,esk3_0,esk4_0),esk3_0,esk5_0)),
+  file('t34_finseq_7__gen_008',i_0_28)).
+fof(f21,axiom,(
+  ( ! [X0,X1] : (m1_finseq_1(X0,X1) | ~m2_finseq_1(X0,X1)) )),
+  file('t34_finseq_7__gen_008',i_0_19)).
+fof(f50,axiom,(
+  ( ! [X2,X0,X1] : (k7_partfun1(X0,esk2_0,X1) = X2 | v1_xboole_0(X0) | ~m1_finseq_1(esk2_0,X0) | ~m2_finseq_1(esk2_0,X0)) )),
+  file('t34_finseq_7__gen_008',t34_finseq_7__gen_002)).
+fof(f51,plain,(
+  ( ! [X2,X0,X1] : (t34_finseq_7__gen_002 <=> (k7_partfun1(X0,esk2_0,X1) = X2 | v1_xboole_0(X0) | ~m1_finseq_1(esk2_0,X0) | ~m2_finseq_1(esk2_0,X0))) )),
+  inference(claim_definition,[],[f50])).
+fof(f67,plain,(
+  ! [X2,X1,X0] : (t34_finseq_7__gen_002 <=> (k7_partfun1(X0,esk2_0,X1) = X2 | v1_xboole_0(X0) | ~m1_finseq_1(esk2_0,X0) | ~m2_finseq_1(esk2_0,X0)))),
+  inference(closure,[],[f51])).
+fof(f77,plain,(
+  ! [X2,X1,X0] : ((t34_finseq_7__gen_002 | (k7_partfun1(X0,esk2_0,X1) != X2 & ~v1_xboole_0(X0) & m1_finseq_1(esk2_0,X0) & m2_finseq_1(esk2_0,X0))) & ((k7_partfun1(X0,esk2_0,X1) = X2 | v1_xboole_0(X0) | ~m1_finseq_1(esk2_0,X0) | ~m2_finseq_1(esk2_0,X0)) | ~t34_finseq_7__gen_002))),
+  inference(nnf_transformation,[],[f67])).
+fof(f78,plain,(
+  ! [X2,X1,X0] : ((t34_finseq_7__gen_002 | (k7_partfun1(X0,esk2_0,X1) != X2 & ~v1_xboole_0(X0) & m1_finseq_1(esk2_0,X0) & m2_finseq_1(esk2_0,X0))) & (k7_partfun1(X0,esk2_0,X1) = X2 | v1_xboole_0(X0) | ~m1_finseq_1(esk2_0,X0) | ~m2_finseq_1(esk2_0,X0) | ~t34_finseq_7__gen_002))),
+  inference(flattening,[],[f77])).
+fof(f79,plain,(
+  ! [X0,X1,X2] : ((t34_finseq_7__gen_002 | (k7_partfun1(X2,esk2_0,X1) != X0 & ~v1_xboole_0(X2) & m1_finseq_1(esk2_0,X2) & m2_finseq_1(esk2_0,X2))) & (k7_partfun1(X2,esk2_0,X1) = X0 | v1_xboole_0(X2) | ~m1_finseq_1(esk2_0,X2) | ~m2_finseq_1(esk2_0,X2) | ~t34_finseq_7__gen_002))),
+  inference(rectify,[],[f78])).
+fof(f103,plain,(
+  ( ! [X2,X0,X1] : (k7_partfun1(X2,esk2_0,X1) = X0 | v1_xboole_0(X2) | ~m1_finseq_1(esk2_0,X2) | ~m2_finseq_1(esk2_0,X2) | ~t34_finseq_7__gen_002) )),
+  inference(cnf_transformation,[],[f79])).
+fof(f107,plain,(
+  ( ! [X2,X0,X1] : (t34_finseq_7__gen_002 | k7_partfun1(X2,esk2_0,X1) != X0) )),
+  inference(cnf_transformation,[],[f79])).
+fof(f144,plain,(
+  t34_finseq_7__gen_002),
+  inference(equality_resolution,[],[f107])).
+fof(f258,definition,(
+  spl0_24 <=> t34_finseq_7__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f262,definition,(
+  spl0_25 <=> ! [X2,X0,X1] : (k7_partfun1(X2,esk2_0,X1) = X0 | ~m2_finseq_1(esk2_0,X2) | ~m1_finseq_1(esk2_0,X2) | v1_xboole_0(X2))),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f263,plain,(
+  ( ! [X2,X0,X1] : (k7_partfun1(X2,esk2_0,X1) = X0 | ~m2_finseq_1(esk2_0,X2) | ~m1_finseq_1(esk2_0,X2) | v1_xboole_0(X2)) ) | ~spl0_25),
+  inference(avatar_component_clause,[],[f262])).
+fof(f264,plain,(
+  ~spl0_24 | spl0_25),
+  inference(avatar_split_clause,[],[f103,f262,f258])).
+fof(f274,plain,(
+  spl0_24),
+  inference(avatar_split_clause,[],[f144,f258])).
+fof(f481,plain,(
+  ( ! [X2,X0,X1] : (k7_partfun1(X2,esk2_0,X1) = X0 | ~m2_finseq_1(esk2_0,X2) | v1_xboole_0(X2)) ) | ~spl0_25),
+  inference(forward_subsumption_resolution,[],[f263,f21])).
+fof(f486,plain,(
+  ( ! [X3,X0,X1] : (X0 = X3 | ~m2_finseq_1(esk2_0,X1) | v1_xboole_0(X1) | ~m2_finseq_1(esk2_0,X1) | v1_xboole_0(X1)) ) | ~spl0_25),
+  inference(superposition,[],[f481,f481])).
+fof(f488,plain,(
+  ( ! [X3,X0,X1] : (X0 = X3 | ~m2_finseq_1(esk2_0,X1) | v1_xboole_0(X1)) ) | ~spl0_25),
+  inference(duplicate_literal_removal,[],[f486])).
+fof(f601,definition,(
+  spl0_31 <=> ! [X1] : (~m2_finseq_1(esk2_0,X1) | v1_xboole_0(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f602,plain,(
+  ( ! [X1] : (~m2_finseq_1(esk2_0,X1) | v1_xboole_0(X1)) ) | ~spl0_31),
+  inference(avatar_component_clause,[],[f601])).
+fof(f604,definition,(
+  spl0_32 <=> ! [X0,X3] : X0 = X3),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f605,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_32),
+  inference(avatar_component_clause,[],[f604])).
+fof(f606,plain,(
+  spl0_31 | spl0_32 | ~spl0_25),
+  inference(avatar_split_clause,[],[f488,f262,f604,f601])).
+fof(f1147,plain,(
+  v1_xboole_0(esk1_0) | ~spl0_31),
+  inference(resolution,[],[f602,f4])).
+fof(f1148,plain,(
+  $false | ~spl0_31),
+  inference(forward_subsumption_resolution,[],[f1147,f14])).
+fof(f1149,plain,(
+  ~spl0_31),
+  inference(avatar_contradiction_clause,[],[f1148])).
+fof(f1152,plain,(
+  $false | ~spl0_32),
+  inference(backward_subsumption_resolution,[],[f15,f605])).
+fof(f1157,plain,(
+  ~spl0_32),
+  inference(avatar_contradiction_clause,[],[f1152])).
+cnf(s74, plain, ~spl0_24 | spl0_25, inference(sat_conversion,[],[f264])).
+cnf(s82, plain, spl0_24, inference(sat_conversion,[],[f274])).
+cnf(s290, plain, ~spl0_25 | spl0_31 | spl0_32, inference(sat_conversion,[],[f606])).
+cnf(s413, plain, ~spl0_31, inference(sat_conversion,[],[f1149])).
+cnf(s417, plain, ~spl0_32, inference(sat_conversion,[],[f1157])).
+cnf(s464, plain, ~spl0_25, inference(rat,[],[s290,s417,s413])).
+cnf(s465, plain, $false, inference(rat,[],[s74,s464,s82])).
+fof(f1277,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s465])).
+% SZS output end Proof for t34_finseq_7__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.168 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1007 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,132 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t1_circuit1__gen_005
+% SZS output start Proof for t1_circuit1__gen_005
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t1_circuit1__gen_005',i_0_88)).
+fof(f21,axiom,(
+  ( ! [X0,X1] : (v1_funct_2(esk12_2(X0,X1),X0,X1)) )),
+  file('t1_circuit1__gen_005',i_0_98)).
+fof(f22,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(esk12_2(X0,X1),k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) )),
+  file('t1_circuit1__gen_005',i_0_103)).
+fof(f27,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k3_finseq_2(X0))) )),
+  file('t1_circuit1__gen_005',i_0_86)).
+fof(f32,axiom,(
+  ( ! [X0] : (v1_funct_1(X0) | ~v1_xboole_0(X0)) )),
+  file('t1_circuit1__gen_005',i_0_1)).
+fof(f111,axiom,(
+  ( ! [X2,X0,X1] : (X0 = k1_xboole_0 | X1 != k1_xboole_0 | ~v1_funct_2(X0,X2,X1) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1)))) )),
+  file('t1_circuit1__gen_005',i_0_26)).
+fof(f112,plain,(
+  ( ! [X2,X0,X1] : (k1_xboole_0 = X0 | k1_xboole_0 != X1 | ~v1_funct_2(X0,X2,X1) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1)))) )),
+  inference(reorient_equations,[],[f111])).
+fof(f116,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_funct_1(X2) | ~v1_funct_2(X2,X1,X0) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X1,X0)))) )),
+  file('t1_circuit1__gen_005',i_0_16)).
+fof(f162,axiom,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X0,X1)) )),
+  file('t1_circuit1__gen_005',t1_circuit1__gen_004)).
+fof(f163,plain,(
+  ( ! [X0,X1] : (t1_circuit1__gen_004 <=> k1_xboole_0 = esk12_2(X0,X1)) )),
+  inference(claim_definition,[],[f162])).
+fof(f170,plain,(
+  ! [X1,X0] : (t1_circuit1__gen_004 <=> k1_xboole_0 = esk12_2(X0,X1))),
+  inference(closure,[],[f163])).
+fof(f179,plain,(
+  ! [X1,X0] : ((t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X0,X1)) & (k1_xboole_0 = esk12_2(X0,X1) | ~t1_circuit1__gen_004))),
+  inference(nnf_transformation,[],[f170])).
+fof(f180,plain,(
+  ! [X0,X1] : ((t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X1,X0)) & (k1_xboole_0 = esk12_2(X1,X0) | ~t1_circuit1__gen_004))),
+  inference(rectify,[],[f179])).
+fof(f197,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X1,X0) | ~t1_circuit1__gen_004) )),
+  inference(cnf_transformation,[],[f180])).
+fof(f198,plain,(
+  ( ! [X0,X1] : (t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X1,X0)) )),
+  inference(cnf_transformation,[],[f180])).
+fof(f213,plain,(
+  ( ! [X2,X0] : (~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,k1_xboole_0))) | ~v1_funct_2(X0,X2,k1_xboole_0) | k1_xboole_0 = X0) )),
+  inference(equality_resolution,[],[f112])).
+fof(f248,definition,(
+  spl0_5 <=> t1_circuit1__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f252,definition,(
+  spl0_6 <=> ! [X0,X1] : k1_xboole_0 = esk12_2(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f253,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X1,X0)) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f252])).
+fof(f254,plain,(
+  ~spl0_5 | spl0_6),
+  inference(avatar_split_clause,[],[f197,f252,f248])).
+fof(f256,definition,(
+  spl0_7 <=> ! [X0,X1] : k1_xboole_0 != esk12_2(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f257,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 != esk12_2(X1,X0)) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f256])).
+fof(f258,plain,(
+  spl0_7 | spl0_5),
+  inference(avatar_split_clause,[],[f198,f248,f256])).
+fof(f337,plain,(
+  ( ! [X0,X1] : (v1_funct_2(k1_xboole_0,X0,X1)) ) | ~spl0_6),
+  inference(backward_demodulation,[],[f21,f253])).
+fof(f338,plain,(
+  ( ! [X0,X1] : (m1_subset_1(k1_xboole_0,k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) ) | ~spl0_6),
+  inference(backward_demodulation,[],[f22,f253])).
+fof(f622,plain,(
+  ( ! [X2,X0,X1] : (~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X1,X0))) | v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_funct_2(X2,X1,X0) | v1_xboole_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f116,f32])).
+fof(f906,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(k1_xboole_0) | ~v1_funct_2(k1_xboole_0,X0,X1) | v1_xboole_0(X1)) ) | ~spl0_6),
+  inference(resolution,[],[f338,f622])).
+fof(f911,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_funct_2(k1_xboole_0,X0,X1) | v1_xboole_0(X1)) ) | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f906,f1])).
+fof(f919,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1)) ) | ~spl0_6),
+  inference(forward_subsumption_resolution,[],[f911,f337])).
+fof(f920,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_6),
+  inference(condensation,[],[f919])).
+fof(f938,plain,(
+  $false | ~spl0_6),
+  inference(backward_subsumption_resolution,[],[f27,f920])).
+fof(f951,plain,(
+  ~spl0_6),
+  inference(avatar_contradiction_clause,[],[f938])).
+fof(f2755,plain,(
+  ( ! [X0] : (~v1_funct_2(esk12_2(X0,k1_xboole_0),X0,k1_xboole_0) | k1_xboole_0 = esk12_2(X0,k1_xboole_0)) )),
+  inference(resolution,[],[f213,f22])).
+fof(f2760,plain,(
+  ( ! [X0] : (k1_xboole_0 = esk12_2(X0,k1_xboole_0)) )),
+  inference(forward_subsumption_resolution,[],[f2755,f21])).
+fof(f2761,plain,(
+  $false | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f2760,f257])).
+fof(f2762,plain,(
+  ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f2761])).
+cnf(s10, plain, ~spl0_5 | spl0_6, inference(sat_conversion,[],[f254])).
+cnf(s12, plain, spl0_5 | spl0_7, inference(sat_conversion,[],[f258])).
+cnf(s539, plain, ~spl0_6, inference(sat_conversion,[],[f951])).
+cnf(s1324, plain, ~spl0_7, inference(sat_conversion,[],[f2762])).
+cnf(s1337, plain, spl0_5, inference(rat,[],[s12,s1324])).
+cnf(s1338, plain, $false, inference(rat,[],[s10,s539,s1337])).
+fof(f2763,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1338])).
+% SZS output end Proof for t1_circuit1__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.303 s
+% Peak memory usage: 152 MB
+% Instructions burned: 1666 (million)
+% ------------------------------
+% ------------------------------

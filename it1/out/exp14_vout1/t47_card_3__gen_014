@@ -1,0 +1,137 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t47_card_3__gen_014
+% SZS output start Proof for t47_card_3__gen_014
+fof(f9,negated_conjecture,(
+  k4_card_3(k4_funct_4(esk8_0,esk9_0,k1_tarski(esk10_0),k1_tarski(esk11_0))) != k1_tarski(k4_funct_4(esk8_0,esk9_0,esk10_0,esk11_0))),
+  file('t47_card_3__gen_014',i_0_33)).
+fof(f10,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t47_card_3__gen_014',i_0_4)).
+fof(f11,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f10])).
+fof(f12,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X2 != k1_tarski(X1) | ~r2_hidden(X0,X2)) )),
+  file('t47_card_3__gen_014',i_0_5)).
+fof(f13,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | k1_tarski(X1) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f12])).
+fof(f14,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X3,X2)) )),
+  file('t47_card_3__gen_014',i_0_9)).
+fof(f15,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X3,X2) != X1) )),
+  inference(reorient_equations,[],[f14])).
+fof(f73,axiom,(
+  ( ! [X0,X1] : (k2_tarski(X0,X1) = X0 | r2_hidden(X1,X0)) )),
+  file('t47_card_3__gen_014',t47_card_3__gen_006)).
+fof(f74,plain,(
+  ( ! [X0,X1] : (t47_card_3__gen_006 <=> (k2_tarski(X0,X1) = X0 | r2_hidden(X1,X0))) )),
+  inference(claim_definition,[],[f73])).
+fof(f97,plain,(
+  ! [X1,X0] : (t47_card_3__gen_006 <=> (k2_tarski(X0,X1) = X0 | r2_hidden(X1,X0)))),
+  inference(closure,[],[f74])).
+fof(f121,plain,(
+  ! [X1,X0] : ((t47_card_3__gen_006 | (k2_tarski(X0,X1) != X0 & ~r2_hidden(X1,X0))) & ((k2_tarski(X0,X1) = X0 | r2_hidden(X1,X0)) | ~t47_card_3__gen_006))),
+  inference(nnf_transformation,[],[f97])).
+fof(f122,plain,(
+  ! [X1,X0] : ((t47_card_3__gen_006 | (k2_tarski(X0,X1) != X0 & ~r2_hidden(X1,X0))) & (k2_tarski(X0,X1) = X0 | r2_hidden(X1,X0) | ~t47_card_3__gen_006))),
+  inference(flattening,[],[f121])).
+fof(f123,plain,(
+  ! [X0,X1] : ((t47_card_3__gen_006 | (k2_tarski(X1,X0) != X1 & ~r2_hidden(X0,X1))) & (k2_tarski(X1,X0) = X1 | r2_hidden(X0,X1) | ~t47_card_3__gen_006))),
+  inference(rectify,[],[f122])).
+fof(f165,plain,(
+  ( ! [X0,X1] : (k2_tarski(X1,X0) = X1 | r2_hidden(X0,X1) | ~t47_card_3__gen_006) )),
+  inference(cnf_transformation,[],[f123])).
+fof(f166,plain,(
+  ( ! [X0,X1] : (t47_card_3__gen_006 | ~r2_hidden(X0,X1)) )),
+  inference(cnf_transformation,[],[f123])).
+fof(f214,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f11])).
+fof(f215,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f214])).
+fof(f216,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,k1_tarski(X1)) | X0 = X1) )),
+  inference(equality_resolution,[],[f13])).
+fof(f217,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X3,X2) != X1) )),
+  inference(equality_resolution,[],[f15])).
+fof(f218,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X3,X2))) )),
+  inference(equality_resolution,[],[f217])).
+fof(f388,definition,(
+  spl0_28 <=> t47_card_3__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f392,definition,(
+  spl0_29 <=> ! [X0,X1] : (k2_tarski(X1,X0) = X1 | r2_hidden(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f393,plain,(
+  ( ! [X0,X1] : (k2_tarski(X1,X0) = X1 | r2_hidden(X0,X1)) ) | ~spl0_29),
+  inference(avatar_component_clause,[],[f392])).
+fof(f394,plain,(
+  ~spl0_28 | spl0_29),
+  inference(avatar_split_clause,[],[f165,f392,f388])).
+fof(f396,definition,(
+  spl0_30 <=> ! [X0,X1] : ~r2_hidden(X0,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f397,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X0,X1)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f396])).
+fof(f398,plain,(
+  spl0_30 | spl0_28),
+  inference(avatar_split_clause,[],[f166,f388,f396])).
+fof(f409,definition,(
+  spl0_33 <=> ! [X2,X1] : X1 = X2),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f410,plain,(
+  ( ! [X2,X1] : (X1 = X2) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f409])).
+fof(f504,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | r2_hidden(X1,X0)) ) | ~spl0_29),
+  inference(superposition,[],[f218,f393])).
+fof(f506,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0)) ) | ~spl0_29),
+  inference(duplicate_literal_removal,[],[f504])).
+fof(f522,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_29),
+  inference(backward_subsumption_resolution,[],[f216,f506])).
+fof(f530,plain,(
+  spl0_33 | ~spl0_29),
+  inference(avatar_split_clause,[],[f522,f392,f409])).
+fof(f536,plain,(
+  $false | ~spl0_30),
+  inference(backward_subsumption_resolution,[],[f215,f397])).
+fof(f550,plain,(
+  ~spl0_30),
+  inference(avatar_contradiction_clause,[],[f536])).
+fof(f565,plain,(
+  $false | ~spl0_33),
+  inference(backward_subsumption_resolution,[],[f9,f410])).
+fof(f568,plain,(
+  ~spl0_33),
+  inference(avatar_contradiction_clause,[],[f565])).
+cnf(s94, plain, ~spl0_28 | spl0_29, inference(sat_conversion,[],[f394])).
+cnf(s96, plain, spl0_28 | spl0_30, inference(sat_conversion,[],[f398])).
+cnf(s218, plain, ~spl0_29 | spl0_33, inference(sat_conversion,[],[f530])).
+cnf(s224, plain, ~spl0_30, inference(sat_conversion,[],[f550])).
+cnf(s244, plain, ~spl0_33, inference(sat_conversion,[],[f568])).
+cnf(s246, plain, ~spl0_29, inference(rat,[],[s218,s244])).
+cnf(s251, plain, spl0_28, inference(rat,[],[s96,s224])).
+cnf(s252, plain, $false, inference(rat,[],[s94,s246,s251])).
+fof(f569,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s252])).
+% SZS output end Proof for t47_card_3__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.179 s
+% Peak memory usage: 146 MB
+% Instructions burned: 923 (million)
+% ------------------------------
+% ------------------------------

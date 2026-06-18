@@ -1,0 +1,126 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t8_hallmar1__gen_004
+% SZS output start Proof for t8_hallmar1__gen_004
+fof(f3,negated_conjecture,(
+  r2_hidden(esk10_0,esk8_0)),
+  file('t8_hallmar1__gen_004',i_0_45)).
+fof(f23,axiom,(
+  ( ! [X2,X0,X1] : (~r1_tarski(X2,X1) | r2_hidden(X0,X1) | ~r2_hidden(X0,X2)) )),
+  file('t8_hallmar1__gen_004',i_0_20)).
+fof(f33,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 != k4_xboole_0(X1,X2) | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  file('t8_hallmar1__gen_004',i_0_31)).
+fof(f34,plain,(
+  ( ! [X2,X3,X0,X1] : (k4_xboole_0(X1,X2) != X0 | ~r2_hidden(X3,X0) | ~r2_hidden(X3,X2)) )),
+  inference(reorient_equations,[],[f33])).
+fof(f36,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | r2_hidden(X0,X2) | X1 != k4_xboole_0(X3,X2) | ~r2_hidden(X0,X3)) )),
+  file('t8_hallmar1__gen_004',i_0_30)).
+fof(f37,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | r2_hidden(X0,X2) | k4_xboole_0(X3,X2) != X1 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f36])).
+fof(f72,axiom,(
+  ( ! [X0,X1] : (r1_tarski(k4_xboole_0(X0,X1),X1) | ~r2_hidden(esk10_0,X0)) )),
+  file('t8_hallmar1__gen_004',t8_hallmar1__gen_001)).
+fof(f73,plain,(
+  ( ! [X0,X1] : (t8_hallmar1__gen_001 <=> (r1_tarski(k4_xboole_0(X0,X1),X1) | ~r2_hidden(esk10_0,X0))) )),
+  inference(claim_definition,[],[f72])).
+fof(f81,plain,(
+  ! [X1,X0] : (t8_hallmar1__gen_001 <=> (r1_tarski(k4_xboole_0(X0,X1),X1) | ~r2_hidden(esk10_0,X0)))),
+  inference(closure,[],[f73])).
+fof(f85,plain,(
+  ! [X1,X0] : ((t8_hallmar1__gen_001 | (~r1_tarski(k4_xboole_0(X0,X1),X1) & r2_hidden(esk10_0,X0))) & ((r1_tarski(k4_xboole_0(X0,X1),X1) | ~r2_hidden(esk10_0,X0)) | ~t8_hallmar1__gen_001))),
+  inference(nnf_transformation,[],[f81])).
+fof(f86,plain,(
+  ! [X1,X0] : ((t8_hallmar1__gen_001 | (~r1_tarski(k4_xboole_0(X0,X1),X1) & r2_hidden(esk10_0,X0))) & (r1_tarski(k4_xboole_0(X0,X1),X1) | ~r2_hidden(esk10_0,X0) | ~t8_hallmar1__gen_001))),
+  inference(flattening,[],[f85])).
+fof(f87,plain,(
+  ! [X0,X1] : ((t8_hallmar1__gen_001 | (~r1_tarski(k4_xboole_0(X1,X0),X0) & r2_hidden(esk10_0,X1))) & (r1_tarski(k4_xboole_0(X1,X0),X0) | ~r2_hidden(esk10_0,X1) | ~t8_hallmar1__gen_001))),
+  inference(rectify,[],[f86])).
+fof(f94,plain,(
+  ( ! [X0,X1] : (r1_tarski(k4_xboole_0(X1,X0),X0) | ~r2_hidden(esk10_0,X1) | ~t8_hallmar1__gen_001) )),
+  inference(cnf_transformation,[],[f87])).
+fof(f95,plain,(
+  ( ! [X1] : (t8_hallmar1__gen_001 | r2_hidden(esk10_0,X1)) )),
+  inference(cnf_transformation,[],[f87])).
+fof(f111,plain,(
+  ( ! [X2,X3,X1] : (~r2_hidden(X3,k4_xboole_0(X1,X2)) | ~r2_hidden(X3,X2)) )),
+  inference(equality_resolution,[],[f34])).
+fof(f112,plain,(
+  ( ! [X2,X3,X0] : (r2_hidden(X0,k4_xboole_0(X3,X2)) | r2_hidden(X0,X2) | ~r2_hidden(X0,X3)) )),
+  inference(equality_resolution,[],[f37])).
+fof(f156,definition,(
+  spl0_10 <=> t8_hallmar1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f160,definition,(
+  spl0_11 <=> ! [X0,X1] : (r1_tarski(k4_xboole_0(X1,X0),X0) | ~r2_hidden(esk10_0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f161,plain,(
+  ( ! [X0,X1] : (r1_tarski(k4_xboole_0(X1,X0),X0) | ~r2_hidden(esk10_0,X1)) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f160])).
+fof(f162,plain,(
+  ~spl0_10 | spl0_11),
+  inference(avatar_split_clause,[],[f94,f160,f156])).
+fof(f164,definition,(
+  spl0_12 <=> ! [X1] : r2_hidden(esk10_0,X1)),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f165,plain,(
+  ( ! [X1] : (r2_hidden(esk10_0,X1)) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f164])).
+fof(f166,plain,(
+  spl0_12 | spl0_10),
+  inference(avatar_split_clause,[],[f95,f156,f164])).
+fof(f254,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,k4_xboole_0(X2,X1)) | ~r2_hidden(esk10_0,X2)) ) | ~spl0_11),
+  inference(resolution,[],[f23,f161])).
+fof(f256,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,k4_xboole_0(X2,X1)) | ~r2_hidden(esk10_0,X2)) ) | ~spl0_11),
+  inference(forward_subsumption_resolution,[],[f254,f111])).
+fof(f369,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X1,X2) | ~r2_hidden(esk10_0,X0) | ~r2_hidden(X1,X0)) ) | ~spl0_11),
+  inference(resolution,[],[f256,f112])).
+fof(f380,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(esk10_0,X0) | ~r2_hidden(X1,X0) | ~r2_hidden(X1,X2)) ) | ~spl0_11),
+  inference(resolution,[],[f369,f111])).
+fof(f393,plain,(
+  ( ! [X0,X1] : (~r2_hidden(esk10_0,X0) | ~r2_hidden(X1,X0)) ) | ~spl0_11),
+  inference(condensation,[],[f380])).
+fof(f394,plain,(
+  ( ! [X0] : (~r2_hidden(esk10_0,X0)) ) | ~spl0_11),
+  inference(condensation,[],[f393])).
+fof(f399,plain,(
+  $false | ~spl0_11),
+  inference(backward_subsumption_resolution,[],[f3,f394])).
+fof(f401,plain,(
+  ~spl0_11),
+  inference(avatar_contradiction_clause,[],[f399])).
+fof(f402,plain,(
+  ( ! [X0] : (~r2_hidden(esk10_0,X0)) ) | ~spl0_12),
+  inference(resolution,[],[f165,f111])).
+fof(f407,plain,(
+  $false | ~spl0_12),
+  inference(forward_subsumption_resolution,[],[f402,f165])).
+fof(f408,plain,(
+  ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f407])).
+cnf(s14, plain, ~spl0_10 | spl0_11, inference(sat_conversion,[],[f162])).
+cnf(s16, plain, spl0_10 | spl0_12, inference(sat_conversion,[],[f166])).
+cnf(s213, plain, ~spl0_11, inference(sat_conversion,[],[f401])).
+cnf(s218, plain, ~spl0_12, inference(sat_conversion,[],[f408])).
+cnf(s219, plain, spl0_10, inference(rat,[],[s16,s218])).
+cnf(s220, plain, $false, inference(rat,[],[s14,s213,s219])).
+fof(f409,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s220])).
+% SZS output end Proof for t8_hallmar1__gen_004
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.186 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1001 (million)
+% ------------------------------
+% ------------------------------

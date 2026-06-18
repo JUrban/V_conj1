@@ -1,0 +1,104 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t60_armstrng__gen_007
+% SZS output start Proof for t60_armstrng__gen_007
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t60_armstrng__gen_007',i_0_61)).
+fof(f15,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k1_zfmisc_1(X0))) )),
+  file('t60_armstrng__gen_007',i_0_60)).
+fof(f20,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t60_armstrng__gen_007',i_0_116)).
+fof(f125,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) | v1_xboole_0(X0)) )),
+  file('t60_armstrng__gen_007',t60_armstrng__gen_002)).
+fof(f126,plain,(
+  ( ! [X2,X0,X1] : (t60_armstrng__gen_002 <=> (r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) | v1_xboole_0(X0))) )),
+  inference(claim_definition,[],[f125])).
+fof(f139,plain,(
+  ! [X2,X1,X0] : (t60_armstrng__gen_002 <=> (r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) | v1_xboole_0(X0)))),
+  inference(closure,[],[f126])).
+fof(f148,plain,(
+  ! [X2,X1,X0] : ((t60_armstrng__gen_002 | (~r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) & ~v1_xboole_0(X0))) & ((r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) | v1_xboole_0(X0)) | ~t60_armstrng__gen_002))),
+  inference(nnf_transformation,[],[f139])).
+fof(f149,plain,(
+  ! [X2,X1,X0] : ((t60_armstrng__gen_002 | (~r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) & ~v1_xboole_0(X0))) & (r2_hidden(k10_armstrng(X0,k2_xboole_0(X1,X2)),X1) | v1_xboole_0(X0) | ~t60_armstrng__gen_002))),
+  inference(flattening,[],[f148])).
+fof(f150,plain,(
+  ! [X0,X1,X2] : ((t60_armstrng__gen_002 | (~r2_hidden(k10_armstrng(X2,k2_xboole_0(X1,X0)),X1) & ~v1_xboole_0(X2))) & (r2_hidden(k10_armstrng(X2,k2_xboole_0(X1,X0)),X1) | v1_xboole_0(X2) | ~t60_armstrng__gen_002))),
+  inference(rectify,[],[f149])).
+fof(f166,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(k10_armstrng(X2,k2_xboole_0(X1,X0)),X1) | v1_xboole_0(X2) | ~t60_armstrng__gen_002) )),
+  inference(cnf_transformation,[],[f150])).
+fof(f167,plain,(
+  ( ! [X2] : (t60_armstrng__gen_002 | ~v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f150])).
+fof(f281,definition,(
+  spl0_23 <=> t60_armstrng__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f285,definition,(
+  spl0_24 <=> ! [X2,X0,X1] : (r2_hidden(k10_armstrng(X2,k2_xboole_0(X1,X0)),X1) | v1_xboole_0(X2))),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f286,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(k10_armstrng(X2,k2_xboole_0(X1,X0)),X1) | v1_xboole_0(X2)) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f285])).
+fof(f287,plain,(
+  ~spl0_23 | spl0_24),
+  inference(avatar_split_clause,[],[f166,f285,f281])).
+fof(f289,definition,(
+  spl0_25 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f290,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_25),
+  inference(avatar_component_clause,[],[f289])).
+fof(f291,plain,(
+  spl0_25 | spl0_23),
+  inference(avatar_split_clause,[],[f167,f281,f289])).
+fof(f571,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(X1)) ) | ~spl0_24),
+  inference(resolution,[],[f286,f20])).
+fof(f577,definition,(
+  spl0_36 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f578,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f577])).
+fof(f579,plain,(
+  spl0_25 | spl0_36 | ~spl0_24),
+  inference(avatar_split_clause,[],[f571,f285,f577,f289])).
+fof(f580,plain,(
+  $false | ~spl0_25),
+  inference(backward_subsumption_resolution,[],[f1,f290])).
+fof(f596,plain,(
+  ~spl0_25),
+  inference(avatar_contradiction_clause,[],[f580])).
+fof(f600,plain,(
+  $false | ~spl0_36),
+  inference(backward_subsumption_resolution,[],[f15,f578])).
+fof(f603,plain,(
+  ~spl0_36),
+  inference(avatar_contradiction_clause,[],[f600])).
+cnf(s36, plain, ~spl0_23 | spl0_24, inference(sat_conversion,[],[f287])).
+cnf(s38, plain, spl0_23 | spl0_25, inference(sat_conversion,[],[f291])).
+cnf(s429, plain, ~spl0_24 | spl0_25 | spl0_36, inference(sat_conversion,[],[f579])).
+cnf(s431, plain, ~spl0_25, inference(sat_conversion,[],[f596])).
+cnf(s448, plain, ~spl0_36, inference(sat_conversion,[],[f603])).
+cnf(s475, plain, ~spl0_24, inference(rat,[],[s429,s448,s431])).
+cnf(s476, plain, spl0_23, inference(rat,[],[s38,s431])).
+cnf(s477, plain, $false, inference(rat,[],[s36,s475,s476])).
+fof(f673,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s477])).
+% SZS output end Proof for t60_armstrng__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.192 s
+% Peak memory usage: 147 MB
+% Instructions burned: 989 (million)
+% ------------------------------
+% ------------------------------

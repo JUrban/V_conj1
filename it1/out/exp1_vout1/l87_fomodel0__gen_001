@@ -1,0 +1,87 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for l87_fomodel0__gen_001
+% SZS output start Proof for l87_fomodel0__gen_001
+fof(f1,negated_conjecture,(
+  v1_relat_1(esk1_0)),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f2,negated_conjecture,(
+  v1_relat_1(esk2_0)),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f3,negated_conjecture,(
+  v1_funct_1(esk2_0)),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f4,negated_conjecture,(
+  r1_tarski(esk1_0,esk2_0)),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f5,negated_conjecture,(
+  r1_tarski(k9_xtuple_0(esk2_0),k9_xtuple_0(esk1_0))),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f6,negated_conjecture,(
+  esk1_0 != esk2_0),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f9,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(X0,k1_zfmisc_1(X1)) | ~r1_tarski(X0,X1)) )),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f11,axiom,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1 | ~r1_tarski(X0,X1)) )),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(X1)) | ~v1_relat_1(X1) | ~v1_funct_1(X1) | v1_funct_1(X0)) )),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f13,axiom,(
+  ( ! [X0,X1] : (r1_tarski(k9_xtuple_0(X0),k9_xtuple_0(X1)) | ~v1_relat_1(X1) | ~v1_relat_1(X0) | ~r1_tarski(X0,X1)) )),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f15,axiom,(
+  ( ! [X0,X1] : (k9_xtuple_0(X0) != k9_xtuple_0(X1) | X0 = X1 | ~v1_relat_1(X1) | ~v1_relat_1(X0) | ~v1_funct_1(X1) | ~v1_funct_1(X0) | ~r1_tarski(X0,X1)) )),
+  file('l87_fomodel0__gen_001',unknown)).
+fof(f49,plain,(
+  ( ! [X0,X1] : (~r1_tarski(k9_xtuple_0(X0),k9_xtuple_0(X1)) | ~r1_tarski(k9_xtuple_0(X1),k9_xtuple_0(X0)) | X0 = X1 | ~v1_relat_1(X1) | ~v1_relat_1(X0) | ~v1_funct_1(X1) | ~v1_funct_1(X0) | ~r1_tarski(X0,X1)) )),
+  inference(extensionality_resolution,[],[f11,f15])).
+fof(f66,plain,(
+  ( ! [X0,X1] : (~r1_tarski(k9_xtuple_0(X1),k9_xtuple_0(X0)) | X0 = X1 | ~v1_relat_1(X1) | ~v1_relat_1(X0) | ~v1_funct_1(X1) | ~v1_funct_1(X0) | ~r1_tarski(X0,X1)) )),
+  inference(forward_subsumption_resolution,[],[f49,f13])).
+fof(f70,plain,(
+  esk1_0 = esk2_0 | ~v1_relat_1(esk2_0) | ~v1_relat_1(esk1_0) | ~v1_funct_1(esk2_0) | ~v1_funct_1(esk1_0) | ~r1_tarski(esk1_0,esk2_0)),
+  inference(resolution,[],[f66,f5])).
+fof(f73,plain,(
+  ~v1_relat_1(esk2_0) | ~v1_relat_1(esk1_0) | ~v1_funct_1(esk2_0) | ~v1_funct_1(esk1_0) | ~r1_tarski(esk1_0,esk2_0)),
+  inference(forward_subsumption_resolution,[],[f70,f6])).
+fof(f74,plain,(
+  ~v1_relat_1(esk1_0) | ~v1_funct_1(esk2_0) | ~v1_funct_1(esk1_0) | ~r1_tarski(esk1_0,esk2_0)),
+  inference(forward_subsumption_resolution,[],[f73,f2])).
+fof(f75,plain,(
+  ~v1_funct_1(esk2_0) | ~v1_funct_1(esk1_0) | ~r1_tarski(esk1_0,esk2_0)),
+  inference(forward_subsumption_resolution,[],[f74,f1])).
+fof(f76,plain,(
+  ~v1_funct_1(esk1_0) | ~r1_tarski(esk1_0,esk2_0)),
+  inference(forward_subsumption_resolution,[],[f75,f3])).
+fof(f77,plain,(
+  ~v1_funct_1(esk1_0)),
+  inference(forward_subsumption_resolution,[],[f76,f4])).
+fof(f121,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | ~v1_funct_1(X0) | v1_funct_1(X1) | ~v1_relat_1(X0)) )),
+  inference(resolution,[],[f12,f9])).
+fof(f140,plain,(
+  ~v1_funct_1(esk2_0) | v1_funct_1(esk1_0) | ~v1_relat_1(esk2_0)),
+  inference(resolution,[],[f121,f4])).
+fof(f152,plain,(
+  v1_funct_1(esk1_0) | ~v1_relat_1(esk2_0)),
+  inference(forward_subsumption_resolution,[],[f140,f3])).
+fof(f154,plain,(
+  ~v1_relat_1(esk2_0)),
+  inference(forward_subsumption_resolution,[],[f152,f77])).
+fof(f155,plain,(
+  $false),
+  inference(forward_subsumption_resolution,[],[f154,f2])).
+% SZS output end Proof for l87_fomodel0__gen_001
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.155 s
+% Peak memory usage: 144 MB
+% Instructions burned: 893 (million)
+% ------------------------------
+% ------------------------------

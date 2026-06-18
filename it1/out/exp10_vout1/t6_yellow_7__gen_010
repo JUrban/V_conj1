@@ -1,0 +1,225 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t6_yellow_7__gen_010
+% SZS output start Proof for t6_yellow_7__gen_010
+fof(f1,negated_conjecture,(
+  l1_orders_2(esk4_0)),
+  file('t6_yellow_7__gen_010',i_0_18)).
+fof(f3,negated_conjecture,(
+  ~v4_orders_2(esk4_0) | ~v4_orders_2(k7_lattice3(esk4_0))),
+  file('t6_yellow_7__gen_010',i_0_17)).
+fof(f4,axiom,(
+  ( ! [X0] : (l1_orders_2(k7_lattice3(X0)) | ~l1_orders_2(X0)) )),
+  file('t6_yellow_7__gen_010',i_0_10)).
+fof(f12,axiom,(
+  ( ! [X0] : (r1_orders_2(X0,esk2_1(X0),esk3_1(X0)) | v4_orders_2(X0) | ~l1_orders_2(X0)) )),
+  file('t6_yellow_7__gen_010',i_0_2)).
+fof(f15,axiom,(
+  ( ! [X0] : (~r1_orders_2(X0,esk1_1(X0),esk3_1(X0)) | ~l1_orders_2(X0) | v4_orders_2(X0)) )),
+  file('t6_yellow_7__gen_010',i_0_1)).
+fof(f19,axiom,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X0,k8_lattice3(X0,X1),X2) | ~r1_orders_2(X0,X3,X1) | ~r1_orders_2(X0,X2,X1) | ~l1_orders_2(X0)) )),
+  file('t6_yellow_7__gen_010',t6_yellow_7__gen_001)).
+fof(f20,plain,(
+  ( ! [X2,X3,X0,X1] : (t6_yellow_7__gen_001 <=> (r1_orders_2(X0,k8_lattice3(X0,X1),X2) | ~r1_orders_2(X0,X3,X1) | ~r1_orders_2(X0,X2,X1) | ~l1_orders_2(X0))) )),
+  inference(claim_definition,[],[f19])).
+fof(f21,axiom,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X0,X1,X2) | ~r1_orders_2(X0,X3,X2) | ~r1_orders_2(X0,X3,X2) | ~l1_orders_2(X0)) )),
+  file('t6_yellow_7__gen_010',t6_yellow_7__gen_002)).
+fof(f22,plain,(
+  ( ! [X2,X3,X0,X1] : (t6_yellow_7__gen_002 <=> (r1_orders_2(X0,X1,X2) | ~r1_orders_2(X0,X3,X2) | ~r1_orders_2(X0,X3,X2) | ~l1_orders_2(X0))) )),
+  inference(claim_definition,[],[f21])).
+fof(f39,plain,(
+  ! [X3,X2,X1,X0] : (t6_yellow_7__gen_001 <=> (r1_orders_2(X0,k8_lattice3(X0,X1),X2) | ~r1_orders_2(X0,X3,X1) | ~r1_orders_2(X0,X2,X1) | ~l1_orders_2(X0)))),
+  inference(closure,[],[f20])).
+fof(f40,plain,(
+  ! [X3,X2,X1,X0] : (t6_yellow_7__gen_002 <=> (r1_orders_2(X0,X1,X2) | ~r1_orders_2(X0,X3,X2) | ~r1_orders_2(X0,X3,X2) | ~l1_orders_2(X0)))),
+  inference(closure,[],[f22])).
+fof(f49,plain,(
+  ! [X3,X2,X1,X0] : ((t6_yellow_7__gen_001 | (~r1_orders_2(X0,k8_lattice3(X0,X1),X2) & r1_orders_2(X0,X3,X1) & r1_orders_2(X0,X2,X1) & l1_orders_2(X0))) & ((r1_orders_2(X0,k8_lattice3(X0,X1),X2) | ~r1_orders_2(X0,X3,X1) | ~r1_orders_2(X0,X2,X1) | ~l1_orders_2(X0)) | ~t6_yellow_7__gen_001))),
+  inference(nnf_transformation,[],[f39])).
+fof(f50,plain,(
+  ! [X3,X2,X1,X0] : ((t6_yellow_7__gen_001 | (~r1_orders_2(X0,k8_lattice3(X0,X1),X2) & r1_orders_2(X0,X3,X1) & r1_orders_2(X0,X2,X1) & l1_orders_2(X0))) & (r1_orders_2(X0,k8_lattice3(X0,X1),X2) | ~r1_orders_2(X0,X3,X1) | ~r1_orders_2(X0,X2,X1) | ~l1_orders_2(X0) | ~t6_yellow_7__gen_001))),
+  inference(flattening,[],[f49])).
+fof(f51,plain,(
+  ! [X0,X1,X2,X3] : ((t6_yellow_7__gen_001 | (~r1_orders_2(X3,k8_lattice3(X3,X2),X1) & r1_orders_2(X3,X0,X2) & r1_orders_2(X3,X1,X2) & l1_orders_2(X3))) & (r1_orders_2(X3,k8_lattice3(X3,X2),X1) | ~r1_orders_2(X3,X0,X2) | ~r1_orders_2(X3,X1,X2) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_001))),
+  inference(rectify,[],[f50])).
+fof(f52,plain,(
+  ! [X3,X2,X1,X0] : ((t6_yellow_7__gen_002 | (~r1_orders_2(X0,X1,X2) & r1_orders_2(X0,X3,X2) & r1_orders_2(X0,X3,X2) & l1_orders_2(X0))) & ((r1_orders_2(X0,X1,X2) | ~r1_orders_2(X0,X3,X2) | ~r1_orders_2(X0,X3,X2) | ~l1_orders_2(X0)) | ~t6_yellow_7__gen_002))),
+  inference(nnf_transformation,[],[f40])).
+fof(f53,plain,(
+  ! [X3,X2,X1,X0] : ((t6_yellow_7__gen_002 | (~r1_orders_2(X0,X1,X2) & r1_orders_2(X0,X3,X2) & r1_orders_2(X0,X3,X2) & l1_orders_2(X0))) & (r1_orders_2(X0,X1,X2) | ~r1_orders_2(X0,X3,X2) | ~r1_orders_2(X0,X3,X2) | ~l1_orders_2(X0) | ~t6_yellow_7__gen_002))),
+  inference(flattening,[],[f52])).
+fof(f54,plain,(
+  ! [X0,X1,X2,X3] : ((t6_yellow_7__gen_002 | (~r1_orders_2(X3,X2,X1) & r1_orders_2(X3,X0,X1) & r1_orders_2(X3,X0,X1) & l1_orders_2(X3))) & (r1_orders_2(X3,X2,X1) | ~r1_orders_2(X3,X0,X1) | ~r1_orders_2(X3,X0,X1) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_002))),
+  inference(rectify,[],[f53])).
+fof(f79,plain,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X3,k8_lattice3(X3,X2),X1) | ~r1_orders_2(X3,X0,X2) | ~r1_orders_2(X3,X1,X2) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_001) )),
+  inference(cnf_transformation,[],[f51])).
+fof(f82,plain,(
+  ( ! [X2,X3,X0] : (t6_yellow_7__gen_001 | r1_orders_2(X3,X0,X2)) )),
+  inference(cnf_transformation,[],[f51])).
+fof(f83,plain,(
+  ( ! [X2,X3,X1] : (t6_yellow_7__gen_001 | ~r1_orders_2(X3,k8_lattice3(X3,X2),X1)) )),
+  inference(cnf_transformation,[],[f51])).
+fof(f84,plain,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X3,X2,X1) | ~r1_orders_2(X3,X0,X1) | ~r1_orders_2(X3,X0,X1) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_002) )),
+  inference(cnf_transformation,[],[f54])).
+fof(f87,plain,(
+  ( ! [X3,X0,X1] : (t6_yellow_7__gen_002 | r1_orders_2(X3,X0,X1)) )),
+  inference(cnf_transformation,[],[f54])).
+fof(f88,plain,(
+  ( ! [X2,X3,X1] : (t6_yellow_7__gen_002 | ~r1_orders_2(X3,X2,X1)) )),
+  inference(cnf_transformation,[],[f54])).
+fof(f137,plain,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X3,X2,X1) | ~r1_orders_2(X3,X0,X1) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_002) )),
+  inference(duplicate_literal_removal,[],[f84])).
+fof(f138,plain,(
+  ( ! [X2,X3,X1] : (r1_orders_2(X3,k8_lattice3(X3,X2),X1) | ~r1_orders_2(X3,X1,X2) | ~l1_orders_2(X3) | ~t6_yellow_7__gen_001) )),
+  inference(condensation,[],[f79])).
+fof(f178,definition,(
+  spl0_10 <=> ! [X2,X0,X1] : r1_orders_2(X2,X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f179,plain,(
+  ( ! [X2,X0,X1] : (r1_orders_2(X2,X1,X0)) ) | ~spl0_10),
+  inference(avatar_component_clause,[],[f178])).
+fof(f244,definition,(
+  spl0_19 <=> t6_yellow_7__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_19])],[avatar_definition])).
+fof(f246,plain,(
+  ~t6_yellow_7__gen_002 | spl0_19),
+  inference(avatar_component_clause,[],[f244])).
+fof(f248,definition,(
+  spl0_20 <=> ! [X0,X3,X2,X1] : (r1_orders_2(X3,X2,X1) | ~l1_orders_2(X3) | ~r1_orders_2(X3,X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f249,plain,(
+  ( ! [X2,X3,X0,X1] : (r1_orders_2(X3,X2,X1) | ~l1_orders_2(X3) | ~r1_orders_2(X3,X0,X1)) ) | ~spl0_20),
+  inference(avatar_component_clause,[],[f248])).
+fof(f250,plain,(
+  ~spl0_19 | spl0_20),
+  inference(avatar_split_clause,[],[f137,f248,f244])).
+fof(f256,definition,(
+  spl0_21 <=> t6_yellow_7__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f260,definition,(
+  spl0_22 <=> ! [X2,X1,X3] : (r1_orders_2(X3,k8_lattice3(X3,X2),X1) | ~l1_orders_2(X3) | ~r1_orders_2(X3,X1,X2))),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f261,plain,(
+  ( ! [X2,X3,X1] : (r1_orders_2(X3,k8_lattice3(X3,X2),X1) | ~l1_orders_2(X3) | ~r1_orders_2(X3,X1,X2)) ) | ~spl0_22),
+  inference(avatar_component_clause,[],[f260])).
+fof(f262,plain,(
+  ~spl0_21 | spl0_22),
+  inference(avatar_split_clause,[],[f138,f260,f256])).
+fof(f265,plain,(
+  spl0_10 | spl0_21),
+  inference(avatar_split_clause,[],[f82,f256,f178])).
+fof(f267,definition,(
+  spl0_23 <=> ! [X2,X1,X3] : ~r1_orders_2(X3,k8_lattice3(X3,X2),X1)),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f268,plain,(
+  ( ! [X2,X3,X1] : (~r1_orders_2(X3,k8_lattice3(X3,X2),X1)) ) | ~spl0_23),
+  inference(avatar_component_clause,[],[f267])).
+fof(f269,plain,(
+  spl0_23 | spl0_21),
+  inference(avatar_split_clause,[],[f83,f256,f267])).
+fof(f271,definition,(
+  spl0_24 <=> v4_orders_2(k7_lattice3(esk4_0))),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f273,plain,(
+  ~v4_orders_2(k7_lattice3(esk4_0)) | spl0_24),
+  inference(avatar_component_clause,[],[f271])).
+fof(f275,definition,(
+  spl0_25 <=> v4_orders_2(esk4_0)),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f277,plain,(
+  ~v4_orders_2(esk4_0) | spl0_25),
+  inference(avatar_component_clause,[],[f275])).
+fof(f278,plain,(
+  ~spl0_24 | ~spl0_25),
+  inference(avatar_split_clause,[],[f3,f275,f271])).
+fof(f302,plain,(
+  $false | spl0_19),
+  inference(global_subsumption,[],[f246,f88,f87])).
+fof(f303,plain,(
+  spl0_19),
+  inference(avatar_contradiction_clause,[],[f302])).
+fof(f1106,plain,(
+  ( ! [X0,X1] : (~l1_orders_2(X0) | v4_orders_2(X0) | ~l1_orders_2(X0) | ~r1_orders_2(X0,X1,esk3_1(X0))) ) | ~spl0_20),
+  inference(resolution,[],[f15,f249])).
+fof(f1108,plain,(
+  ( ! [X0,X1] : (~r1_orders_2(X0,X1,esk3_1(X0)) | v4_orders_2(X0) | ~l1_orders_2(X0)) ) | ~spl0_20),
+  inference(duplicate_literal_removal,[],[f1106])).
+fof(f1269,plain,(
+  ( ! [X0,X1] : (v4_orders_2(X0) | ~l1_orders_2(X0) | ~l1_orders_2(X0) | ~r1_orders_2(X0,esk3_1(X0),X1)) ) | (~spl0_20 | ~spl0_22)),
+  inference(resolution,[],[f1108,f261])).
+fof(f1324,plain,(
+  ( ! [X0,X1] : (~r1_orders_2(X0,esk3_1(X0),X1) | ~l1_orders_2(X0) | v4_orders_2(X0)) ) | (~spl0_20 | ~spl0_22)),
+  inference(duplicate_literal_removal,[],[f1269])).
+fof(f2072,plain,(
+  ( ! [X2,X0,X1] : (~l1_orders_2(X0) | v4_orders_2(X0) | ~l1_orders_2(X0) | ~r1_orders_2(X0,X1,X2)) ) | (~spl0_20 | ~spl0_22)),
+  inference(resolution,[],[f1324,f249])).
+fof(f2075,plain,(
+  ( ! [X2,X0,X1] : (~r1_orders_2(X0,X1,X2) | v4_orders_2(X0) | ~l1_orders_2(X0)) ) | (~spl0_20 | ~spl0_22)),
+  inference(duplicate_literal_removal,[],[f2072])).
+fof(f2185,plain,(
+  ( ! [X0] : (v4_orders_2(X0) | ~l1_orders_2(X0) | v4_orders_2(X0) | ~l1_orders_2(X0)) ) | (~spl0_20 | ~spl0_22)),
+  inference(resolution,[],[f12,f2075])).
+fof(f2190,plain,(
+  ( ! [X0] : (v4_orders_2(X0) | ~l1_orders_2(X0)) ) | (~spl0_20 | ~spl0_22)),
+  inference(duplicate_literal_removal,[],[f2185])).
+fof(f2196,plain,(
+  ~l1_orders_2(esk4_0) | (~spl0_20 | ~spl0_22 | spl0_25)),
+  inference(resolution,[],[f2190,f277])).
+fof(f2197,plain,(
+  $false | (~spl0_20 | ~spl0_22 | spl0_25)),
+  inference(forward_subsumption_resolution,[],[f2196,f1])).
+fof(f2198,plain,(
+  ~spl0_20 | ~spl0_22 | spl0_25),
+  inference(avatar_contradiction_clause,[],[f2197])).
+fof(f2236,plain,(
+  $false | (~spl0_10 | ~spl0_23)),
+  inference(forward_subsumption_resolution,[],[f268,f179])).
+fof(f2237,plain,(
+  ~spl0_10 | ~spl0_23),
+  inference(avatar_contradiction_clause,[],[f2236])).
+fof(f2261,plain,(
+  ~l1_orders_2(k7_lattice3(esk4_0)) | (~spl0_20 | ~spl0_22 | spl0_24)),
+  inference(resolution,[],[f2190,f273])).
+fof(f2264,plain,(
+  ~l1_orders_2(esk4_0) | (~spl0_20 | ~spl0_22 | spl0_24)),
+  inference(resolution,[],[f4,f2261])).
+fof(f2265,plain,(
+  $false | (~spl0_20 | ~spl0_22 | spl0_24)),
+  inference(forward_subsumption_resolution,[],[f2264,f1])).
+fof(f2266,plain,(
+  ~spl0_20 | ~spl0_22 | spl0_24),
+  inference(avatar_contradiction_clause,[],[f2265])).
+cnf(s86, plain, ~spl0_19 | spl0_20, inference(sat_conversion,[],[f250])).
+cnf(s96, plain, ~spl0_21 | spl0_22, inference(sat_conversion,[],[f262])).
+cnf(s102, plain, spl0_10 | spl0_21, inference(sat_conversion,[],[f265])).
+cnf(s104, plain, spl0_21 | spl0_23, inference(sat_conversion,[],[f269])).
+cnf(s120, plain, ~spl0_24 | ~spl0_25, inference(sat_conversion,[],[f278])).
+cnf(s136, plain, spl0_19, inference(sat_conversion,[],[f303])).
+cnf(s655, plain, ~spl0_20 | ~spl0_22 | spl0_25, inference(sat_conversion,[],[f2198])).
+cnf(s659, plain, ~spl0_10 | ~spl0_23, inference(sat_conversion,[],[f2237])).
+cnf(s701, plain, ~spl0_20 | ~spl0_22 | spl0_24, inference(sat_conversion,[],[f2266])).
+cnf(s702, plain, spl0_20, inference(rat,[],[s86,s136])).
+cnf(s705, plain, ~spl0_22, inference(rat,[],[s120,s655,s701,s702])).
+cnf(s706, plain, ~spl0_21, inference(rat,[],[s96,s705])).
+cnf(s707, plain, spl0_23, inference(rat,[],[s104,s706])).
+cnf(s708, plain, spl0_10, inference(rat,[],[s102,s706])).
+cnf(s710, plain, $false, inference(rat,[],[s659,s707,s708])).
+fof(f2267,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s710])).
+% SZS output end Proof for t6_yellow_7__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.229 s
+% Peak memory usage: 149 MB
+% Instructions burned: 1557 (million)
+% ------------------------------
+% ------------------------------

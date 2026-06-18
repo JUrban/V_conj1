@@ -1,0 +1,87 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t15_taxonom2__gen_007
+% SZS output start Proof for t15_taxonom2__gen_007
+fof(f4,negated_conjecture,(
+  r1_tarski(esk27_0,esk25_0)),
+  file('t15_taxonom2__gen_007',i_0_106)).
+fof(f5,negated_conjecture,(
+  r2_hidden(esk26_0,esk27_0)),
+  file('t15_taxonom2__gen_007',i_0_107)).
+fof(f18,negated_conjecture,(
+  ~r2_hidden(k1_xboole_0,esk25_0)),
+  file('t15_taxonom2__gen_007',i_0_111)).
+fof(f66,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r1_tarski(X2,X1) | ~r2_hidden(X0,X2)) )),
+  file('t15_taxonom2__gen_007',i_0_13)).
+fof(f147,axiom,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0)) )),
+  file('t15_taxonom2__gen_007',t15_taxonom2__gen_003)).
+fof(f148,plain,(
+  ( ! [X0] : (t15_taxonom2__gen_003 <=> (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0))) )),
+  inference(claim_definition,[],[f147])).
+fof(f159,plain,(
+  ! [X0] : (t15_taxonom2__gen_003 <=> (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0)))),
+  inference(closure,[],[f148])).
+fof(f168,plain,(
+  ! [X0] : ((t15_taxonom2__gen_003 | (k1_xboole_0 != X0 & r2_hidden(X0,esk27_0))) & ((k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0)) | ~t15_taxonom2__gen_003))),
+  inference(nnf_transformation,[],[f159])).
+fof(f169,plain,(
+  ! [X0] : ((t15_taxonom2__gen_003 | (k1_xboole_0 != X0 & r2_hidden(X0,esk27_0))) & (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0) | ~t15_taxonom2__gen_003))),
+  inference(flattening,[],[f168])).
+fof(f186,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0) | ~t15_taxonom2__gen_003) )),
+  inference(cnf_transformation,[],[f169])).
+fof(f188,plain,(
+  ( ! [X0] : (t15_taxonom2__gen_003 | k1_xboole_0 != X0) )),
+  inference(cnf_transformation,[],[f169])).
+fof(f216,plain,(
+  t15_taxonom2__gen_003),
+  inference(equality_resolution,[],[f188])).
+fof(f283,definition,(
+  spl0_15 <=> ! [X0] : (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0))),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f284,plain,(
+  ( ! [X0] : (~r2_hidden(X0,esk27_0) | k1_xboole_0 = X0) ) | ~spl0_15),
+  inference(avatar_component_clause,[],[f283])).
+fof(f288,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~r2_hidden(X0,esk27_0)) )),
+  inference(global_subsumption,[],[f216,f186])).
+fof(f315,plain,(
+  spl0_15),
+  inference(avatar_split_clause,[],[f288,f283])).
+fof(f723,plain,(
+  k1_xboole_0 = esk26_0 | ~spl0_15),
+  inference(resolution,[],[f5,f284])).
+fof(f727,plain,(
+  r2_hidden(k1_xboole_0,esk27_0) | ~spl0_15),
+  inference(backward_demodulation,[],[f5,f723])).
+fof(f2004,plain,(
+  ( ! [X0] : (~r2_hidden(k1_xboole_0,X0) | ~r1_tarski(X0,esk25_0)) )),
+  inference(resolution,[],[f66,f18])).
+fof(f2012,plain,(
+  ~r1_tarski(esk27_0,esk25_0) | ~spl0_15),
+  inference(resolution,[],[f2004,f727])).
+fof(f2022,plain,(
+  $false | ~spl0_15),
+  inference(forward_subsumption_resolution,[],[f2012,f4])).
+fof(f2023,plain,(
+  ~spl0_15),
+  inference(avatar_contradiction_clause,[],[f2022])).
+cnf(s165, plain, spl0_15, inference(sat_conversion,[],[f315])).
+cnf(s1149, plain, ~spl0_15, inference(sat_conversion,[],[f2023])).
+cnf(s1151, plain, $false, inference(rat,[],[s165,s1149])).
+fof(f2024,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1151])).
+% SZS output end Proof for t15_taxonom2__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.288 s
+% Peak memory usage: 150 MB
+% Instructions burned: 1351 (million)
+% ------------------------------
+% ------------------------------

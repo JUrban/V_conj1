@@ -1,0 +1,158 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t33_matroid0__gen_014
+% SZS output start Proof for t33_matroid0__gen_014
+fof(f10,negated_conjecture,(
+  k4_matroid0(esk9_0,k6_matroid0(esk9_0,esk10_0)) != k4_matroid0(esk9_0,esk10_0)),
+  file('t33_matroid0__gen_014',i_0_73)).
+fof(f19,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t33_matroid0__gen_014',i_0_17)).
+fof(f20,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f19])).
+fof(f93,axiom,(
+  ( ! [X2,X0,X1] : (X0 = k2_xboole_0(X1,X2) | ~r2_hidden(X0,X2)) )),
+  file('t33_matroid0__gen_014',t33_matroid0__gen_001)).
+fof(f94,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X1,X2) = X0 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f93])).
+fof(f95,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_001 <=> (X0 = k2_xboole_0(X1,X2) | ~r2_hidden(X0,X2))) )),
+  inference(claim_definition,[],[f94])).
+fof(f98,axiom,(
+  ( ! [X2,X0,X1] : (X0 = k2_xboole_0(X1,X2) | r2_hidden(X0,X2) | ~r2_hidden(X0,X1)) )),
+  file('t33_matroid0__gen_014',t33_matroid0__gen_003)).
+fof(f99,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X1,X2) = X0 | r2_hidden(X0,X2) | ~r2_hidden(X0,X1)) )),
+  inference(reorient_equations,[],[f98])).
+fof(f100,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_003 <=> (X0 = k2_xboole_0(X1,X2) | r2_hidden(X0,X2) | ~r2_hidden(X0,X1))) )),
+  inference(claim_definition,[],[f99])).
+fof(f124,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_001 <=> (k2_xboole_0(X0,X1) = X2 | ~r2_hidden(X2,X1))) )),
+  inference(rectify,[],[f95])).
+fof(f125,plain,(
+  ! [X2,X1,X0] : (t33_matroid0__gen_001 <=> (k2_xboole_0(X0,X1) = X2 | ~r2_hidden(X2,X1)))),
+  inference(closure,[],[f124])).
+fof(f127,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_003 <=> (k2_xboole_0(X0,X1) = X2 | r2_hidden(X2,X1) | ~r2_hidden(X2,X0))) )),
+  inference(rectify,[],[f100])).
+fof(f128,plain,(
+  ! [X2,X1,X0] : (t33_matroid0__gen_003 <=> (k2_xboole_0(X0,X1) = X2 | r2_hidden(X2,X1) | ~r2_hidden(X2,X0)))),
+  inference(closure,[],[f127])).
+fof(f141,plain,(
+  ! [X2,X1,X0] : ((t33_matroid0__gen_001 | (k2_xboole_0(X0,X1) != X2 & r2_hidden(X2,X1))) & ((k2_xboole_0(X0,X1) = X2 | ~r2_hidden(X2,X1)) | ~t33_matroid0__gen_001))),
+  inference(nnf_transformation,[],[f125])).
+fof(f142,plain,(
+  ! [X2,X1,X0] : ((t33_matroid0__gen_001 | (k2_xboole_0(X0,X1) != X2 & r2_hidden(X2,X1))) & (k2_xboole_0(X0,X1) = X2 | ~r2_hidden(X2,X1) | ~t33_matroid0__gen_001))),
+  inference(flattening,[],[f141])).
+fof(f143,plain,(
+  ! [X0,X1,X2] : ((t33_matroid0__gen_001 | (k2_xboole_0(X2,X1) != X0 & r2_hidden(X0,X1))) & (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X1) | ~t33_matroid0__gen_001))),
+  inference(rectify,[],[f142])).
+fof(f147,plain,(
+  ! [X2,X1,X0] : ((t33_matroid0__gen_003 | (k2_xboole_0(X0,X1) != X2 & ~r2_hidden(X2,X1) & r2_hidden(X2,X0))) & ((k2_xboole_0(X0,X1) = X2 | r2_hidden(X2,X1) | ~r2_hidden(X2,X0)) | ~t33_matroid0__gen_003))),
+  inference(nnf_transformation,[],[f128])).
+fof(f148,plain,(
+  ! [X2,X1,X0] : ((t33_matroid0__gen_003 | (k2_xboole_0(X0,X1) != X2 & ~r2_hidden(X2,X1) & r2_hidden(X2,X0))) & (k2_xboole_0(X0,X1) = X2 | r2_hidden(X2,X1) | ~r2_hidden(X2,X0) | ~t33_matroid0__gen_003))),
+  inference(flattening,[],[f147])).
+fof(f149,plain,(
+  ! [X0,X1,X2] : ((t33_matroid0__gen_003 | (k2_xboole_0(X2,X1) != X0 & ~r2_hidden(X0,X1) & r2_hidden(X0,X2))) & (k2_xboole_0(X2,X1) = X0 | r2_hidden(X0,X1) | ~r2_hidden(X0,X2) | ~t33_matroid0__gen_003))),
+  inference(rectify,[],[f148])).
+fof(f182,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X1) | ~t33_matroid0__gen_001) )),
+  inference(cnf_transformation,[],[f143])).
+fof(f184,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_001 | k2_xboole_0(X2,X1) != X0) )),
+  inference(cnf_transformation,[],[f143])).
+fof(f188,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | r2_hidden(X0,X1) | ~r2_hidden(X0,X2) | ~t33_matroid0__gen_003) )),
+  inference(cnf_transformation,[],[f149])).
+fof(f191,plain,(
+  ( ! [X2,X0,X1] : (t33_matroid0__gen_003 | k2_xboole_0(X2,X1) != X0) )),
+  inference(cnf_transformation,[],[f149])).
+fof(f252,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f20])).
+fof(f253,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f252])).
+fof(f258,plain,(
+  t33_matroid0__gen_001),
+  inference(equality_resolution,[],[f184])).
+fof(f259,plain,(
+  t33_matroid0__gen_003),
+  inference(equality_resolution,[],[f191])).
+fof(f467,definition,(
+  spl0_45 <=> t33_matroid0__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_45])],[avatar_definition])).
+fof(f471,definition,(
+  spl0_46 <=> ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X2) | r2_hidden(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_46])],[avatar_definition])).
+fof(f472,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X2) | r2_hidden(X0,X1)) ) | ~spl0_46),
+  inference(avatar_component_clause,[],[f471])).
+fof(f473,plain,(
+  ~spl0_45 | spl0_46),
+  inference(avatar_split_clause,[],[f188,f471,f467])).
+fof(f479,plain,(
+  spl0_45),
+  inference(avatar_split_clause,[],[f259,f467])).
+fof(f494,definition,(
+  spl0_51 <=> t33_matroid0__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_51])],[avatar_definition])).
+fof(f498,definition,(
+  spl0_52 <=> ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_52])],[avatar_definition])).
+fof(f499,plain,(
+  ( ! [X2,X0,X1] : (k2_xboole_0(X2,X1) = X0 | ~r2_hidden(X0,X1)) ) | ~spl0_52),
+  inference(avatar_component_clause,[],[f498])).
+fof(f500,plain,(
+  ~spl0_51 | spl0_52),
+  inference(avatar_split_clause,[],[f182,f498,f494])).
+fof(f502,plain,(
+  spl0_51),
+  inference(avatar_split_clause,[],[f258,f494])).
+fof(f505,plain,(
+  ( ! [X2,X3,X0] : (X0 = X3 | ~r2_hidden(X3,X2) | ~r2_hidden(X0,X2)) ) | ~spl0_52),
+  inference(superposition,[],[f499,f499])).
+fof(f511,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | ~r2_hidden(X3,X2) | ~r2_hidden(X0,X1) | r2_hidden(X0,X2)) ) | (~spl0_46 | ~spl0_52)),
+  inference(superposition,[],[f499,f472])).
+fof(f512,plain,(
+  ( ! [X2,X3,X0,X1] : (~r2_hidden(X3,X2) | X0 = X3 | ~r2_hidden(X0,X1)) ) | (~spl0_46 | ~spl0_52)),
+  inference(forward_subsumption_resolution,[],[f511,f505])).
+fof(f654,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X2) | X0 = X1) ) | (~spl0_46 | ~spl0_52)),
+  inference(resolution,[],[f512,f253])).
+fof(f664,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | (~spl0_46 | ~spl0_52)),
+  inference(resolution,[],[f654,f253])).
+fof(f672,plain,(
+  $false | (~spl0_46 | ~spl0_52)),
+  inference(backward_subsumption_resolution,[],[f10,f664])).
+fof(f678,plain,(
+  ~spl0_46 | ~spl0_52),
+  inference(avatar_contradiction_clause,[],[f672])).
+cnf(s114, plain, ~spl0_45 | spl0_46, inference(sat_conversion,[],[f473])).
+cnf(s120, plain, spl0_45, inference(sat_conversion,[],[f479])).
+cnf(s128, plain, ~spl0_51 | spl0_52, inference(sat_conversion,[],[f500])).
+cnf(s132, plain, spl0_51, inference(sat_conversion,[],[f502])).
+cnf(s325, plain, ~spl0_46 | ~spl0_52, inference(sat_conversion,[],[f678])).
+cnf(s327, plain, spl0_52, inference(rat,[],[s128,s132])).
+cnf(s328, plain, ~spl0_46, inference(rat,[],[s325,s327])).
+cnf(s329, plain, $false, inference(rat,[],[s114,s328,s120])).
+fof(f680,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s329])).
+% SZS output end Proof for t33_matroid0__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.181 s
+% Peak memory usage: 147 MB
+% Instructions burned: 974 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,100 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t83_zf_lang__gen_014
+% SZS output start Proof for t83_zf_lang__gen_014
+fof(f14,negated_conjecture,(
+  k2_xboole_0(k2_xboole_0(k29_zf_lang(esk7_0),k29_zf_lang(esk8_0)),k1_tarski(k7_zf_lang(esk7_0,esk8_0))) != k29_zf_lang(k7_zf_lang(esk7_0,esk8_0))),
+  file('t83_zf_lang__gen_014',i_0_51)).
+fof(f15,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t83_zf_lang__gen_014',i_0_4)).
+fof(f16,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f15])).
+fof(f26,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X1 != k2_xboole_0(X2,X3) | ~r2_hidden(X0,X3)) )),
+  file('t83_zf_lang__gen_014',i_0_9)).
+fof(f27,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k2_xboole_0(X2,X3) != X1 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f26])).
+fof(f77,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | ~r2_hidden(X0,k2_xboole_0(X1,X2))) )),
+  file('t83_zf_lang__gen_014',t83_zf_lang__gen_001)).
+fof(f78,plain,(
+  ( ! [X2,X0,X1] : (t83_zf_lang__gen_001 <=> (X0 = X1 | ~r2_hidden(X0,k2_xboole_0(X1,X2)))) )),
+  inference(claim_definition,[],[f77])).
+fof(f109,plain,(
+  ! [X2,X1,X0] : (t83_zf_lang__gen_001 <=> (X0 = X1 | ~r2_hidden(X0,k2_xboole_0(X1,X2))))),
+  inference(closure,[],[f78])).
+fof(f125,plain,(
+  ! [X2,X1,X0] : ((t83_zf_lang__gen_001 | (X0 != X1 & r2_hidden(X0,k2_xboole_0(X1,X2)))) & ((X0 = X1 | ~r2_hidden(X0,k2_xboole_0(X1,X2))) | ~t83_zf_lang__gen_001))),
+  inference(nnf_transformation,[],[f109])).
+fof(f126,plain,(
+  ! [X2,X1,X0] : ((t83_zf_lang__gen_001 | (X0 != X1 & r2_hidden(X0,k2_xboole_0(X1,X2)))) & (X0 = X1 | ~r2_hidden(X0,k2_xboole_0(X1,X2)) | ~t83_zf_lang__gen_001))),
+  inference(flattening,[],[f125])).
+fof(f127,plain,(
+  ! [X0,X1,X2] : ((t83_zf_lang__gen_001 | (X1 != X2 & r2_hidden(X2,k2_xboole_0(X1,X0)))) & (X1 = X2 | ~r2_hidden(X2,k2_xboole_0(X1,X0)) | ~t83_zf_lang__gen_001))),
+  inference(rectify,[],[f126])).
+fof(f161,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k2_xboole_0(X1,X0)) | ~t83_zf_lang__gen_001) )),
+  inference(cnf_transformation,[],[f127])).
+fof(f163,plain,(
+  ( ! [X2,X1] : (t83_zf_lang__gen_001 | X1 != X2) )),
+  inference(cnf_transformation,[],[f127])).
+fof(f215,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f16])).
+fof(f216,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f215])).
+fof(f218,plain,(
+  ( ! [X2,X3,X0] : (r2_hidden(X0,k2_xboole_0(X2,X3)) | ~r2_hidden(X0,X3)) )),
+  inference(equality_resolution,[],[f27])).
+fof(f231,plain,(
+  t83_zf_lang__gen_001),
+  inference(equality_resolution,[],[f163])).
+fof(f453,definition,(
+  spl0_51 <=> t83_zf_lang__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_51])],[avatar_definition])).
+fof(f457,definition,(
+  spl0_52 <=> ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k2_xboole_0(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_52])],[avatar_definition])).
+fof(f458,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k2_xboole_0(X1,X0)) | X1 = X2) ) | ~spl0_52),
+  inference(avatar_component_clause,[],[f457])).
+fof(f459,plain,(
+  ~spl0_51 | spl0_52),
+  inference(avatar_split_clause,[],[f161,f457,f453])).
+fof(f461,plain,(
+  spl0_51),
+  inference(avatar_split_clause,[],[f231,f453])).
+fof(f1097,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | X0 = X2) ) | ~spl0_52),
+  inference(resolution,[],[f218,f458])).
+fof(f1112,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_52),
+  inference(resolution,[],[f1097,f216])).
+fof(f1158,plain,(
+  $false | ~spl0_52),
+  inference(forward_subsumption_resolution,[],[f14,f1112])).
+fof(f1159,plain,(
+  ~spl0_52),
+  inference(avatar_contradiction_clause,[],[f1158])).
+cnf(s104, plain, ~spl0_51 | spl0_52, inference(sat_conversion,[],[f459])).
+cnf(s108, plain, spl0_51, inference(sat_conversion,[],[f461])).
+cnf(s529, plain, ~spl0_52, inference(sat_conversion,[],[f1159])).
+cnf(s535, plain, $false, inference(rat,[],[s104,s529,s108])).
+fof(f1175,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s535])).
+% SZS output end Proof for t83_zf_lang__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.259 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1045 (million)
+% ------------------------------
+% ------------------------------

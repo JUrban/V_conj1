@@ -1,0 +1,105 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t36_idea_1__gen_007
+% SZS output start Proof for t36_idea_1__gen_007
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t36_idea_1__gen_007',i_0_99)).
+fof(f23,negated_conjecture,(
+  m1_subset_1(esk11_0,k5_numbers)),
+  file('t36_idea_1__gen_007',i_0_141)).
+fof(f34,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(esk6_2(X0,X1))) )),
+  file('t36_idea_1__gen_007',i_0_82)).
+fof(f49,negated_conjecture,(
+  ~v1_xboole_0(esk11_0)),
+  file('t36_idea_1__gen_007',i_0_142)).
+fof(f62,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v7_ordinal1(X0)) )),
+  file('t36_idea_1__gen_007',i_0_18)).
+fof(f170,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t36_idea_1__gen_007',t36_idea_1__gen_001)).
+fof(f171,plain,(
+  ( ! [X0] : (t36_idea_1__gen_001 <=> (v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f170])).
+fof(f187,plain,(
+  ! [X0] : (t36_idea_1__gen_001 <=> (v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f171])).
+fof(f195,plain,(
+  ! [X0] : ((t36_idea_1__gen_001 | (~v1_xboole_0(X0) & v7_ordinal1(X0) & m1_subset_1(X0,k5_numbers))) & ((v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t36_idea_1__gen_001))),
+  inference(nnf_transformation,[],[f187])).
+fof(f196,plain,(
+  ! [X0] : ((t36_idea_1__gen_001 | (~v1_xboole_0(X0) & v7_ordinal1(X0) & m1_subset_1(X0,k5_numbers))) & (v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers) | ~t36_idea_1__gen_001))),
+  inference(flattening,[],[f195])).
+fof(f212,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers) | ~t36_idea_1__gen_001) )),
+  inference(cnf_transformation,[],[f196])).
+fof(f215,plain,(
+  ( ! [X0] : (t36_idea_1__gen_001 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f196])).
+fof(f358,definition,(
+  spl0_24 <=> t36_idea_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f362,definition,(
+  spl0_25 <=> ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~v7_ordinal1(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f363,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~v7_ordinal1(X0)) ) | ~spl0_25),
+  inference(avatar_component_clause,[],[f362])).
+fof(f364,plain,(
+  ~spl0_24 | spl0_25),
+  inference(avatar_split_clause,[],[f212,f362,f358])).
+fof(f368,definition,(
+  spl0_26 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f369,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_26),
+  inference(avatar_component_clause,[],[f368])).
+fof(f370,plain,(
+  spl0_26 | spl0_24),
+  inference(avatar_split_clause,[],[f215,f358,f368])).
+fof(f378,plain,(
+  m1_subset_1(esk11_0,k4_ordinal1)),
+  inference(backward_demodulation,[],[f23,f1])).
+fof(f637,plain,(
+  $false | ~spl0_26),
+  inference(backward_subsumption_resolution,[],[f34,f369])).
+fof(f641,plain,(
+  ~spl0_26),
+  inference(avatar_contradiction_clause,[],[f637])).
+fof(f714,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0) | ~v7_ordinal1(X0)) ) | ~spl0_25),
+  inference(forward_demodulation,[],[f363,f1])).
+fof(f718,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0)) ) | ~spl0_25),
+  inference(forward_subsumption_resolution,[],[f714,f62])).
+fof(f908,plain,(
+  v1_xboole_0(esk11_0) | ~spl0_25),
+  inference(resolution,[],[f718,f378])).
+fof(f910,plain,(
+  $false | ~spl0_25),
+  inference(forward_subsumption_resolution,[],[f908,f49])).
+fof(f911,plain,(
+  ~spl0_25),
+  inference(avatar_contradiction_clause,[],[f910])).
+cnf(s50, plain, ~spl0_24 | spl0_25, inference(sat_conversion,[],[f364])).
+cnf(s56, plain, spl0_24 | spl0_26, inference(sat_conversion,[],[f370])).
+cnf(s274, plain, ~spl0_26, inference(sat_conversion,[],[f641])).
+cnf(s528, plain, ~spl0_25, inference(sat_conversion,[],[f911])).
+cnf(s534, plain, spl0_24, inference(rat,[],[s56,s274])).
+cnf(s535, plain, $false, inference(rat,[],[s50,s528,s534])).
+fof(f912,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s535])).
+% SZS output end Proof for t36_idea_1__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.196 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1011 (million)
+% ------------------------------
+% ------------------------------

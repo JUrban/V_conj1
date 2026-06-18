@@ -1,0 +1,108 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t18_ami_5__gen_004
+% SZS output start Proof for t18_ami_5__gen_004
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t18_ami_5__gen_004',i_0_42)).
+fof(f28,negated_conjecture,(
+  m1_subset_1(esk8_0,k5_numbers)),
+  file('t18_ami_5__gen_004',i_0_76)).
+fof(f75,axiom,(
+  ~v1_finset_1(k4_ordinal1)),
+  file('t18_ami_5__gen_004',i_0_39)).
+fof(f85,axiom,(
+  ( ! [X0] : (v7_ordinal1(X0) | ~m1_subset_1(X0,k4_ordinal1)) )),
+  file('t18_ami_5__gen_004',i_0_12)).
+fof(f86,axiom,(
+  ( ! [X0] : (v1_finset_1(X0) | ~m1_subset_1(X0,k4_ordinal1)) )),
+  file('t18_ami_5__gen_004',i_0_6)).
+fof(f144,axiom,(
+  ( ! [X0] : (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t18_ami_5__gen_004',t18_ami_5__gen_002)).
+fof(f145,plain,(
+  ( ! [X0] : (t18_ami_5__gen_002 <=> (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f144])).
+fof(f151,plain,(
+  ! [X0] : (t18_ami_5__gen_002 <=> (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f145])).
+fof(f156,plain,(
+  ! [X0] : ((t18_ami_5__gen_002 | (v7_ordinal1(X0) & m1_subset_1(X0,k5_numbers))) & ((~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t18_ami_5__gen_002))),
+  inference(nnf_transformation,[],[f151])).
+fof(f157,plain,(
+  ! [X0] : ((t18_ami_5__gen_002 | (v7_ordinal1(X0) & m1_subset_1(X0,k5_numbers))) & (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers) | ~t18_ami_5__gen_002))),
+  inference(flattening,[],[f156])).
+fof(f169,plain,(
+  ( ! [X0] : (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers) | ~t18_ami_5__gen_002) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f170,plain,(
+  ( ! [X0] : (t18_ami_5__gen_002 | m1_subset_1(X0,k5_numbers)) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f243,definition,(
+  spl0_15 <=> t18_ami_5__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f247,definition,(
+  spl0_16 <=> ! [X0] : (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f248,plain,(
+  ( ! [X0] : (~v7_ordinal1(X0) | ~m1_subset_1(X0,k5_numbers)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f247])).
+fof(f249,plain,(
+  ~spl0_15 | spl0_16),
+  inference(avatar_split_clause,[],[f169,f247,f243])).
+fof(f251,definition,(
+  spl0_17 <=> ! [X0] : m1_subset_1(X0,k5_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f252,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k5_numbers)) ) | ~spl0_17),
+  inference(avatar_component_clause,[],[f251])).
+fof(f253,plain,(
+  spl0_17 | spl0_15),
+  inference(avatar_split_clause,[],[f170,f243,f251])).
+fof(f287,plain,(
+  m1_subset_1(esk8_0,k4_ordinal1)),
+  inference(backward_demodulation,[],[f28,f1])).
+fof(f333,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | ~v7_ordinal1(X0)) ) | ~spl0_16),
+  inference(forward_demodulation,[],[f248,f1])).
+fof(f338,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1)) ) | ~spl0_16),
+  inference(forward_subsumption_resolution,[],[f333,f85])).
+fof(f343,plain,(
+  $false | ~spl0_16),
+  inference(backward_subsumption_resolution,[],[f287,f338])).
+fof(f347,plain,(
+  ~spl0_16),
+  inference(avatar_contradiction_clause,[],[f343])).
+fof(f348,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k4_ordinal1)) ) | ~spl0_17),
+  inference(forward_demodulation,[],[f252,f1])).
+fof(f359,plain,(
+  ( ! [X0] : (v1_finset_1(X0)) ) | ~spl0_17),
+  inference(backward_subsumption_resolution,[],[f86,f348])).
+fof(f366,plain,(
+  $false | ~spl0_17),
+  inference(backward_subsumption_resolution,[],[f75,f359])).
+fof(f368,plain,(
+  ~spl0_17),
+  inference(avatar_contradiction_clause,[],[f366])).
+cnf(s26, plain, ~spl0_15 | spl0_16, inference(sat_conversion,[],[f249])).
+cnf(s28, plain, spl0_15 | spl0_17, inference(sat_conversion,[],[f253])).
+cnf(s219, plain, ~spl0_16, inference(sat_conversion,[],[f347])).
+cnf(s237, plain, ~spl0_17, inference(sat_conversion,[],[f368])).
+cnf(s244, plain, spl0_15, inference(rat,[],[s28,s237])).
+cnf(s245, plain, $false, inference(rat,[],[s26,s219,s244])).
+fof(f374,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s245])).
+% SZS output end Proof for t18_ami_5__gen_004
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.170 s
+% Peak memory usage: 146 MB
+% Instructions burned: 864 (million)
+% ------------------------------
+% ------------------------------

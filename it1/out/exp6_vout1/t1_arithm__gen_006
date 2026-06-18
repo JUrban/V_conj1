@@ -1,0 +1,253 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t1_arithm__gen_006
+% SZS output start Proof for t1_arithm__gen_006
+fof(f2,axiom,(
+  k6_numbers = k1_xboole_0),
+  file('t1_arithm__gen_006',i_0_16)).
+fof(f3,negated_conjecture,(
+  v1_xcmplx_0(esk5_0)),
+  file('t1_arithm__gen_006',i_0_22)).
+fof(f5,axiom,(
+  m1_subset_1(k1_xboole_0,k4_ordinal1)),
+  file('t1_arithm__gen_006',i_0_18)).
+fof(f8,negated_conjecture,(
+  k2_xcmplx_0(esk5_0,k6_numbers) != esk5_0),
+  file('t1_arithm__gen_006',i_0_21)).
+fof(f9,plain,(
+  esk5_0 != k2_xcmplx_0(esk5_0,k6_numbers)),
+  inference(reorient_equations,[],[f8])).
+fof(f10,axiom,(
+  ( ! [X0] : (v1_xcmplx_0(X0) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t1_arithm__gen_006',i_0_1)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = X0 | X1 != k6_numbers | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) )),
+  file('t1_arithm__gen_006',i_0_11)).
+fof(f13,plain,(
+  ( ! [X0,X1] : (k5_arytm_0(X0,X1) = X0 | k6_numbers != X1 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers)) )),
+  inference(reorient_equations,[],[f12])).
+fof(f17,axiom,(
+  ( ! [X2,X0,X1] : (m1_subset_1(esk1_3(X0,X1,X2),k1_numbers) | X2 != k2_xcmplx_0(X0,X1) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t1_arithm__gen_006',i_0_9)).
+fof(f18,plain,(
+  ( ! [X2,X0,X1] : (m1_subset_1(esk1_3(X0,X1,X2),k1_numbers) | k2_xcmplx_0(X0,X1) != X2 | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(reorient_equations,[],[f17])).
+fof(f37,axiom,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1)) )),
+  file('t1_arithm__gen_006',t1_arithm__gen_002)).
+fof(f38,plain,(
+  ( ! [X0] : (t1_arithm__gen_002 <=> (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1))) )),
+  inference(claim_definition,[],[f37])).
+fof(f45,axiom,(
+  ( ! [X2,X3,X0,X1] : (k2_xcmplx_0(X0,X1) = X0 | k5_arytm_0(X2,X3) != X1 | k6_numbers != X2 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  file('t1_arithm__gen_006',t1_arithm__gen_006)).
+fof(f46,plain,(
+  ( ! [X2,X3,X0,X1] : (t1_arithm__gen_006 <=> (k2_xcmplx_0(X0,X1) = X0 | k5_arytm_0(X2,X3) != X1 | k6_numbers != X2 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0))) )),
+  inference(claim_definition,[],[f45])).
+fof(f48,plain,(
+  ! [X0] : (t1_arithm__gen_002 <=> (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1)))),
+  inference(closure,[],[f38])).
+fof(f52,plain,(
+  ! [X3,X2,X1,X0] : (t1_arithm__gen_006 <=> (k2_xcmplx_0(X0,X1) = X0 | k5_arytm_0(X2,X3) != X1 | k6_numbers != X2 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)))),
+  inference(closure,[],[f46])).
+fof(f55,plain,(
+  ! [X0] : ((t1_arithm__gen_002 | (~m1_subset_1(X0,k1_numbers) & m1_subset_1(X0,k4_ordinal1))) & ((m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1)) | ~t1_arithm__gen_002))),
+  inference(nnf_transformation,[],[f48])).
+fof(f56,plain,(
+  ! [X0] : ((t1_arithm__gen_002 | (~m1_subset_1(X0,k1_numbers) & m1_subset_1(X0,k4_ordinal1))) & (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1) | ~t1_arithm__gen_002))),
+  inference(flattening,[],[f55])).
+fof(f63,plain,(
+  ! [X3,X2,X1,X0] : ((t1_arithm__gen_006 | (k2_xcmplx_0(X0,X1) != X0 & k5_arytm_0(X2,X3) = X1 & k6_numbers = X2 & m1_subset_1(X3,k1_numbers) & m1_subset_1(X2,k1_numbers) & v1_xcmplx_0(X1) & v1_xcmplx_0(X0))) & ((k2_xcmplx_0(X0,X1) = X0 | k5_arytm_0(X2,X3) != X1 | k6_numbers != X2 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) | ~t1_arithm__gen_006))),
+  inference(nnf_transformation,[],[f52])).
+fof(f64,plain,(
+  ! [X3,X2,X1,X0] : ((t1_arithm__gen_006 | (k2_xcmplx_0(X0,X1) != X0 & k5_arytm_0(X2,X3) = X1 & k6_numbers = X2 & m1_subset_1(X3,k1_numbers) & m1_subset_1(X2,k1_numbers) & v1_xcmplx_0(X1) & v1_xcmplx_0(X0))) & (k2_xcmplx_0(X0,X1) = X0 | k5_arytm_0(X2,X3) != X1 | k6_numbers != X2 | ~m1_subset_1(X3,k1_numbers) | ~m1_subset_1(X2,k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0) | ~t1_arithm__gen_006))),
+  inference(flattening,[],[f63])).
+fof(f65,plain,(
+  ! [X0,X1,X2,X3] : ((t1_arithm__gen_006 | (k2_xcmplx_0(X3,X2) != X3 & k5_arytm_0(X1,X0) = X2 & k6_numbers = X1 & m1_subset_1(X0,k1_numbers) & m1_subset_1(X1,k1_numbers) & v1_xcmplx_0(X2) & v1_xcmplx_0(X3))) & (k2_xcmplx_0(X3,X2) = X3 | k5_arytm_0(X1,X0) != X2 | k6_numbers != X1 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X3) | ~t1_arithm__gen_006))),
+  inference(rectify,[],[f64])).
+fof(f69,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1) | ~t1_arithm__gen_002) )),
+  inference(cnf_transformation,[],[f56])).
+fof(f71,plain,(
+  ( ! [X0] : (t1_arithm__gen_002 | ~m1_subset_1(X0,k1_numbers)) )),
+  inference(cnf_transformation,[],[f56])).
+fof(f84,plain,(
+  ( ! [X2,X3,X0,X1] : (k2_xcmplx_0(X3,X2) = X3 | k5_arytm_0(X1,X0) != X2 | k6_numbers != X1 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers) | ~v1_xcmplx_0(X2) | ~v1_xcmplx_0(X3) | ~t1_arithm__gen_006) )),
+  inference(cnf_transformation,[],[f65])).
+fof(f90,plain,(
+  ( ! [X2,X0,X1] : (t1_arithm__gen_006 | k5_arytm_0(X1,X0) = X2) )),
+  inference(cnf_transformation,[],[f65])).
+fof(f92,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(k6_numbers,k1_numbers)) )),
+  inference(equality_resolution,[],[f13])).
+fof(f94,plain,(
+  ( ! [X0,X1] : (m1_subset_1(esk1_3(X0,X1,k2_xcmplx_0(X0,X1)),k1_numbers) | ~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) )),
+  inference(equality_resolution,[],[f18])).
+fof(f104,plain,(
+  ( ! [X3,X0,X1] : (k2_xcmplx_0(X3,k5_arytm_0(X1,X0)) = X3 | k6_numbers != X1 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X1,k1_numbers) | ~v1_xcmplx_0(k5_arytm_0(X1,X0)) | ~v1_xcmplx_0(X3) | ~t1_arithm__gen_006) )),
+  inference(equality_resolution,[],[f84])).
+fof(f105,plain,(
+  ( ! [X3,X0] : (k2_xcmplx_0(X3,k5_arytm_0(k6_numbers,X0)) = X3 | ~m1_subset_1(X0,k1_numbers) | ~m1_subset_1(k6_numbers,k1_numbers) | ~v1_xcmplx_0(k5_arytm_0(k6_numbers,X0)) | ~v1_xcmplx_0(X3) | ~t1_arithm__gen_006) )),
+  inference(equality_resolution,[],[f104])).
+fof(f108,definition,(
+  spl0_1 <=> t1_arithm__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f112,definition,(
+  spl0_2 <=> m1_subset_1(k6_numbers,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f113,plain,(
+  m1_subset_1(k6_numbers,k1_numbers) | ~spl0_2),
+  inference(avatar_component_clause,[],[f112])).
+fof(f114,plain,(
+  ~m1_subset_1(k6_numbers,k1_numbers) | spl0_2),
+  inference(avatar_component_clause,[],[f112])).
+fof(f116,definition,(
+  spl0_3 <=> ! [X0,X3] : (k2_xcmplx_0(X3,k5_arytm_0(k6_numbers,X0)) = X3 | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(k5_arytm_0(k6_numbers,X0)) | ~m1_subset_1(X0,k1_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f117,plain,(
+  ( ! [X3,X0] : (k2_xcmplx_0(X3,k5_arytm_0(k6_numbers,X0)) = X3 | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(k5_arytm_0(k6_numbers,X0)) | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f116])).
+fof(f118,plain,(
+  ~spl0_1 | ~spl0_2 | spl0_3),
+  inference(avatar_split_clause,[],[f105,f116,f112,f108])).
+fof(f134,definition,(
+  spl0_7 <=> ! [X2,X0,X1] : k5_arytm_0(X1,X0) = X2),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f135,plain,(
+  ( ! [X2,X0,X1] : (k5_arytm_0(X1,X0) = X2) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f134])).
+fof(f136,plain,(
+  spl0_7 | spl0_1),
+  inference(avatar_split_clause,[],[f90,f108,f134])).
+fof(f160,definition,(
+  spl0_13 <=> ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f161,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k6_numbers) = X0 | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_13),
+  inference(avatar_component_clause,[],[f160])).
+fof(f178,definition,(
+  spl0_16 <=> t1_arithm__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f182,definition,(
+  spl0_17 <=> ! [X0] : (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1))),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f183,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers) | ~m1_subset_1(X0,k4_ordinal1)) ) | ~spl0_17),
+  inference(avatar_component_clause,[],[f182])).
+fof(f184,plain,(
+  ~spl0_16 | spl0_17),
+  inference(avatar_split_clause,[],[f69,f182,f178])).
+fof(f190,definition,(
+  spl0_19 <=> ! [X0] : ~m1_subset_1(X0,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_19])],[avatar_definition])).
+fof(f191,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_numbers)) ) | ~spl0_19),
+  inference(avatar_component_clause,[],[f190])).
+fof(f192,plain,(
+  spl0_19 | spl0_16),
+  inference(avatar_split_clause,[],[f71,f178,f190])).
+fof(f204,plain,(
+  ~spl0_2 | spl0_13),
+  inference(avatar_split_clause,[],[f92,f160,f112])).
+fof(f205,plain,(
+  esk5_0 != k2_xcmplx_0(esk5_0,k1_xboole_0)),
+  inference(backward_demodulation,[],[f9,f2])).
+fof(f209,plain,(
+  ~m1_subset_1(k1_xboole_0,k1_numbers) | spl0_2),
+  inference(forward_demodulation,[],[f114,f2])).
+fof(f243,plain,(
+  m1_subset_1(k1_xboole_0,k1_numbers) | ~spl0_2),
+  inference(forward_demodulation,[],[f113,f2])).
+fof(f249,plain,(
+  ( ! [X0,X1] : (~v1_xcmplx_0(X1) | ~v1_xcmplx_0(X0)) ) | ~spl0_19),
+  inference(backward_subsumption_resolution,[],[f94,f191])).
+fof(f254,plain,(
+  ( ! [X0] : (~v1_xcmplx_0(X0)) ) | ~spl0_19),
+  inference(condensation,[],[f249])).
+fof(f260,plain,(
+  $false | ~spl0_19),
+  inference(backward_subsumption_resolution,[],[f3,f254])).
+fof(f262,plain,(
+  ~spl0_19),
+  inference(avatar_contradiction_clause,[],[f260])).
+fof(f264,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_7),
+  inference(superposition,[],[f135,f135])).
+fof(f265,plain,(
+  $false | ~spl0_7),
+  inference(backward_subsumption_resolution,[],[f205,f264])).
+fof(f267,plain,(
+  ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f265])).
+fof(f269,plain,(
+  ( ! [X0] : (k5_arytm_0(X0,k1_xboole_0) = X0 | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_13),
+  inference(forward_demodulation,[],[f161,f2])).
+fof(f275,plain,(
+  ~m1_subset_1(k1_xboole_0,k4_ordinal1) | (spl0_2 | ~spl0_17)),
+  inference(resolution,[],[f209,f183])).
+fof(f276,plain,(
+  $false | (spl0_2 | ~spl0_17)),
+  inference(forward_subsumption_resolution,[],[f275,f5])).
+fof(f277,plain,(
+  spl0_2 | ~spl0_17),
+  inference(avatar_contradiction_clause,[],[f276])).
+fof(f281,plain,(
+  ( ! [X3,X0] : (k2_xcmplx_0(X3,k5_arytm_0(k1_xboole_0,X0)) = X3 | ~v1_xcmplx_0(X3) | ~v1_xcmplx_0(k5_arytm_0(k6_numbers,X0)) | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_3),
+  inference(forward_demodulation,[],[f117,f2])).
+fof(f285,plain,(
+  ( ! [X3,X0] : (k2_xcmplx_0(X3,k5_arytm_0(k1_xboole_0,X0)) = X3 | ~v1_xcmplx_0(k5_arytm_0(k1_xboole_0,X0)) | ~v1_xcmplx_0(X3) | ~m1_subset_1(X0,k1_numbers)) ) | ~spl0_3),
+  inference(forward_demodulation,[],[f281,f2])).
+fof(f291,plain,(
+  ( ! [X0] : (k2_xcmplx_0(X0,k1_xboole_0) = X0 | ~v1_xcmplx_0(k1_xboole_0) | ~v1_xcmplx_0(X0) | ~m1_subset_1(k1_xboole_0,k1_numbers) | ~m1_subset_1(k1_xboole_0,k1_numbers)) ) | (~spl0_3 | ~spl0_13)),
+  inference(superposition,[],[f285,f269])).
+fof(f296,plain,(
+  ( ! [X0] : (k2_xcmplx_0(X0,k1_xboole_0) = X0 | ~v1_xcmplx_0(k1_xboole_0) | ~v1_xcmplx_0(X0) | ~m1_subset_1(k1_xboole_0,k1_numbers)) ) | (~spl0_3 | ~spl0_13)),
+  inference(duplicate_literal_removal,[],[f291])).
+fof(f299,plain,(
+  ( ! [X0] : (k2_xcmplx_0(X0,k1_xboole_0) = X0 | ~v1_xcmplx_0(X0) | ~m1_subset_1(k1_xboole_0,k1_numbers)) ) | (~spl0_3 | ~spl0_13)),
+  inference(forward_subsumption_resolution,[],[f296,f10])).
+fof(f300,plain,(
+  ( ! [X0] : (k2_xcmplx_0(X0,k1_xboole_0) = X0 | ~v1_xcmplx_0(X0)) ) | (~spl0_2 | ~spl0_3 | ~spl0_13)),
+  inference(forward_subsumption_resolution,[],[f299,f243])).
+fof(f305,plain,(
+  esk5_0 != esk5_0 | ~v1_xcmplx_0(esk5_0) | (~spl0_2 | ~spl0_3 | ~spl0_13)),
+  inference(superposition,[],[f205,f300])).
+fof(f306,plain,(
+  ~v1_xcmplx_0(esk5_0) | (~spl0_2 | ~spl0_3 | ~spl0_13)),
+  inference(trivial_inequality_removal,[],[f305])).
+fof(f307,plain,(
+  $false | (~spl0_2 | ~spl0_3 | ~spl0_13)),
+  inference(forward_subsumption_resolution,[],[f306,f3])).
+fof(f308,plain,(
+  ~spl0_2 | ~spl0_3 | ~spl0_13),
+  inference(avatar_contradiction_clause,[],[f307])).
+cnf(s2, plain, ~spl0_1 | ~spl0_2 | spl0_3, inference(sat_conversion,[],[f118])).
+cnf(s14, plain, spl0_1 | spl0_7, inference(sat_conversion,[],[f136])).
+cnf(s42, plain, ~spl0_16 | spl0_17, inference(sat_conversion,[],[f184])).
+cnf(s46, plain, spl0_16 | spl0_19, inference(sat_conversion,[],[f192])).
+cnf(s66, plain, ~spl0_2 | spl0_13, inference(sat_conversion,[],[f204])).
+cnf(s119, plain, ~spl0_19, inference(sat_conversion,[],[f262])).
+cnf(s130, plain, ~spl0_7, inference(sat_conversion,[],[f267])).
+cnf(s140, plain, spl0_2 | ~spl0_17, inference(sat_conversion,[],[f277])).
+cnf(s156, plain, ~spl0_2 | ~spl0_3 | ~spl0_13, inference(sat_conversion,[],[f308])).
+cnf(s158, plain, spl0_16, inference(rat,[],[s46,s119])).
+cnf(s159, plain, spl0_17, inference(rat,[],[s42,s158])).
+cnf(s160, plain, spl0_2, inference(rat,[],[s140,s159])).
+cnf(s161, plain, spl0_13, inference(rat,[],[s66,s160])).
+cnf(s163, plain, ~spl0_3, inference(rat,[],[s156,s160,s161])).
+cnf(s165, plain, spl0_1, inference(rat,[],[s14,s130])).
+cnf(s166, plain, $false, inference(rat,[],[s2,s163,s160,s165])).
+fof(f309,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s166])).
+% SZS output end Proof for t1_arithm__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.148 s
+% Peak memory usage: 146 MB
+% Instructions burned: 910 (million)
+% ------------------------------
+% ------------------------------

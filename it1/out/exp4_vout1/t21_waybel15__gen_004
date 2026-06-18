@@ -1,0 +1,113 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t21_waybel15__gen_004
+% SZS output start Proof for t21_waybel15__gen_004
+fof(f8,negated_conjecture,(
+  k7_subset_1(u1_struct_0(k7_lattice3(esk6_0)),k4_waybel_6(k7_lattice3(esk6_0)),k6_domain_1(u1_struct_0(esk6_0),k3_yellow_0(esk6_0))) != k1_waybel15(esk6_0)),
+  file('t21_waybel15__gen_004',i_0_63)).
+fof(f36,axiom,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1 | ~r1_tarski(X0,X1)) )),
+  file('t21_waybel15__gen_004',i_0_12)).
+fof(f98,axiom,(
+  ( ! [X2,X0,X1] : (esk1_2(X0,X1) = X2 | r1_tarski(X0,X1) | r1_tarski(X0,X1)) )),
+  file('t21_waybel15__gen_004',t21_waybel15__gen_003)).
+fof(f99,plain,(
+  ( ! [X2,X0,X1] : (t21_waybel15__gen_003 <=> (esk1_2(X0,X1) = X2 | r1_tarski(X0,X1) | r1_tarski(X0,X1))) )),
+  inference(claim_definition,[],[f98])).
+fof(f104,plain,(
+  ! [X2,X1,X0] : (t21_waybel15__gen_003 <=> (esk1_2(X0,X1) = X2 | r1_tarski(X0,X1) | r1_tarski(X0,X1)))),
+  inference(closure,[],[f99])).
+fof(f112,plain,(
+  ! [X2,X1,X0] : ((t21_waybel15__gen_003 | (esk1_2(X0,X1) != X2 & ~r1_tarski(X0,X1) & ~r1_tarski(X0,X1))) & ((esk1_2(X0,X1) = X2 | r1_tarski(X0,X1) | r1_tarski(X0,X1)) | ~t21_waybel15__gen_003))),
+  inference(nnf_transformation,[],[f104])).
+fof(f113,plain,(
+  ! [X2,X1,X0] : ((t21_waybel15__gen_003 | (esk1_2(X0,X1) != X2 & ~r1_tarski(X0,X1) & ~r1_tarski(X0,X1))) & (esk1_2(X0,X1) = X2 | r1_tarski(X0,X1) | r1_tarski(X0,X1) | ~t21_waybel15__gen_003))),
+  inference(flattening,[],[f112])).
+fof(f114,plain,(
+  ! [X0,X1,X2] : ((t21_waybel15__gen_003 | (esk1_2(X2,X1) != X0 & ~r1_tarski(X2,X1) & ~r1_tarski(X2,X1))) & (esk1_2(X2,X1) = X0 | r1_tarski(X2,X1) | r1_tarski(X2,X1) | ~t21_waybel15__gen_003))),
+  inference(rectify,[],[f113])).
+fof(f125,plain,(
+  ( ! [X2,X0,X1] : (esk1_2(X2,X1) = X0 | r1_tarski(X2,X1) | r1_tarski(X2,X1) | ~t21_waybel15__gen_003) )),
+  inference(cnf_transformation,[],[f114])).
+fof(f128,plain,(
+  ( ! [X2,X0,X1] : (t21_waybel15__gen_003 | esk1_2(X2,X1) != X0) )),
+  inference(cnf_transformation,[],[f114])).
+fof(f146,plain,(
+  t21_waybel15__gen_003),
+  inference(equality_resolution,[],[f128])).
+fof(f147,plain,(
+  ( ! [X2,X0,X1] : (esk1_2(X2,X1) = X0 | r1_tarski(X2,X1) | ~t21_waybel15__gen_003) )),
+  inference(duplicate_literal_removal,[],[f125])).
+fof(f170,definition,(
+  spl0_6 <=> t21_waybel15__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f174,definition,(
+  spl0_7 <=> ! [X2,X0,X1] : (esk1_2(X2,X1) = X0 | r1_tarski(X2,X1))),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f175,plain,(
+  ( ! [X2,X0,X1] : (esk1_2(X2,X1) = X0 | r1_tarski(X2,X1)) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f174])).
+fof(f176,plain,(
+  ~spl0_6 | spl0_7),
+  inference(avatar_split_clause,[],[f147,f174,f170])).
+fof(f182,plain,(
+  spl0_6),
+  inference(avatar_split_clause,[],[f146,f170])).
+fof(f274,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | r1_tarski(X1,X2) | r1_tarski(X1,X2)) ) | ~spl0_7),
+  inference(superposition,[],[f175,f175])).
+fof(f276,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | r1_tarski(X1,X2)) ) | ~spl0_7),
+  inference(duplicate_literal_removal,[],[f274])).
+fof(f278,definition,(
+  spl0_23 <=> ! [X2,X1] : r1_tarski(X1,X2)),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f279,plain,(
+  ( ! [X2,X1] : (r1_tarski(X1,X2)) ) | ~spl0_23),
+  inference(avatar_component_clause,[],[f278])).
+fof(f281,definition,(
+  spl0_24 <=> ! [X0,X3] : X0 = X3),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f282,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f281])).
+fof(f283,plain,(
+  spl0_23 | spl0_24 | ~spl0_7),
+  inference(avatar_split_clause,[],[f276,f174,f281,f278])).
+fof(f286,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1) ) | ~spl0_23),
+  inference(backward_subsumption_resolution,[],[f36,f279])).
+fof(f307,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_23),
+  inference(forward_subsumption_resolution,[],[f286,f279])).
+fof(f311,plain,(
+  spl0_24 | ~spl0_23),
+  inference(avatar_split_clause,[],[f307,f278,f281])).
+fof(f324,plain,(
+  $false | ~spl0_24),
+  inference(forward_subsumption_resolution,[],[f8,f282])).
+fof(f325,plain,(
+  ~spl0_24),
+  inference(avatar_contradiction_clause,[],[f324])).
+cnf(s10, plain, ~spl0_6 | spl0_7, inference(sat_conversion,[],[f176])).
+cnf(s16, plain, spl0_6, inference(sat_conversion,[],[f182])).
+cnf(s137, plain, ~spl0_7 | spl0_23 | spl0_24, inference(sat_conversion,[],[f283])).
+cnf(s155, plain, ~spl0_23 | spl0_24, inference(sat_conversion,[],[f311])).
+cnf(s172, plain, ~spl0_24, inference(sat_conversion,[],[f325])).
+cnf(s179, plain, ~spl0_23, inference(rat,[],[s155,s172])).
+cnf(s180, plain, ~spl0_7, inference(rat,[],[s137,s172,s179])).
+cnf(s181, plain, $false, inference(rat,[],[s10,s180,s16])).
+fof(f326,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s181])).
+% SZS output end Proof for t21_waybel15__gen_004
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.175 s
+% Peak memory usage: 146 MB
+% Instructions burned: 920 (million)
+% ------------------------------
+% ------------------------------

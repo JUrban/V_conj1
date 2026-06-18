@@ -1,0 +1,102 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t14_jordan4__gen_012
+% SZS output start Proof for t14_jordan4__gen_012
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t14_jordan4__gen_012',i_0_40)).
+fof(f6,axiom,(
+  v1_xboole_0(esk1_0)),
+  file('t14_jordan4__gen_012',i_0_37)).
+fof(f14,axiom,(
+  m1_subset_1(np__1,k5_numbers)),
+  file('t14_jordan4__gen_012',i_0_60)).
+fof(f38,axiom,(
+  ~v1_xboole_0(np__1)),
+  file('t14_jordan4__gen_012',i_0_58)).
+fof(f114,axiom,(
+  ( ! [X0] : (v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t14_jordan4__gen_012',t14_jordan4__gen_007)).
+fof(f115,plain,(
+  ( ! [X0] : (t14_jordan4__gen_007 <=> (v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f114])).
+fof(f133,plain,(
+  ! [X0] : (t14_jordan4__gen_007 <=> (v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f115])).
+fof(f156,plain,(
+  ! [X0] : ((t14_jordan4__gen_007 | (~v1_xboole_0(X0) & ~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & ((v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) | ~t14_jordan4__gen_007))),
+  inference(nnf_transformation,[],[f133])).
+fof(f157,plain,(
+  ! [X0] : ((t14_jordan4__gen_007 | (~v1_xboole_0(X0) & ~v1_xboole_0(X0) & m1_subset_1(X0,k5_numbers))) & (v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t14_jordan4__gen_007))),
+  inference(flattening,[],[f156])).
+fof(f194,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t14_jordan4__gen_007) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f197,plain,(
+  ( ! [X0] : (t14_jordan4__gen_007 | ~v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f216,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers) | ~t14_jordan4__gen_007) )),
+  inference(duplicate_literal_removal,[],[f194])).
+fof(f294,definition,(
+  spl0_18 <=> t14_jordan4__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f298,definition,(
+  spl0_19 <=> ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers))),
+  introduced(definition,[new_symbols(naming,[spl0_19])],[avatar_definition])).
+fof(f299,plain,(
+  ( ! [X0] : (v1_xboole_0(X0) | ~m1_subset_1(X0,k5_numbers)) ) | ~spl0_19),
+  inference(avatar_component_clause,[],[f298])).
+fof(f300,plain,(
+  ~spl0_18 | spl0_19),
+  inference(avatar_split_clause,[],[f216,f298,f294])).
+fof(f306,definition,(
+  spl0_21 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f307,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_21),
+  inference(avatar_component_clause,[],[f306])).
+fof(f309,plain,(
+  spl0_21 | spl0_18),
+  inference(avatar_split_clause,[],[f197,f294,f306])).
+fof(f405,plain,(
+  m1_subset_1(np__1,k4_ordinal1)),
+  inference(backward_demodulation,[],[f14,f1])).
+fof(f465,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v1_xboole_0(X0)) ) | ~spl0_19),
+  inference(forward_demodulation,[],[f299,f1])).
+fof(f839,plain,(
+  $false | ~spl0_21),
+  inference(backward_subsumption_resolution,[],[f6,f307])).
+fof(f848,plain,(
+  ~spl0_21),
+  inference(avatar_contradiction_clause,[],[f839])).
+fof(f1657,plain,(
+  v1_xboole_0(np__1) | ~spl0_19),
+  inference(resolution,[],[f405,f465])).
+fof(f1660,plain,(
+  $false | ~spl0_19),
+  inference(forward_subsumption_resolution,[],[f1657,f38])).
+fof(f1661,plain,(
+  ~spl0_19),
+  inference(avatar_contradiction_clause,[],[f1660])).
+cnf(s38, plain, ~spl0_18 | spl0_19, inference(sat_conversion,[],[f300])).
+cnf(s44, plain, spl0_18 | spl0_21, inference(sat_conversion,[],[f309])).
+cnf(s398, plain, ~spl0_21, inference(sat_conversion,[],[f848])).
+cnf(s744, plain, ~spl0_19, inference(sat_conversion,[],[f1661])).
+cnf(s767, plain, spl0_18, inference(rat,[],[s44,s398])).
+cnf(s768, plain, $false, inference(rat,[],[s38,s744,s767])).
+fof(f1664,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s768])).
+% SZS output end Proof for t14_jordan4__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.188 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1122 (million)
+% ------------------------------
+% ------------------------------

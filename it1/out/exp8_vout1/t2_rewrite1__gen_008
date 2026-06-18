@@ -1,0 +1,131 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t2_rewrite1__gen_008
+% SZS output start Proof for t2_rewrite1__gen_008
+fof(f2,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t2_rewrite1__gen_008',i_0_57)).
+fof(f13,axiom,(
+  v1_xboole_0(esk2_0)),
+  file('t2_rewrite1__gen_008',i_0_49)).
+fof(f29,axiom,(
+  m1_subset_1(np__1,k5_numbers)),
+  file('t2_rewrite1__gen_008',i_0_66)).
+fof(f35,negated_conjecture,(
+  esk6_0 != k1_xboole_0),
+  file('t2_rewrite1__gen_008',i_0_97)).
+fof(f36,plain,(
+  k1_xboole_0 != esk6_0),
+  inference(reorient_equations,[],[f35])).
+fof(f157,axiom,(
+  ( ! [X2,X0,X1] : (k2_xcmplx_0(X0,X1) = X2 | ~v1_xboole_0(X1) | ~m1_subset_1(X0,k5_numbers)) )),
+  file('t2_rewrite1__gen_008',t2_rewrite1__gen_006)).
+fof(f158,plain,(
+  ( ! [X2,X0,X1] : (t2_rewrite1__gen_006 <=> (k2_xcmplx_0(X0,X1) = X2 | ~v1_xboole_0(X1) | ~m1_subset_1(X0,k5_numbers))) )),
+  inference(claim_definition,[],[f157])).
+fof(f169,plain,(
+  ! [X2,X1,X0] : (t2_rewrite1__gen_006 <=> (k2_xcmplx_0(X0,X1) = X2 | ~v1_xboole_0(X1) | ~m1_subset_1(X0,k5_numbers)))),
+  inference(closure,[],[f158])).
+fof(f184,plain,(
+  ! [X2,X1,X0] : ((t2_rewrite1__gen_006 | (k2_xcmplx_0(X0,X1) != X2 & v1_xboole_0(X1) & m1_subset_1(X0,k5_numbers))) & ((k2_xcmplx_0(X0,X1) = X2 | ~v1_xboole_0(X1) | ~m1_subset_1(X0,k5_numbers)) | ~t2_rewrite1__gen_006))),
+  inference(nnf_transformation,[],[f169])).
+fof(f185,plain,(
+  ! [X2,X1,X0] : ((t2_rewrite1__gen_006 | (k2_xcmplx_0(X0,X1) != X2 & v1_xboole_0(X1) & m1_subset_1(X0,k5_numbers))) & (k2_xcmplx_0(X0,X1) = X2 | ~v1_xboole_0(X1) | ~m1_subset_1(X0,k5_numbers) | ~t2_rewrite1__gen_006))),
+  inference(flattening,[],[f184])).
+fof(f186,plain,(
+  ! [X0,X1,X2] : ((t2_rewrite1__gen_006 | (k2_xcmplx_0(X2,X1) != X0 & v1_xboole_0(X1) & m1_subset_1(X2,k5_numbers))) & (k2_xcmplx_0(X2,X1) = X0 | ~v1_xboole_0(X1) | ~m1_subset_1(X2,k5_numbers) | ~t2_rewrite1__gen_006))),
+  inference(rectify,[],[f185])).
+fof(f209,plain,(
+  ( ! [X2,X0,X1] : (k2_xcmplx_0(X2,X1) = X0 | ~v1_xboole_0(X1) | ~m1_subset_1(X2,k5_numbers) | ~t2_rewrite1__gen_006) )),
+  inference(cnf_transformation,[],[f186])).
+fof(f212,plain,(
+  ( ! [X2,X0,X1] : (t2_rewrite1__gen_006 | k2_xcmplx_0(X2,X1) != X0) )),
+  inference(cnf_transformation,[],[f186])).
+fof(f246,plain,(
+  t2_rewrite1__gen_006),
+  inference(equality_resolution,[],[f212])).
+fof(f286,definition,(
+  spl0_10 <=> t2_rewrite1__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f290,definition,(
+  spl0_11 <=> ! [X2,X0,X1] : (k2_xcmplx_0(X2,X1) = X0 | ~m1_subset_1(X2,k5_numbers) | ~v1_xboole_0(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f291,plain,(
+  ( ! [X2,X0,X1] : (k2_xcmplx_0(X2,X1) = X0 | ~m1_subset_1(X2,k5_numbers) | ~v1_xboole_0(X1)) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f290])).
+fof(f292,plain,(
+  ~spl0_10 | spl0_11),
+  inference(avatar_split_clause,[],[f209,f290,f286])).
+fof(f301,plain,(
+  spl0_10),
+  inference(avatar_split_clause,[],[f246,f286])).
+fof(f370,plain,(
+  k6_numbers != esk6_0),
+  inference(backward_demodulation,[],[f36,f2])).
+fof(f1627,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | ~m1_subset_1(X1,k5_numbers) | ~v1_xboole_0(X2) | ~m1_subset_1(X1,k5_numbers) | ~v1_xboole_0(X2)) ) | ~spl0_11),
+  inference(superposition,[],[f291,f291])).
+fof(f1633,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X3 | ~m1_subset_1(X1,k5_numbers) | ~v1_xboole_0(X2)) ) | ~spl0_11),
+  inference(duplicate_literal_removal,[],[f1627])).
+fof(f1640,definition,(
+  spl0_57 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_57])],[avatar_definition])).
+fof(f1641,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_57),
+  inference(avatar_component_clause,[],[f1640])).
+fof(f1643,definition,(
+  spl0_58 <=> ! [X1] : ~m1_subset_1(X1,k5_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_58])],[avatar_definition])).
+fof(f1644,plain,(
+  ( ! [X1] : (~m1_subset_1(X1,k5_numbers)) ) | ~spl0_58),
+  inference(avatar_component_clause,[],[f1643])).
+fof(f1646,definition,(
+  spl0_59 <=> ! [X0,X3] : X0 = X3),
+  introduced(definition,[new_symbols(naming,[spl0_59])],[avatar_definition])).
+fof(f1647,plain,(
+  ( ! [X3,X0] : (X0 = X3) ) | ~spl0_59),
+  inference(avatar_component_clause,[],[f1646])).
+fof(f1648,plain,(
+  spl0_57 | spl0_58 | spl0_59 | ~spl0_11),
+  inference(avatar_split_clause,[],[f1633,f290,f1646,f1643,f1640])).
+fof(f1672,plain,(
+  $false | ~spl0_58),
+  inference(backward_subsumption_resolution,[],[f29,f1644])).
+fof(f1676,plain,(
+  ~spl0_58),
+  inference(avatar_contradiction_clause,[],[f1672])).
+fof(f1686,plain,(
+  $false | ~spl0_57),
+  inference(backward_subsumption_resolution,[],[f13,f1641])).
+fof(f1689,plain,(
+  ~spl0_57),
+  inference(avatar_contradiction_clause,[],[f1686])).
+fof(f1704,plain,(
+  $false | ~spl0_59),
+  inference(backward_subsumption_resolution,[],[f370,f1647])).
+fof(f1801,plain,(
+  ~spl0_59),
+  inference(avatar_contradiction_clause,[],[f1704])).
+cnf(s16, plain, ~spl0_10 | spl0_11, inference(sat_conversion,[],[f292])).
+cnf(s22, plain, spl0_10, inference(sat_conversion,[],[f301])).
+cnf(s809, plain, ~spl0_11 | spl0_57 | spl0_58 | spl0_59, inference(sat_conversion,[],[f1648])).
+cnf(s826, plain, ~spl0_58, inference(sat_conversion,[],[f1676])).
+cnf(s831, plain, ~spl0_57, inference(sat_conversion,[],[f1689])).
+cnf(s847, plain, ~spl0_59, inference(sat_conversion,[],[f1801])).
+cnf(s917, plain, ~spl0_11, inference(rat,[],[s809,s847,s826,s831])).
+cnf(s930, plain, $false, inference(rat,[],[s16,s917,s22])).
+fof(f1822,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s930])).
+% SZS output end Proof for t2_rewrite1__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.207 s
+% Peak memory usage: 149 MB
+% Instructions burned: 1162 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,136 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t9_partit1__gen_007
+% SZS output start Proof for t9_partit1__gen_007
+fof(f5,axiom,(
+  ( ! [X0] : (k3_xboole_0(X0,X0) = X0) )),
+  file('t9_partit1__gen_007',i_0_37)).
+fof(f7,negated_conjecture,(
+  m1_subset_1(esk13_0,k1_zfmisc_1(esk10_0))),
+  file('t9_partit1__gen_007',i_0_58)).
+fof(f11,negated_conjecture,(
+  r1_partit1(esk10_0,esk11_0,esk12_0)),
+  file('t9_partit1__gen_007',i_0_57)).
+fof(f14,negated_conjecture,(
+  ~r1_xboole_0(esk12_0,esk13_0)),
+  file('t9_partit1__gen_007',i_0_55)).
+fof(f15,negated_conjecture,(
+  ~r1_partit1(esk10_0,esk11_0,k9_subset_1(esk10_0,esk12_0,esk13_0))),
+  file('t9_partit1__gen_007',i_0_54)).
+fof(f28,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk9_2(X0,X1),X1) | r1_xboole_0(X0,X1)) )),
+  file('t9_partit1__gen_007',i_0_47)).
+fof(f29,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk9_2(X0,X1),X0) | r1_xboole_0(X0,X1)) )),
+  file('t9_partit1__gen_007',i_0_48)).
+fof(f43,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X1 != k3_xboole_0(X2,X3) | ~r2_hidden(X0,X3) | ~r2_hidden(X0,X2)) )),
+  file('t9_partit1__gen_007',i_0_32)).
+fof(f44,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k3_xboole_0(X2,X3) != X1 | ~r2_hidden(X0,X3) | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f43])).
+fof(f49,axiom,(
+  ( ! [X2,X0,X1] : (k9_subset_1(X0,X1,X2) = k3_xboole_0(X1,X2) | ~m1_subset_1(X2,k1_zfmisc_1(X0))) )),
+  file('t9_partit1__gen_007',i_0_38)).
+fof(f87,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | ~r2_hidden(X0,k3_xboole_0(X1,X2))) )),
+  file('t9_partit1__gen_007',t9_partit1__gen_003)).
+fof(f88,plain,(
+  ( ! [X2,X0,X1] : (t9_partit1__gen_003 <=> (X0 = X1 | ~r2_hidden(X0,k3_xboole_0(X1,X2)))) )),
+  inference(claim_definition,[],[f87])).
+fof(f99,plain,(
+  ! [X2,X1,X0] : (t9_partit1__gen_003 <=> (X0 = X1 | ~r2_hidden(X0,k3_xboole_0(X1,X2))))),
+  inference(closure,[],[f88])).
+fof(f110,plain,(
+  ! [X2,X1,X0] : ((t9_partit1__gen_003 | (X0 != X1 & r2_hidden(X0,k3_xboole_0(X1,X2)))) & ((X0 = X1 | ~r2_hidden(X0,k3_xboole_0(X1,X2))) | ~t9_partit1__gen_003))),
+  inference(nnf_transformation,[],[f99])).
+fof(f111,plain,(
+  ! [X2,X1,X0] : ((t9_partit1__gen_003 | (X0 != X1 & r2_hidden(X0,k3_xboole_0(X1,X2)))) & (X0 = X1 | ~r2_hidden(X0,k3_xboole_0(X1,X2)) | ~t9_partit1__gen_003))),
+  inference(flattening,[],[f110])).
+fof(f112,plain,(
+  ! [X0,X1,X2] : ((t9_partit1__gen_003 | (X1 != X2 & r2_hidden(X2,k3_xboole_0(X1,X0)))) & (X1 = X2 | ~r2_hidden(X2,k3_xboole_0(X1,X0)) | ~t9_partit1__gen_003))),
+  inference(rectify,[],[f111])).
+fof(f131,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k3_xboole_0(X1,X0)) | ~t9_partit1__gen_003) )),
+  inference(cnf_transformation,[],[f112])).
+fof(f133,plain,(
+  ( ! [X2,X1] : (t9_partit1__gen_003 | X1 != X2) )),
+  inference(cnf_transformation,[],[f112])).
+fof(f153,plain,(
+  ( ! [X2,X3,X0] : (r2_hidden(X0,k3_xboole_0(X2,X3)) | ~r2_hidden(X0,X3) | ~r2_hidden(X0,X2)) )),
+  inference(equality_resolution,[],[f44])).
+fof(f158,plain,(
+  t9_partit1__gen_003),
+  inference(equality_resolution,[],[f133])).
+fof(f236,definition,(
+  spl0_20 <=> t9_partit1__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f240,definition,(
+  spl0_21 <=> ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k3_xboole_0(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f241,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k3_xboole_0(X1,X0)) | X1 = X2) ) | ~spl0_21),
+  inference(avatar_component_clause,[],[f240])).
+fof(f242,plain,(
+  ~spl0_20 | spl0_21),
+  inference(avatar_split_clause,[],[f131,f240,f236])).
+fof(f244,plain,(
+  spl0_20),
+  inference(avatar_split_clause,[],[f158,f236])).
+fof(f432,plain,(
+  ~r1_partit1(esk10_0,esk11_0,k3_xboole_0(esk12_0,esk13_0)) | ~m1_subset_1(esk13_0,k1_zfmisc_1(esk10_0))),
+  inference(superposition,[],[f15,f49])).
+fof(f433,plain,(
+  ~r1_partit1(esk10_0,esk11_0,k3_xboole_0(esk12_0,esk13_0))),
+  inference(forward_subsumption_resolution,[],[f432,f7])).
+fof(f536,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,X1) | ~r2_hidden(X0,X2) | X0 = X2) ) | ~spl0_21),
+  inference(resolution,[],[f153,f241])).
+fof(f543,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X0,X2) | X0 = X2) ) | ~spl0_21),
+  inference(condensation,[],[f536])).
+fof(f671,plain,(
+  ( ! [X0,X1] : (esk9_2(X0,X1) = X1 | r1_xboole_0(X0,X1)) ) | ~spl0_21),
+  inference(resolution,[],[f543,f28])).
+fof(f679,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | r1_xboole_0(X1,X0) | r1_xboole_0(X1,X0)) ) | ~spl0_21),
+  inference(superposition,[],[f29,f671])).
+fof(f690,plain,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | r1_xboole_0(X1,X0)) ) | ~spl0_21),
+  inference(duplicate_literal_removal,[],[f679])).
+fof(f726,plain,(
+  ( ! [X0,X1] : (r1_xboole_0(X0,X1) | X0 = X1) ) | ~spl0_21),
+  inference(resolution,[],[f690,f543])).
+fof(f794,plain,(
+  esk12_0 = esk13_0 | ~spl0_21),
+  inference(resolution,[],[f14,f726])).
+fof(f801,plain,(
+  ~r1_partit1(esk10_0,esk11_0,k3_xboole_0(esk12_0,esk12_0)) | ~spl0_21),
+  inference(backward_demodulation,[],[f433,f794])).
+fof(f826,plain,(
+  ~r1_partit1(esk10_0,esk11_0,esk12_0) | ~spl0_21),
+  inference(forward_demodulation,[],[f801,f5])).
+fof(f830,plain,(
+  $false | ~spl0_21),
+  inference(forward_subsumption_resolution,[],[f826,f11])).
+fof(f831,plain,(
+  ~spl0_21),
+  inference(avatar_contradiction_clause,[],[f830])).
+cnf(s30, plain, ~spl0_20 | spl0_21, inference(sat_conversion,[],[f242])).
+cnf(s34, plain, spl0_20, inference(sat_conversion,[],[f244])).
+cnf(s498, plain, ~spl0_21, inference(sat_conversion,[],[f831])).
+cnf(s505, plain, $false, inference(rat,[],[s30,s498,s34])).
+fof(f832,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s505])).
+% SZS output end Proof for t9_partit1__gen_007
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.170 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1028 (million)
+% ------------------------------
+% ------------------------------

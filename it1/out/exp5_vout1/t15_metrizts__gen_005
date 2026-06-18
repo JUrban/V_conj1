@@ -1,0 +1,141 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t15_metrizts__gen_005
+% SZS output start Proof for t15_metrizts__gen_005
+fof(f7,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk11_1(X0))) )),
+  file('t15_metrizts__gen_005',i_0_61)).
+fof(f31,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t15_metrizts__gen_005',i_0_16)).
+fof(f32,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f31])).
+fof(f38,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t15_metrizts__gen_005',i_0_23)).
+fof(f68,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X2 != k3_xboole_0(X3,X1) | ~r2_hidden(X0,X2)) )),
+  file('t15_metrizts__gen_005',i_0_43)).
+fof(f69,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k3_xboole_0(X3,X1) != X2 | ~r2_hidden(X0,X2)) )),
+  inference(reorient_equations,[],[f68])).
+fof(f139,axiom,(
+  ( ! [X0,X1] : (k3_xboole_0(k1_card_1(X0),X1) = X0 | ~v1_xboole_0(X1)) )),
+  file('t15_metrizts__gen_005',t15_metrizts__gen_002)).
+fof(f140,plain,(
+  ( ! [X0,X1] : (t15_metrizts__gen_002 <=> (k3_xboole_0(k1_card_1(X0),X1) = X0 | ~v1_xboole_0(X1))) )),
+  inference(claim_definition,[],[f139])).
+fof(f149,plain,(
+  ! [X1,X0] : (t15_metrizts__gen_002 <=> (k3_xboole_0(k1_card_1(X0),X1) = X0 | ~v1_xboole_0(X1)))),
+  inference(closure,[],[f140])).
+fof(f155,plain,(
+  ! [X1,X0] : ((t15_metrizts__gen_002 | (k3_xboole_0(k1_card_1(X0),X1) != X0 & v1_xboole_0(X1))) & ((k3_xboole_0(k1_card_1(X0),X1) = X0 | ~v1_xboole_0(X1)) | ~t15_metrizts__gen_002))),
+  inference(nnf_transformation,[],[f149])).
+fof(f156,plain,(
+  ! [X1,X0] : ((t15_metrizts__gen_002 | (k3_xboole_0(k1_card_1(X0),X1) != X0 & v1_xboole_0(X1))) & (k3_xboole_0(k1_card_1(X0),X1) = X0 | ~v1_xboole_0(X1) | ~t15_metrizts__gen_002))),
+  inference(flattening,[],[f155])).
+fof(f157,plain,(
+  ! [X0,X1] : ((t15_metrizts__gen_002 | (k3_xboole_0(k1_card_1(X1),X0) != X1 & v1_xboole_0(X0))) & (k3_xboole_0(k1_card_1(X1),X0) = X1 | ~v1_xboole_0(X0) | ~t15_metrizts__gen_002))),
+  inference(rectify,[],[f156])).
+fof(f167,plain,(
+  ( ! [X0,X1] : (k3_xboole_0(k1_card_1(X1),X0) = X1 | ~v1_xboole_0(X0) | ~t15_metrizts__gen_002) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f168,plain,(
+  ( ! [X0] : (t15_metrizts__gen_002 | v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f157])).
+fof(f180,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f32])).
+fof(f181,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f180])).
+fof(f184,plain,(
+  ( ! [X3,X0,X1] : (~r2_hidden(X0,k3_xboole_0(X3,X1)) | r2_hidden(X0,X1)) )),
+  inference(equality_resolution,[],[f69])).
+fof(f205,definition,(
+  spl0_3 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f206,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f205])).
+fof(f245,definition,(
+  spl0_13 <=> t15_metrizts__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f249,definition,(
+  spl0_14 <=> ! [X0,X1] : (k3_xboole_0(k1_card_1(X1),X0) = X1 | ~v1_xboole_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_14])],[avatar_definition])).
+fof(f250,plain,(
+  ( ! [X0,X1] : (k3_xboole_0(k1_card_1(X1),X0) = X1 | ~v1_xboole_0(X0)) ) | ~spl0_14),
+  inference(avatar_component_clause,[],[f249])).
+fof(f251,plain,(
+  ~spl0_13 | spl0_14),
+  inference(avatar_split_clause,[],[f167,f249,f245])).
+fof(f252,plain,(
+  spl0_3 | spl0_13),
+  inference(avatar_split_clause,[],[f168,f245,f205])).
+fof(f277,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f38,f206])).
+fof(f291,plain,(
+  $false | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f181,f277])).
+fof(f312,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f291])).
+fof(f401,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X1,X0) | r2_hidden(X1,X2) | ~v1_xboole_0(X2)) ) | ~spl0_14),
+  inference(superposition,[],[f184,f250])).
+fof(f402,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X2)) ) | ~spl0_14),
+  inference(forward_subsumption_resolution,[],[f401,f38])).
+fof(f404,definition,(
+  spl0_22 <=> ! [X2] : ~v1_xboole_0(X2)),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f405,plain,(
+  ( ! [X2] : (~v1_xboole_0(X2)) ) | ~spl0_22),
+  inference(avatar_component_clause,[],[f404])).
+fof(f407,definition,(
+  spl0_23 <=> ! [X0,X1] : ~r2_hidden(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f408,plain,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0)) ) | ~spl0_23),
+  inference(avatar_component_clause,[],[f407])).
+fof(f409,plain,(
+  spl0_22 | spl0_23 | ~spl0_14),
+  inference(avatar_split_clause,[],[f402,f249,f407,f404])).
+fof(f417,plain,(
+  $false | ~spl0_22),
+  inference(backward_subsumption_resolution,[],[f7,f405])).
+fof(f421,plain,(
+  ~spl0_22),
+  inference(avatar_contradiction_clause,[],[f417])).
+fof(f422,plain,(
+  $false | ~spl0_23),
+  inference(backward_subsumption_resolution,[],[f181,f408])).
+fof(f455,plain,(
+  ~spl0_23),
+  inference(avatar_contradiction_clause,[],[f422])).
+cnf(s20, plain, ~spl0_13 | spl0_14, inference(sat_conversion,[],[f251])).
+cnf(s22, plain, spl0_3 | spl0_13, inference(sat_conversion,[],[f252])).
+cnf(s150, plain, ~spl0_3, inference(sat_conversion,[],[f312])).
+cnf(s265, plain, ~spl0_14 | spl0_22 | spl0_23, inference(sat_conversion,[],[f409])).
+cnf(s268, plain, ~spl0_22, inference(sat_conversion,[],[f421])).
+cnf(s274, plain, ~spl0_23, inference(sat_conversion,[],[f455])).
+cnf(s334, plain, ~spl0_14, inference(rat,[],[s265,s274,s268])).
+cnf(s335, plain, spl0_13, inference(rat,[],[s22,s150])).
+cnf(s336, plain, $false, inference(rat,[],[s20,s334,s335])).
+fof(f536,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s336])).
+% SZS output end Proof for t15_metrizts__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.159 s
+% Peak memory usage: 147 MB
+% Instructions burned: 962 (million)
+% ------------------------------
+% ------------------------------

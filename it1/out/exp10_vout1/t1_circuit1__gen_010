@@ -1,0 +1,143 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t1_circuit1__gen_010
+% SZS output start Proof for t1_circuit1__gen_010
+fof(f1,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t1_circuit1__gen_010',i_0_88)).
+fof(f21,axiom,(
+  ( ! [X0,X1] : (v1_funct_2(esk12_2(X0,X1),X0,X1)) )),
+  file('t1_circuit1__gen_010',i_0_98)).
+fof(f22,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(esk12_2(X0,X1),k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) )),
+  file('t1_circuit1__gen_010',i_0_103)).
+fof(f27,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k3_finseq_2(X0))) )),
+  file('t1_circuit1__gen_010',i_0_86)).
+fof(f32,axiom,(
+  ( ! [X0] : (v1_funct_1(X0) | ~v1_xboole_0(X0)) )),
+  file('t1_circuit1__gen_010',i_0_1)).
+fof(f111,axiom,(
+  ( ! [X2,X0,X1] : (X0 = k1_xboole_0 | X1 != k1_xboole_0 | ~v1_funct_2(X0,X2,X1) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1)))) )),
+  file('t1_circuit1__gen_010',i_0_26)).
+fof(f112,plain,(
+  ( ! [X2,X0,X1] : (k1_xboole_0 = X0 | k1_xboole_0 != X1 | ~v1_funct_2(X0,X2,X1) | ~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,X1)))) )),
+  inference(reorient_equations,[],[f111])).
+fof(f116,axiom,(
+  ( ! [X2,X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_funct_1(X2) | ~v1_funct_2(X2,X1,X0) | ~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X1,X0)))) )),
+  file('t1_circuit1__gen_010',i_0_16)).
+fof(f162,axiom,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X0,X1)) )),
+  file('t1_circuit1__gen_010',t1_circuit1__gen_004)).
+fof(f163,plain,(
+  ( ! [X0,X1] : (t1_circuit1__gen_004 <=> k1_xboole_0 = esk12_2(X0,X1)) )),
+  inference(claim_definition,[],[f162])).
+fof(f182,plain,(
+  ! [X1,X0] : (t1_circuit1__gen_004 <=> k1_xboole_0 = esk12_2(X0,X1))),
+  inference(closure,[],[f163])).
+fof(f197,plain,(
+  ! [X1,X0] : ((t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X0,X1)) & (k1_xboole_0 = esk12_2(X0,X1) | ~t1_circuit1__gen_004))),
+  inference(nnf_transformation,[],[f182])).
+fof(f198,plain,(
+  ! [X0,X1] : ((t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X1,X0)) & (k1_xboole_0 = esk12_2(X1,X0) | ~t1_circuit1__gen_004))),
+  inference(rectify,[],[f197])).
+fof(f229,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X1,X0) | ~t1_circuit1__gen_004) )),
+  inference(cnf_transformation,[],[f198])).
+fof(f230,plain,(
+  ( ! [X0,X1] : (t1_circuit1__gen_004 | k1_xboole_0 != esk12_2(X1,X0)) )),
+  inference(cnf_transformation,[],[f198])).
+fof(f277,plain,(
+  ( ! [X2,X0] : (~m1_subset_1(X0,k1_zfmisc_1(k2_zfmisc_1(X2,k1_xboole_0))) | ~v1_funct_2(X0,X2,k1_xboole_0) | k1_xboole_0 = X0) )),
+  inference(equality_resolution,[],[f112])).
+fof(f307,definition,(
+  spl0_4 <=> ! [X3] : v1_xboole_0(X3)),
+  introduced(definition,[new_symbols(naming,[spl0_4])],[avatar_definition])).
+fof(f308,plain,(
+  ( ! [X3] : (v1_xboole_0(X3)) ) | ~spl0_4),
+  inference(avatar_component_clause,[],[f307])).
+fof(f438,definition,(
+  spl0_34 <=> t1_circuit1__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_34])],[avatar_definition])).
+fof(f442,definition,(
+  spl0_35 <=> ! [X0,X1] : k1_xboole_0 = esk12_2(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f443,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = esk12_2(X1,X0)) ) | ~spl0_35),
+  inference(avatar_component_clause,[],[f442])).
+fof(f444,plain,(
+  ~spl0_34 | spl0_35),
+  inference(avatar_split_clause,[],[f229,f442,f438])).
+fof(f446,definition,(
+  spl0_36 <=> ! [X0,X1] : k1_xboole_0 != esk12_2(X1,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_36])],[avatar_definition])).
+fof(f447,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 != esk12_2(X1,X0)) ) | ~spl0_36),
+  inference(avatar_component_clause,[],[f446])).
+fof(f448,plain,(
+  spl0_36 | spl0_34),
+  inference(avatar_split_clause,[],[f230,f438,f446])).
+fof(f509,plain,(
+  ( ! [X0,X1] : (v1_funct_2(k1_xboole_0,X0,X1)) ) | ~spl0_35),
+  inference(backward_demodulation,[],[f21,f443])).
+fof(f510,plain,(
+  ( ! [X0,X1] : (m1_subset_1(k1_xboole_0,k1_zfmisc_1(k2_zfmisc_1(X0,X1)))) ) | ~spl0_35),
+  inference(backward_demodulation,[],[f22,f443])).
+fof(f704,plain,(
+  ( ! [X2,X0,X1] : (~m1_subset_1(X2,k1_zfmisc_1(k2_zfmisc_1(X1,X0))) | v1_xboole_0(X1) | ~v1_xboole_0(X2) | ~v1_funct_2(X2,X1,X0) | v1_xboole_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f116,f32])).
+fof(f1528,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_xboole_0(k1_xboole_0) | ~v1_funct_2(k1_xboole_0,X0,X1) | v1_xboole_0(X1)) ) | ~spl0_35),
+  inference(resolution,[],[f510,f704])).
+fof(f1533,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~v1_funct_2(k1_xboole_0,X0,X1) | v1_xboole_0(X1)) ) | ~spl0_35),
+  inference(forward_subsumption_resolution,[],[f1528,f1])).
+fof(f1541,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1)) ) | ~spl0_35),
+  inference(forward_subsumption_resolution,[],[f1533,f509])).
+fof(f1542,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_35),
+  inference(condensation,[],[f1541])).
+fof(f1543,plain,(
+  spl0_4 | ~spl0_35),
+  inference(avatar_split_clause,[],[f1542,f442,f307])).
+fof(f1564,plain,(
+  $false | ~spl0_4),
+  inference(backward_subsumption_resolution,[],[f27,f308])).
+fof(f1574,plain,(
+  ~spl0_4),
+  inference(avatar_contradiction_clause,[],[f1564])).
+fof(f33889,plain,(
+  ( ! [X0] : (~v1_funct_2(esk12_2(X0,k1_xboole_0),X0,k1_xboole_0) | k1_xboole_0 = esk12_2(X0,k1_xboole_0)) )),
+  inference(resolution,[],[f277,f22])).
+fof(f33896,plain,(
+  ( ! [X0] : (k1_xboole_0 = esk12_2(X0,k1_xboole_0)) )),
+  inference(forward_subsumption_resolution,[],[f33889,f21])).
+fof(f33897,plain,(
+  $false | ~spl0_36),
+  inference(forward_subsumption_resolution,[],[f33896,f447])).
+fof(f33898,plain,(
+  ~spl0_36),
+  inference(avatar_contradiction_clause,[],[f33897])).
+cnf(s74, plain, ~spl0_34 | spl0_35, inference(sat_conversion,[],[f444])).
+cnf(s76, plain, spl0_34 | spl0_36, inference(sat_conversion,[],[f448])).
+cnf(s766, plain, spl0_4 | ~spl0_35, inference(sat_conversion,[],[f1543])).
+cnf(s768, plain, ~spl0_4, inference(sat_conversion,[],[f1574])).
+cnf(s12346, plain, ~spl0_36, inference(sat_conversion,[],[f33898])).
+cnf(s12355, plain, ~spl0_35, inference(rat,[],[s766,s768])).
+cnf(s12359, plain, spl0_34, inference(rat,[],[s76,s12346])).
+cnf(s12360, plain, $false, inference(rat,[],[s74,s12355,s12359])).
+fof(f33899,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s12360])).
+% SZS output end Proof for t1_circuit1__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 1.496 s
+% Peak memory usage: 182 MB
+% Instructions burned: 9063 (million)
+% ------------------------------
+% ------------------------------

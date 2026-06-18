@@ -1,0 +1,96 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t4_t_1topsp__gen_008
+% SZS output start Proof for t4_t_1topsp__gen_008
+fof(f3,axiom,(
+  v2_struct_0(esk9_0)),
+  file('t4_t_1topsp__gen_008',i_0_65)).
+fof(f7,negated_conjecture,(
+  l1_pre_topc(esk15_0)),
+  file('t4_t_1topsp__gen_008',i_0_99)).
+fof(f13,negated_conjecture,(
+  ~v2_struct_0(esk15_0)),
+  file('t4_t_1topsp__gen_008',i_0_101)).
+fof(f15,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k1_zfmisc_1(X0))) )),
+  file('t4_t_1topsp__gen_008',i_0_46)).
+fof(f114,axiom,(
+  ( ! [X0] : (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0)) )),
+  file('t4_t_1topsp__gen_008',t4_t_1topsp__gen_001)).
+fof(f115,plain,(
+  ( ! [X0] : (t4_t_1topsp__gen_001 <=> (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0))) )),
+  inference(claim_definition,[],[f114])).
+fof(f130,plain,(
+  ! [X0] : (t4_t_1topsp__gen_001 <=> (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0)))),
+  inference(closure,[],[f115])).
+fof(f138,plain,(
+  ! [X0] : ((t4_t_1topsp__gen_001 | (~v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) & ~v2_struct_0(X0) & l1_pre_topc(X0))) & ((v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0)) | ~t4_t_1topsp__gen_001))),
+  inference(nnf_transformation,[],[f130])).
+fof(f139,plain,(
+  ! [X0] : ((t4_t_1topsp__gen_001 | (~v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) & ~v2_struct_0(X0) & l1_pre_topc(X0))) & (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0) | ~t4_t_1topsp__gen_001))),
+  inference(flattening,[],[f138])).
+fof(f159,plain,(
+  ( ! [X0] : (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | v2_struct_0(X0) | ~l1_pre_topc(X0) | ~t4_t_1topsp__gen_001) )),
+  inference(cnf_transformation,[],[f139])).
+fof(f161,plain,(
+  ( ! [X0] : (t4_t_1topsp__gen_001 | ~v2_struct_0(X0)) )),
+  inference(cnf_transformation,[],[f139])).
+fof(f227,definition,(
+  spl0_6 <=> ! [X1] : ~v2_struct_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f228,plain,(
+  ( ! [X1] : (~v2_struct_0(X1)) ) | ~spl0_6),
+  inference(avatar_component_clause,[],[f227])).
+fof(f339,definition,(
+  spl0_31 <=> t4_t_1topsp__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_31])],[avatar_definition])).
+fof(f343,definition,(
+  spl0_32 <=> ! [X0] : (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | ~l1_pre_topc(X0) | v2_struct_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f344,plain,(
+  ( ! [X0] : (v1_xboole_0(k1_zfmisc_1(u1_struct_0(k2_t_1topsp(X0)))) | ~l1_pre_topc(X0) | v2_struct_0(X0)) ) | ~spl0_32),
+  inference(avatar_component_clause,[],[f343])).
+fof(f345,plain,(
+  ~spl0_31 | spl0_32),
+  inference(avatar_split_clause,[],[f159,f343,f339])).
+fof(f347,plain,(
+  spl0_6 | spl0_31),
+  inference(avatar_split_clause,[],[f161,f339,f227])).
+fof(f396,plain,(
+  $false | ~spl0_6),
+  inference(backward_subsumption_resolution,[],[f3,f228])).
+fof(f397,plain,(
+  ~spl0_6),
+  inference(avatar_contradiction_clause,[],[f396])).
+fof(f401,plain,(
+  ( ! [X0] : (~l1_pre_topc(X0) | v2_struct_0(X0)) ) | ~spl0_32),
+  inference(forward_subsumption_resolution,[],[f344,f15])).
+fof(f562,plain,(
+  v2_struct_0(esk15_0) | ~spl0_32),
+  inference(resolution,[],[f401,f7])).
+fof(f563,plain,(
+  $false | ~spl0_32),
+  inference(forward_subsumption_resolution,[],[f562,f13])).
+fof(f564,plain,(
+  ~spl0_32),
+  inference(avatar_contradiction_clause,[],[f563])).
+cnf(s68, plain, ~spl0_31 | spl0_32, inference(sat_conversion,[],[f345])).
+cnf(s72, plain, spl0_6 | spl0_31, inference(sat_conversion,[],[f347])).
+cnf(s178, plain, ~spl0_6, inference(sat_conversion,[],[f397])).
+cnf(s302, plain, ~spl0_32, inference(sat_conversion,[],[f564])).
+cnf(s303, plain, spl0_31, inference(rat,[],[s72,s178])).
+cnf(s304, plain, $false, inference(rat,[],[s68,s302,s303])).
+fof(f565,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s304])).
+% SZS output end Proof for t4_t_1topsp__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.188 s
+% Peak memory usage: 147 MB
+% Instructions burned: 966 (million)
+% ------------------------------
+% ------------------------------

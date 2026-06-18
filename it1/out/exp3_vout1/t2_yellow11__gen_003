@@ -1,0 +1,106 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t2_yellow11__gen_003
+% SZS output start Proof for t2_yellow11__gen_003
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t2_yellow11__gen_003',i_0_26)).
+fof(f2,axiom,(
+  k1_tarski(k1_xboole_0) = np__1),
+  file('t2_yellow11__gen_003',i_0_33)).
+fof(f5,axiom,(
+  k2_tarski(k1_xboole_0,np__1) = np__2),
+  file('t2_yellow11__gen_003',i_0_34)).
+fof(f10,negated_conjecture,(
+  k6_domain_1(k5_numbers,np__1) != k4_xboole_0(np__2,np__1)),
+  file('t2_yellow11__gen_003',i_0_35)).
+fof(f19,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X2,X3)) )),
+  file('t2_yellow11__gen_003',i_0_13)).
+fof(f20,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X2,X3) != X1) )),
+  inference(reorient_equations,[],[f19])).
+fof(f52,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | ~r2_hidden(X0,k2_tarski(X2,X1))) )),
+  file('t2_yellow11__gen_003',t2_yellow11__gen_001)).
+fof(f53,plain,(
+  ( ! [X2,X0,X1] : (t2_yellow11__gen_001 <=> (X0 = X1 | ~r2_hidden(X0,k2_tarski(X2,X1)))) )),
+  inference(claim_definition,[],[f52])).
+fof(f58,plain,(
+  ! [X2,X1,X0] : (t2_yellow11__gen_001 <=> (X0 = X1 | ~r2_hidden(X0,k2_tarski(X2,X1))))),
+  inference(closure,[],[f53])).
+fof(f61,plain,(
+  ! [X2,X1,X0] : ((t2_yellow11__gen_001 | (X0 != X1 & r2_hidden(X0,k2_tarski(X2,X1)))) & ((X0 = X1 | ~r2_hidden(X0,k2_tarski(X2,X1))) | ~t2_yellow11__gen_001))),
+  inference(nnf_transformation,[],[f58])).
+fof(f62,plain,(
+  ! [X2,X1,X0] : ((t2_yellow11__gen_001 | (X0 != X1 & r2_hidden(X0,k2_tarski(X2,X1)))) & (X0 = X1 | ~r2_hidden(X0,k2_tarski(X2,X1)) | ~t2_yellow11__gen_001))),
+  inference(flattening,[],[f61])).
+fof(f63,plain,(
+  ! [X0,X1,X2] : ((t2_yellow11__gen_001 | (X1 != X2 & r2_hidden(X2,k2_tarski(X0,X1)))) & (X1 = X2 | ~r2_hidden(X2,k2_tarski(X0,X1)) | ~t2_yellow11__gen_001))),
+  inference(rectify,[],[f62])).
+fof(f69,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k2_tarski(X0,X1)) | ~t2_yellow11__gen_001) )),
+  inference(cnf_transformation,[],[f63])).
+fof(f71,plain,(
+  ( ! [X2,X1] : (t2_yellow11__gen_001 | X1 != X2) )),
+  inference(cnf_transformation,[],[f63])).
+fof(f85,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X2,X3) != X1) )),
+  inference(equality_resolution,[],[f20])).
+fof(f86,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X2,X3))) )),
+  inference(equality_resolution,[],[f85])).
+fof(f91,plain,(
+  t2_yellow11__gen_001),
+  inference(equality_resolution,[],[f71])).
+fof(f127,definition,(
+  spl0_8 <=> t2_yellow11__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_8])],[avatar_definition])).
+fof(f131,definition,(
+  spl0_9 <=> ! [X2,X0,X1] : (X1 = X2 | ~r2_hidden(X2,k2_tarski(X0,X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f132,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k2_tarski(X0,X1)) | X1 = X2) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f131])).
+fof(f133,plain,(
+  ~spl0_8 | spl0_9),
+  inference(avatar_split_clause,[],[f69,f131,f127])).
+fof(f138,plain,(
+  spl0_8),
+  inference(avatar_split_clause,[],[f91,f127])).
+fof(f139,plain,(
+  k6_domain_1(k5_numbers,np__1) != k4_xboole_0(k2_tarski(k1_xboole_0,np__1),np__1)),
+  inference(backward_demodulation,[],[f10,f5])).
+fof(f143,plain,(
+  k6_domain_1(k5_numbers,k1_tarski(k1_xboole_0)) != k4_xboole_0(k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f139,f2])).
+fof(f145,plain,(
+  k4_xboole_0(k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k1_tarski(k1_xboole_0)) != k6_domain_1(k4_ordinal1,k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f143,f1])).
+fof(f166,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_9),
+  inference(resolution,[],[f86,f132])).
+fof(f170,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f145,f166])).
+fof(f171,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f170])).
+cnf(s14, plain, ~spl0_8 | spl0_9, inference(sat_conversion,[],[f133])).
+cnf(s18, plain, spl0_8, inference(sat_conversion,[],[f138])).
+cnf(s68, plain, ~spl0_9, inference(sat_conversion,[],[f171])).
+cnf(s69, plain, $false, inference(rat,[],[s14,s68,s18])).
+fof(f172,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s69])).
+% SZS output end Proof for t2_yellow11__gen_003
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.183 s
+% Peak memory usage: 146 MB
+% Instructions burned: 894 (million)
+% ------------------------------
+% ------------------------------

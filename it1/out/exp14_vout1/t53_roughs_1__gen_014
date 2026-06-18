@@ -1,0 +1,106 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t53_roughs_1__gen_014
+% SZS output start Proof for t53_roughs_1__gen_014
+fof(f14,axiom,(
+  ( ! [X0] : (v1_card_1(k1_card_1(X0))) )),
+  file('t53_roughs_1__gen_014',i_0_40)).
+fof(f15,axiom,(
+  ( ! [X0] : (v1_xboole_0(esk4_1(X0))) )),
+  file('t53_roughs_1__gen_014',i_0_79)).
+fof(f40,axiom,(
+  ( ! [X0] : (~v1_xboole_0(k1_zfmisc_1(X0))) )),
+  file('t53_roughs_1__gen_014',i_0_69)).
+fof(f175,axiom,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X0) | ~v1_card_1(X1) | ~v1_xboole_0(X2)) )),
+  file('t53_roughs_1__gen_014',t53_roughs_1__gen_009)).
+fof(f176,plain,(
+  ( ! [X2,X0,X1] : (t53_roughs_1__gen_009 <=> (~v1_xboole_0(X0) | ~v1_card_1(X1) | ~v1_xboole_0(X2))) )),
+  inference(claim_definition,[],[f175])).
+fof(f196,plain,(
+  ! [X2,X1,X0] : (t53_roughs_1__gen_009 <=> (~v1_xboole_0(X0) | ~v1_card_1(X1) | ~v1_xboole_0(X2)))),
+  inference(closure,[],[f176])).
+fof(f221,plain,(
+  ! [X2,X1,X0] : ((t53_roughs_1__gen_009 | (v1_xboole_0(X0) & v1_card_1(X1) & v1_xboole_0(X2))) & ((~v1_xboole_0(X0) | ~v1_card_1(X1) | ~v1_xboole_0(X2)) | ~t53_roughs_1__gen_009))),
+  inference(nnf_transformation,[],[f196])).
+fof(f222,plain,(
+  ! [X2,X1,X0] : ((t53_roughs_1__gen_009 | (v1_xboole_0(X0) & v1_card_1(X1) & v1_xboole_0(X2))) & (~v1_xboole_0(X0) | ~v1_card_1(X1) | ~v1_xboole_0(X2) | ~t53_roughs_1__gen_009))),
+  inference(flattening,[],[f221])).
+fof(f223,plain,(
+  ! [X0,X1,X2] : ((t53_roughs_1__gen_009 | (v1_xboole_0(X2) & v1_card_1(X1) & v1_xboole_0(X0))) & (~v1_xboole_0(X2) | ~v1_card_1(X1) | ~v1_xboole_0(X0) | ~t53_roughs_1__gen_009))),
+  inference(rectify,[],[f222])).
+fof(f266,plain,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X2) | ~v1_card_1(X1) | ~v1_xboole_0(X0) | ~t53_roughs_1__gen_009) )),
+  inference(cnf_transformation,[],[f223])).
+fof(f269,plain,(
+  ( ! [X2] : (t53_roughs_1__gen_009 | v1_xboole_0(X2)) )),
+  inference(cnf_transformation,[],[f223])).
+fof(f303,plain,(
+  ( ! [X0,X1] : (~v1_card_1(X1) | ~v1_xboole_0(X0) | ~t53_roughs_1__gen_009) )),
+  inference(condensation,[],[f266])).
+fof(f409,definition,(
+  spl0_25 <=> t53_roughs_1__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f413,definition,(
+  spl0_26 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f414,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_26),
+  inference(avatar_component_clause,[],[f413])).
+fof(f416,definition,(
+  spl0_27 <=> ! [X1] : ~v1_card_1(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_27])],[avatar_definition])).
+fof(f417,plain,(
+  ( ! [X1] : (~v1_card_1(X1)) ) | ~spl0_27),
+  inference(avatar_component_clause,[],[f416])).
+fof(f418,plain,(
+  ~spl0_25 | spl0_26 | spl0_27),
+  inference(avatar_split_clause,[],[f303,f416,f413,f409])).
+fof(f420,definition,(
+  spl0_28 <=> ! [X0] : v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f421,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_28),
+  inference(avatar_component_clause,[],[f420])).
+fof(f427,plain,(
+  spl0_28 | spl0_25),
+  inference(avatar_split_clause,[],[f269,f409,f420])).
+fof(f609,plain,(
+  $false | ~spl0_26),
+  inference(backward_subsumption_resolution,[],[f15,f414])).
+fof(f610,plain,(
+  ~spl0_26),
+  inference(avatar_contradiction_clause,[],[f609])).
+fof(f645,plain,(
+  $false | ~spl0_27),
+  inference(backward_subsumption_resolution,[],[f14,f417])).
+fof(f648,plain,(
+  ~spl0_27),
+  inference(avatar_contradiction_clause,[],[f645])).
+fof(f658,plain,(
+  $false | ~spl0_28),
+  inference(backward_subsumption_resolution,[],[f40,f421])).
+fof(f665,plain,(
+  ~spl0_28),
+  inference(avatar_contradiction_clause,[],[f658])).
+cnf(s48, plain, ~spl0_25 | spl0_26 | spl0_27, inference(sat_conversion,[],[f418])).
+cnf(s54, plain, spl0_25 | spl0_28, inference(sat_conversion,[],[f427])).
+cnf(s273, plain, ~spl0_26, inference(sat_conversion,[],[f610])).
+cnf(s314, plain, ~spl0_27, inference(sat_conversion,[],[f648])).
+cnf(s329, plain, ~spl0_28, inference(sat_conversion,[],[f665])).
+cnf(s340, plain, spl0_25, inference(rat,[],[s54,s329])).
+cnf(s341, plain, $false, inference(rat,[],[s48,s314,s273,s340])).
+fof(f675,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s341])).
+% SZS output end Proof for t53_roughs_1__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.166 s
+% Peak memory usage: 145 MB
+% Instructions burned: 859 (million)
+% ------------------------------
+% ------------------------------

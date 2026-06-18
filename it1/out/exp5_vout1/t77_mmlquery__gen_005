@@ -1,0 +1,111 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t77_mmlquery__gen_005
+% SZS output start Proof for t77_mmlquery__gen_005
+fof(f1,axiom,(
+  o_0_0_xboole_0 = k1_xboole_0),
+  file('t77_mmlquery__gen_005',i_0_7)).
+fof(f2,axiom,(
+  v1_xboole_0(o_0_0_xboole_0)),
+  file('t77_mmlquery__gen_005',i_0_26)).
+fof(f11,negated_conjecture,(
+  k15_mmlquery(u1_struct_0(esk8_0),k35_mmlquery(esk8_0,esk9_0,esk7_0),k36_mmlquery(esk8_0,esk9_0,esk6_0)) != k37_mmlquery(esk8_0,esk9_0,esk6_0,esk7_0)),
+  file('t77_mmlquery__gen_005',i_0_50)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) )),
+  file('t77_mmlquery__gen_005',i_0_49)).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t77_mmlquery__gen_005',i_0_48)).
+fof(f75,axiom,(
+  ( ! [X0,X1] : (r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) )),
+  file('t77_mmlquery__gen_005',t77_mmlquery__gen_004)).
+fof(f76,plain,(
+  ( ! [X0,X1] : (t77_mmlquery__gen_004 <=> (r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0))) )),
+  inference(claim_definition,[],[f75])).
+fof(f82,plain,(
+  ! [X1,X0] : (t77_mmlquery__gen_004 <=> (r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)))),
+  inference(closure,[],[f76])).
+fof(f92,plain,(
+  ! [X1,X0] : ((t77_mmlquery__gen_004 | (~r2_hidden(X0,X1) & v1_xboole_0(X1) & v1_xboole_0(X0))) & ((r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) | ~t77_mmlquery__gen_004))),
+  inference(nnf_transformation,[],[f82])).
+fof(f93,plain,(
+  ! [X1,X0] : ((t77_mmlquery__gen_004 | (~r2_hidden(X0,X1) & v1_xboole_0(X1) & v1_xboole_0(X0))) & (r2_hidden(X0,X1) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0) | ~t77_mmlquery__gen_004))),
+  inference(flattening,[],[f92])).
+fof(f94,plain,(
+  ! [X0,X1] : ((t77_mmlquery__gen_004 | (~r2_hidden(X1,X0) & v1_xboole_0(X0) & v1_xboole_0(X1))) & (r2_hidden(X1,X0) | ~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~t77_mmlquery__gen_004))),
+  inference(rectify,[],[f93])).
+fof(f110,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X0) | ~v1_xboole_0(X1) | ~t77_mmlquery__gen_004) )),
+  inference(cnf_transformation,[],[f94])).
+fof(f112,plain,(
+  ( ! [X0] : (t77_mmlquery__gen_004 | v1_xboole_0(X0)) )),
+  inference(cnf_transformation,[],[f94])).
+fof(f157,definition,(
+  spl0_8 <=> t77_mmlquery__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_8])],[avatar_definition])).
+fof(f161,definition,(
+  spl0_9 <=> ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f162,plain,(
+  ( ! [X0,X1] : (r2_hidden(X1,X0) | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f161])).
+fof(f163,plain,(
+  ~spl0_8 | spl0_9),
+  inference(avatar_split_clause,[],[f110,f161,f157])).
+fof(f165,definition,(
+  spl0_10 <=> ! [X1] : v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f166,plain,(
+  ( ! [X1] : (v1_xboole_0(X1)) ) | ~spl0_10),
+  inference(avatar_component_clause,[],[f165])).
+fof(f168,plain,(
+  spl0_10 | spl0_8),
+  inference(avatar_split_clause,[],[f112,f157,f165])).
+fof(f221,plain,(
+  v1_xboole_0(k1_xboole_0)),
+  inference(backward_demodulation,[],[f2,f1])).
+fof(f241,plain,(
+  ( ! [X0,X1] : (~v1_xboole_0(X1) | ~v1_xboole_0(X0)) ) | ~spl0_9),
+  inference(forward_subsumption_resolution,[],[f162,f18])).
+fof(f242,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_9),
+  inference(condensation,[],[f241])).
+fof(f265,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f221,f242])).
+fof(f266,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f265])).
+fof(f304,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1)) ) | ~spl0_10),
+  inference(backward_subsumption_resolution,[],[f12,f166])).
+fof(f319,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_10),
+  inference(forward_subsumption_resolution,[],[f304,f166])).
+fof(f324,plain,(
+  $false | ~spl0_10),
+  inference(backward_subsumption_resolution,[],[f11,f319])).
+fof(f325,plain,(
+  ~spl0_10),
+  inference(avatar_contradiction_clause,[],[f324])).
+cnf(s14, plain, ~spl0_8 | spl0_9, inference(sat_conversion,[],[f163])).
+cnf(s18, plain, spl0_8 | spl0_10, inference(sat_conversion,[],[f168])).
+cnf(s110, plain, ~spl0_9, inference(sat_conversion,[],[f266])).
+cnf(s139, plain, ~spl0_10, inference(sat_conversion,[],[f325])).
+cnf(s141, plain, spl0_8, inference(rat,[],[s18,s139])).
+cnf(s142, plain, $false, inference(rat,[],[s14,s110,s141])).
+fof(f328,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s142])).
+% SZS output end Proof for t77_mmlquery__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.166 s
+% Peak memory usage: 144 MB
+% Instructions burned: 828 (million)
+% ------------------------------
+% ------------------------------

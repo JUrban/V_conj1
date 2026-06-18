@@ -1,0 +1,70 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for l1_waybel22__gen_014
+% SZS output start Proof for l1_waybel22__gen_014
+fof(f9,negated_conjecture,(
+  k2_yellow_0(esk3_0,a_2_2_waybel22(esk3_0,esk4_0)) != k2_yellow_0(esk3_0,k3_tarski(esk4_0))),
+  file('l1_waybel22__gen_014',i_0_12)).
+fof(f23,axiom,(
+  ( ! [X0] : (k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0) )),
+  file('l1_waybel22__gen_014',l1_waybel22__gen_002)).
+fof(f24,plain,(
+  ( ! [X0] : (l1_waybel22__gen_002 <=> k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0) )),
+  inference(claim_definition,[],[f23])).
+fof(f58,plain,(
+  ! [X0] : (l1_waybel22__gen_002 <=> k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0)),
+  inference(closure,[],[f24])).
+fof(f71,plain,(
+  ! [X0] : ((l1_waybel22__gen_002 | k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) != X0) & (k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0 | ~l1_waybel22__gen_002))),
+  inference(nnf_transformation,[],[f58])).
+fof(f98,plain,(
+  ( ! [X0] : (k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0 | ~l1_waybel22__gen_002) )),
+  inference(cnf_transformation,[],[f71])).
+fof(f99,plain,(
+  ( ! [X0] : (l1_waybel22__gen_002 | k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) != X0) )),
+  inference(cnf_transformation,[],[f71])).
+fof(f139,plain,(
+  l1_waybel22__gen_002),
+  inference(equality_resolution,[],[f99])).
+fof(f225,definition,(
+  spl0_18 <=> ! [X0] : k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f226,plain,(
+  ( ! [X0] : (k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) = X0) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f225])).
+fof(f296,definition,(
+  spl0_33 <=> l1_waybel22__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f299,plain,(
+  ~spl0_33 | spl0_18),
+  inference(avatar_split_clause,[],[f98,f225,f296])).
+fof(f300,plain,(
+  spl0_33),
+  inference(avatar_split_clause,[],[f139,f296])).
+fof(f325,plain,(
+  k2_yellow_0(esk3_0,k3_tarski(esk4_0)) != k2_yellow_0(esk3_0,k2_yellow_0(esk3_0,k3_tarski(u1_struct_0(esk3_0)))) | ~spl0_18),
+  inference(forward_demodulation,[],[f9,f226])).
+fof(f326,plain,(
+  $false | ~spl0_18),
+  inference(forward_subsumption_resolution,[],[f325,f226])).
+fof(f327,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f326])).
+cnf(s70, plain, spl0_18 | ~spl0_33, inference(sat_conversion,[],[f299])).
+cnf(s72, plain, spl0_33, inference(sat_conversion,[],[f300])).
+cnf(s131, plain, ~spl0_18, inference(sat_conversion,[],[f327])).
+cnf(s132, plain, $false, inference(rat,[],[s70,s72,s131])).
+fof(f328,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s132])).
+% SZS output end Proof for l1_waybel22__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.138 s
+% Peak memory usage: 145 MB
+% Instructions burned: 867 (million)
+% ------------------------------
+% ------------------------------

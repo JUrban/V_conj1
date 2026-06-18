@@ -1,0 +1,180 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t14_ramsey_1__gen_008
+% SZS output start Proof for t14_ramsey_1__gen_008
+fof(f3,axiom,(
+  k1_card_1(k4_ordinal1) = k4_ordinal1),
+  file('t14_ramsey_1__gen_008',i_0_107)).
+fof(f4,plain,(
+  k4_ordinal1 = k1_card_1(k4_ordinal1)),
+  inference(reorient_equations,[],[f3])).
+fof(f6,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t14_ramsey_1__gen_008',i_0_50)).
+fof(f11,axiom,(
+  ( ! [X0] : (r1_tarski(X0,X0)) )),
+  file('t14_ramsey_1__gen_008',i_0_82)).
+fof(f18,axiom,(
+  ~v1_xboole_0(k4_ordinal1)),
+  file('t14_ramsey_1__gen_008',i_0_59)).
+fof(f21,axiom,(
+  ( ! [X0] : (X0 = k1_xboole_0 | ~v1_xboole_0(X0)) )),
+  file('t14_ramsey_1__gen_008',i_0_111)).
+fof(f22,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~v1_xboole_0(X0)) )),
+  inference(reorient_equations,[],[f21])).
+fof(f34,axiom,(
+  ( ! [X0] : (v1_xboole_0(k1_card_1(X0)) | ~v1_xboole_0(X0)) )),
+  file('t14_ramsey_1__gen_008',i_0_48)).
+fof(f40,axiom,(
+  ( ! [X0,X1] : (k1_card_1(X0) != k1_card_1(X1) | r2_wellord2(X0,X1)) )),
+  file('t14_ramsey_1__gen_008',i_0_108)).
+fof(f42,axiom,(
+  ( ! [X0,X1] : (k1_card_1(X0) = k1_card_1(X1) | ~r2_wellord2(X0,X1)) )),
+  file('t14_ramsey_1__gen_008',i_0_109)).
+fof(f47,axiom,(
+  ( ! [X0,X1] : (r2_wellord2(X0,X1) | ~r2_wellord2(X1,X0)) )),
+  file('t14_ramsey_1__gen_008',i_0_83)).
+fof(f51,axiom,(
+  ( ! [X0,X1] : (m1_subset_1(X0,k1_zfmisc_1(X1)) | ~r1_tarski(X0,X1)) )),
+  file('t14_ramsey_1__gen_008',i_0_105)).
+fof(f53,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(X1)) | ~v1_xboole_0(X1) | v1_xboole_0(X0)) )),
+  file('t14_ramsey_1__gen_008',i_0_6)).
+fof(f72,axiom,(
+  ( ! [X2,X0,X1] : (r1_tarski(X0,X1) | ~r1_tarski(X2,X1) | ~r1_tarski(X0,X2)) )),
+  file('t14_ramsey_1__gen_008',i_0_95)).
+fof(f152,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | r1_tarski(X1,k1_xboole_0) | ~r1_tarski(X0,X1)) )),
+  file('t14_ramsey_1__gen_008',t14_ramsey_1__gen_003)).
+fof(f153,plain,(
+  ( ! [X0,X1] : (t14_ramsey_1__gen_003 <=> (v1_xboole_0(X0) | r1_tarski(X1,k1_xboole_0) | ~r1_tarski(X0,X1))) )),
+  inference(claim_definition,[],[f152])).
+fof(f166,plain,(
+  ! [X1,X0] : (t14_ramsey_1__gen_003 <=> (v1_xboole_0(X0) | r1_tarski(X1,k1_xboole_0) | ~r1_tarski(X0,X1)))),
+  inference(closure,[],[f153])).
+fof(f176,plain,(
+  ! [X1,X0] : ((t14_ramsey_1__gen_003 | (~v1_xboole_0(X0) & ~r1_tarski(X1,k1_xboole_0) & r1_tarski(X0,X1))) & ((v1_xboole_0(X0) | r1_tarski(X1,k1_xboole_0) | ~r1_tarski(X0,X1)) | ~t14_ramsey_1__gen_003))),
+  inference(nnf_transformation,[],[f166])).
+fof(f177,plain,(
+  ! [X1,X0] : ((t14_ramsey_1__gen_003 | (~v1_xboole_0(X0) & ~r1_tarski(X1,k1_xboole_0) & r1_tarski(X0,X1))) & (v1_xboole_0(X0) | r1_tarski(X1,k1_xboole_0) | ~r1_tarski(X0,X1) | ~t14_ramsey_1__gen_003))),
+  inference(flattening,[],[f176])).
+fof(f178,plain,(
+  ! [X0,X1] : ((t14_ramsey_1__gen_003 | (~v1_xboole_0(X1) & ~r1_tarski(X0,k1_xboole_0) & r1_tarski(X1,X0))) & (v1_xboole_0(X1) | r1_tarski(X0,k1_xboole_0) | ~r1_tarski(X1,X0) | ~t14_ramsey_1__gen_003))),
+  inference(rectify,[],[f177])).
+fof(f198,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | r1_tarski(X0,k1_xboole_0) | ~r1_tarski(X1,X0) | ~t14_ramsey_1__gen_003) )),
+  inference(cnf_transformation,[],[f178])).
+fof(f201,plain,(
+  ( ! [X1] : (t14_ramsey_1__gen_003 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f178])).
+fof(f332,definition,(
+  spl0_23 <=> t14_ramsey_1__gen_003),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f336,definition,(
+  spl0_24 <=> ! [X0,X1] : (v1_xboole_0(X1) | ~r1_tarski(X1,X0) | r1_tarski(X0,k1_xboole_0))),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f337,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,k1_xboole_0) | ~r1_tarski(X1,X0) | v1_xboole_0(X1)) ) | ~spl0_24),
+  inference(avatar_component_clause,[],[f336])).
+fof(f338,plain,(
+  ~spl0_23 | spl0_24),
+  inference(avatar_split_clause,[],[f198,f336,f332])).
+fof(f348,definition,(
+  spl0_27 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_27])],[avatar_definition])).
+fof(f349,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_27),
+  inference(avatar_component_clause,[],[f348])).
+fof(f350,plain,(
+  spl0_27 | spl0_23),
+  inference(avatar_split_clause,[],[f201,f332,f348])).
+fof(f633,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) )),
+  inference(superposition,[],[f22,f22])).
+fof(f634,plain,(
+  ( ! [X2,X0,X1] : (r1_tarski(X1,X0) | ~r1_tarski(X2,X1) | v1_xboole_0(X2) | ~v1_xboole_0(X0)) ) | ~spl0_24),
+  inference(superposition,[],[f337,f22])).
+fof(f723,plain,(
+  ( ! [X0] : (k4_ordinal1 != k1_card_1(X0) | r2_wellord2(X0,k4_ordinal1)) )),
+  inference(superposition,[],[f40,f4])).
+fof(f726,plain,(
+  ( ! [X0] : (k4_ordinal1 = k1_card_1(X0) | ~r2_wellord2(k4_ordinal1,X0)) )),
+  inference(superposition,[],[f42,f4])).
+fof(f1183,plain,(
+  ( ! [X0] : (v1_xboole_0(k4_ordinal1) | ~v1_xboole_0(X0) | ~r2_wellord2(k4_ordinal1,X0)) )),
+  inference(superposition,[],[f34,f726])).
+fof(f1197,plain,(
+  ( ! [X0] : (~r2_wellord2(k4_ordinal1,X0) | ~v1_xboole_0(X0)) )),
+  inference(forward_subsumption_resolution,[],[f1183,f18])).
+fof(f1203,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0) | ~r2_wellord2(X0,k4_ordinal1)) )),
+  inference(resolution,[],[f1197,f47])).
+fof(f1399,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X0,X1) | ~v1_xboole_0(X1) | v1_xboole_0(X0)) )),
+  inference(resolution,[],[f51,f53])).
+fof(f1460,plain,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X0) | v1_xboole_0(X1) | ~r1_tarski(X2,X0) | ~r1_tarski(X1,X2)) )),
+  inference(resolution,[],[f1399,f72])).
+fof(f1472,plain,(
+  ( ! [X2,X0,X1] : (~v1_xboole_0(X0) | v1_xboole_0(X1) | ~r1_tarski(X1,X2)) ) | ~spl0_24),
+  inference(forward_subsumption_resolution,[],[f1460,f634])).
+fof(f1476,definition,(
+  spl0_86 <=> ! [X2,X1] : (v1_xboole_0(X1) | ~r1_tarski(X1,X2))),
+  introduced(definition,[new_symbols(naming,[spl0_86])],[avatar_definition])).
+fof(f1477,plain,(
+  ( ! [X2,X1] : (~r1_tarski(X1,X2) | v1_xboole_0(X1)) ) | ~spl0_86),
+  inference(avatar_component_clause,[],[f1476])).
+fof(f1694,plain,(
+  $false | ~spl0_27),
+  inference(backward_subsumption_resolution,[],[f6,f349])).
+fof(f1743,plain,(
+  ~spl0_27),
+  inference(avatar_contradiction_clause,[],[f1694])).
+fof(f2131,plain,(
+  spl0_86 | spl0_27 | ~spl0_24),
+  inference(avatar_split_clause,[],[f1472,f336,f348,f1476])).
+fof(f2579,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_86),
+  inference(resolution,[],[f1477,f11])).
+fof(f2598,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1)) ) | ~spl0_86),
+  inference(backward_subsumption_resolution,[],[f633,f2579])).
+fof(f2611,plain,(
+  ( ! [X0] : (~r2_wellord2(X0,k4_ordinal1)) ) | ~spl0_86),
+  inference(backward_subsumption_resolution,[],[f1203,f2579])).
+fof(f2694,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_86),
+  inference(forward_subsumption_resolution,[],[f2598,f2579])).
+fof(f2725,plain,(
+  ( ! [X0] : (r2_wellord2(X0,k4_ordinal1)) ) | ~spl0_86),
+  inference(backward_subsumption_resolution,[],[f723,f2694])).
+fof(f2847,plain,(
+  $false | ~spl0_86),
+  inference(global_subsumption,[],[f2725,f2611])).
+fof(f2848,plain,(
+  ~spl0_86),
+  inference(avatar_contradiction_clause,[],[f2847])).
+cnf(s44, plain, ~spl0_23 | spl0_24, inference(sat_conversion,[],[f338])).
+cnf(s50, plain, spl0_23 | spl0_27, inference(sat_conversion,[],[f350])).
+cnf(s818, plain, ~spl0_27, inference(sat_conversion,[],[f1743])).
+cnf(s1052, plain, ~spl0_24 | spl0_27 | spl0_86, inference(sat_conversion,[],[f2131])).
+cnf(s1537, plain, ~spl0_86, inference(sat_conversion,[],[f2848])).
+cnf(s1542, plain, ~spl0_24 | spl0_27, inference(rat,[],[s1052,s1537])).
+cnf(s1543, plain, ~spl0_24, inference(rat,[],[s1542,s818])).
+cnf(s1554, plain, spl0_23, inference(rat,[],[s50,s818])).
+cnf(s1555, plain, $false, inference(rat,[],[s44,s1543,s1554])).
+fof(f2853,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s1555])).
+% SZS output end Proof for t14_ramsey_1__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.281 s
+% Peak memory usage: 151 MB
+% Instructions burned: 1485 (million)
+% ------------------------------
+% ------------------------------

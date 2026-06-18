@@ -1,0 +1,231 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t15_robbins4__gen_006
+% SZS output start Proof for t15_robbins4__gen_006
+fof(f1,axiom,(
+  k1_xboole_0 = k6_numbers),
+  file('t15_robbins4__gen_006',i_0_61)).
+fof(f3,negated_conjecture,(
+  np__2 = esk10_0),
+  file('t15_robbins4__gen_006',i_0_127)).
+fof(f4,axiom,(
+  k1_tarski(k1_xboole_0) = np__1),
+  file('t15_robbins4__gen_006',i_0_117)).
+fof(f18,axiom,(
+  k2_tarski(k1_xboole_0,np__1) = np__2),
+  file('t15_robbins4__gen_006',i_0_121)).
+fof(f19,plain,(
+  np__2 = k2_tarski(k1_xboole_0,np__1)),
+  inference(reorient_equations,[],[f18])).
+fof(f20,negated_conjecture,(
+  k6_subset_1(np__3,np__1) = esk9_0),
+  file('t15_robbins4__gen_006',i_0_128)).
+fof(f35,axiom,(
+  k6_domain_1(k5_numbers,np__2) = k6_subset_1(np__3,np__2)),
+  file('t15_robbins4__gen_006',i_0_120)).
+fof(f38,axiom,(
+  k1_enumset1(k1_xboole_0,np__1,np__2) = np__3),
+  file('t15_robbins4__gen_006',i_0_122)).
+fof(f39,plain,(
+  np__3 = k1_enumset1(k1_xboole_0,np__1,np__2)),
+  inference(reorient_equations,[],[f38])).
+fof(f43,axiom,(
+  k7_domain_1(k5_numbers,np__1,np__2) = k6_subset_1(np__3,np__1)),
+  file('t15_robbins4__gen_006',i_0_114)).
+fof(f44,plain,(
+  k6_subset_1(np__3,np__1) = k7_domain_1(k5_numbers,np__1,np__2)),
+  inference(reorient_equations,[],[f43])).
+fof(f45,axiom,(
+  k2_yellow_1(k4_enumset1(k6_numbers,np__1,k6_subset_1(np__3,np__1),np__2,k6_subset_1(np__3,np__2),np__3)) = k1_robbins4),
+  file('t15_robbins4__gen_006',i_0_26)).
+fof(f46,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,np__1,k6_subset_1(np__3,np__1),np__2,k6_subset_1(np__3,np__2),np__3))),
+  inference(reorient_equations,[],[f45])).
+fof(f81,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | X3 != k2_tarski(X2,X1) | ~r2_hidden(X0,X3)) )),
+  file('t15_robbins4__gen_006',i_0_25)).
+fof(f82,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | k2_tarski(X2,X1) != X3 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f81])).
+fof(f107,negated_conjecture,(
+  k13_lattice3(k1_robbins4,esk9_0,esk10_0) != np__3 | k12_lattice3(k1_robbins4,esk9_0,esk10_0) != k6_numbers),
+  file('t15_robbins4__gen_006',i_0_126)).
+fof(f108,plain,(
+  np__3 != k13_lattice3(k1_robbins4,esk9_0,esk10_0) | k6_numbers != k12_lattice3(k1_robbins4,esk9_0,esk10_0)),
+  inference(reorient_equations,[],[f107])).
+fof(f193,axiom,(
+  ( ! [X2,X0,X1] : (X0 = X1 | r2_hidden(X0,k2_tarski(X1,X2))) )),
+  file('t15_robbins4__gen_006',t15_robbins4__gen_006)).
+fof(f194,plain,(
+  ( ! [X2,X0,X1] : (t15_robbins4__gen_006 <=> (X0 = X1 | r2_hidden(X0,k2_tarski(X1,X2)))) )),
+  inference(claim_definition,[],[f193])).
+fof(f200,plain,(
+  ! [X2,X1,X0] : (t15_robbins4__gen_006 <=> (X0 = X1 | r2_hidden(X0,k2_tarski(X1,X2))))),
+  inference(closure,[],[f194])).
+fof(f212,plain,(
+  ! [X2,X1,X0] : ((t15_robbins4__gen_006 | (X0 != X1 & ~r2_hidden(X0,k2_tarski(X1,X2)))) & ((X0 = X1 | r2_hidden(X0,k2_tarski(X1,X2))) | ~t15_robbins4__gen_006))),
+  inference(nnf_transformation,[],[f200])).
+fof(f213,plain,(
+  ! [X2,X1,X0] : ((t15_robbins4__gen_006 | (X0 != X1 & ~r2_hidden(X0,k2_tarski(X1,X2)))) & (X0 = X1 | r2_hidden(X0,k2_tarski(X1,X2)) | ~t15_robbins4__gen_006))),
+  inference(flattening,[],[f212])).
+fof(f214,plain,(
+  ! [X0,X1,X2] : ((t15_robbins4__gen_006 | (X1 != X2 & ~r2_hidden(X2,k2_tarski(X1,X0)))) & (X1 = X2 | r2_hidden(X2,k2_tarski(X1,X0)) | ~t15_robbins4__gen_006))),
+  inference(rectify,[],[f213])).
+fof(f229,plain,(
+  ( ! [X2,X0,X1] : (X1 = X2 | r2_hidden(X2,k2_tarski(X1,X0)) | ~t15_robbins4__gen_006) )),
+  inference(cnf_transformation,[],[f214])).
+fof(f231,plain,(
+  ( ! [X2,X1] : (t15_robbins4__gen_006 | X1 != X2) )),
+  inference(cnf_transformation,[],[f214])).
+fof(f239,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X0,k2_tarski(X2,X1)) | X0 = X2 | X0 = X1) )),
+  inference(equality_resolution,[],[f82])).
+fof(f266,plain,(
+  t15_robbins4__gen_006),
+  inference(equality_resolution,[],[f231])).
+fof(f281,definition,(
+  spl0_1 <=> t15_robbins4__gen_006),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f285,definition,(
+  spl0_2 <=> ! [X2,X0,X1] : (X1 = X2 | r2_hidden(X2,k2_tarski(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f286,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,k2_tarski(X1,X0)) | X1 = X2) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f285])).
+fof(f287,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f229,f285,f281])).
+fof(f292,plain,(
+  spl0_1),
+  inference(avatar_split_clause,[],[f266,f281])).
+fof(f364,definition,(
+  spl0_21 <=> k6_numbers = k12_lattice3(k1_robbins4,esk9_0,esk10_0)),
+  introduced(definition,[new_symbols(naming,[spl0_21])],[avatar_definition])).
+fof(f366,plain,(
+  k6_numbers != k12_lattice3(k1_robbins4,esk9_0,esk10_0) | spl0_21),
+  inference(avatar_component_clause,[],[f364])).
+fof(f368,definition,(
+  spl0_22 <=> np__3 = k13_lattice3(k1_robbins4,esk9_0,esk10_0)),
+  introduced(definition,[new_symbols(naming,[spl0_22])],[avatar_definition])).
+fof(f370,plain,(
+  np__3 != k13_lattice3(k1_robbins4,esk9_0,esk10_0) | spl0_22),
+  inference(avatar_component_clause,[],[f368])).
+fof(f371,plain,(
+  ~spl0_21 | ~spl0_22),
+  inference(avatar_split_clause,[],[f108,f368,f364])).
+fof(f372,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,np__1,k7_domain_1(k5_numbers,np__1,np__2),np__2,k6_subset_1(np__3,np__2),np__3))),
+  inference(backward_demodulation,[],[f46,f44])).
+fof(f374,plain,(
+  k7_domain_1(k5_numbers,np__1,np__2) = k6_subset_1(k1_enumset1(k1_xboole_0,np__1,np__2),np__1)),
+  inference(backward_demodulation,[],[f44,f39])).
+fof(f375,plain,(
+  k6_domain_1(k5_numbers,np__2) = k6_subset_1(k1_enumset1(k1_xboole_0,np__1,np__2),np__2)),
+  inference(forward_demodulation,[],[f35,f39])).
+fof(f379,plain,(
+  esk9_0 = k6_subset_1(k1_enumset1(k1_xboole_0,np__1,np__2),np__1)),
+  inference(forward_demodulation,[],[f20,f39])).
+fof(f382,plain,(
+  np__2 = k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),
+  inference(backward_demodulation,[],[f19,f4])).
+fof(f385,plain,(
+  np__3 = k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),np__2)),
+  inference(backward_demodulation,[],[f39,f4])).
+fof(f394,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),np__2),np__2,k6_subset_1(np__3,np__2),np__3))),
+  inference(forward_demodulation,[],[f372,f4])).
+fof(f395,plain,(
+  k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),np__2) = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),np__2),k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f374,f4])).
+fof(f397,plain,(
+  k6_domain_1(k5_numbers,np__2) = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),np__2),np__2)),
+  inference(forward_demodulation,[],[f375,f4])).
+fof(f401,plain,(
+  esk9_0 = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),np__2),k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f379,f4])).
+fof(f404,plain,(
+  esk10_0 = k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),
+  inference(backward_demodulation,[],[f3,f382])).
+fof(f410,plain,(
+  np__3 = k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))),
+  inference(backward_demodulation,[],[f385,f382])).
+fof(f413,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_subset_1(np__3,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),np__3))),
+  inference(forward_demodulation,[],[f394,f382])).
+fof(f414,plain,(
+  k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f395,f382])).
+fof(f416,plain,(
+  k6_domain_1(k5_numbers,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))),
+  inference(forward_demodulation,[],[f397,f382])).
+fof(f420,plain,(
+  esk9_0 = k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_tarski(k1_xboole_0))),
+  inference(forward_demodulation,[],[f401,f382])).
+fof(f421,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_subset_1(k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))))),
+  inference(forward_demodulation,[],[f413,f410])).
+fof(f422,plain,(
+  esk9_0 = k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))),
+  inference(forward_demodulation,[],[f420,f414])).
+fof(f423,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k6_numbers,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_domain_1(k5_numbers,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))))),
+  inference(forward_demodulation,[],[f421,f416])).
+fof(f425,plain,(
+  k1_robbins4 = k2_yellow_1(k4_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_domain_1(k5_numbers,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)))))),
+  inference(forward_demodulation,[],[f423,f1])).
+fof(f440,plain,(
+  np__3 != k13_lattice3(k1_robbins4,esk9_0,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) | spl0_22),
+  inference(forward_demodulation,[],[f370,f404])).
+fof(f444,plain,(
+  np__3 != k13_lattice3(k1_robbins4,k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) | spl0_22),
+  inference(forward_demodulation,[],[f440,f422])).
+fof(f446,plain,(
+  np__3 != k13_lattice3(k2_yellow_1(k4_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_domain_1(k5_numbers,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))))),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) | spl0_22),
+  inference(forward_demodulation,[],[f444,f425])).
+fof(f448,plain,(
+  k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) != k13_lattice3(k2_yellow_1(k4_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0)),k6_domain_1(k5_numbers,k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k1_enumset1(k1_xboole_0,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))))),k7_domain_1(k5_numbers,k1_tarski(k1_xboole_0),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))),k2_tarski(k1_xboole_0,k1_tarski(k1_xboole_0))) | spl0_22),
+  inference(forward_demodulation,[],[f446,f410])).
+fof(f595,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X0 = X2 | X0 = X1) ) | ~spl0_2),
+  inference(resolution,[],[f239,f286])).
+fof(f596,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X0 = X2) ) | ~spl0_2),
+  inference(duplicate_literal_removal,[],[f595])).
+fof(f597,plain,(
+  ( ! [X2,X0] : (X0 = X2) ) | ~spl0_2),
+  inference(condensation,[],[f596])).
+fof(f598,plain,(
+  $false | (~spl0_2 | spl0_22)),
+  inference(backward_subsumption_resolution,[],[f448,f597])).
+fof(f611,plain,(
+  ~spl0_2 | spl0_22),
+  inference(avatar_contradiction_clause,[],[f598])).
+fof(f612,plain,(
+  $false | (~spl0_2 | spl0_21)),
+  inference(forward_subsumption_resolution,[],[f366,f597])).
+fof(f613,plain,(
+  ~spl0_2 | spl0_21),
+  inference(avatar_contradiction_clause,[],[f612])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f287])).
+cnf(s6, plain, spl0_1, inference(sat_conversion,[],[f292])).
+cnf(s75, plain, ~spl0_21 | ~spl0_22, inference(sat_conversion,[],[f371])).
+cnf(s242, plain, ~spl0_2 | spl0_22, inference(sat_conversion,[],[f611])).
+cnf(s243, plain, ~spl0_2 | spl0_21, inference(sat_conversion,[],[f613])).
+cnf(s244, plain, spl0_2, inference(rat,[],[s2,s6])).
+cnf(s245, plain, spl0_21, inference(rat,[],[s243,s244])).
+cnf(s246, plain, spl0_22, inference(rat,[],[s242,s244])).
+cnf(s247, plain, $false, inference(rat,[],[s75,s246,s245])).
+fof(f614,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s247])).
+% SZS output end Proof for t15_robbins4__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.179 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1011 (million)
+% ------------------------------
+% ------------------------------

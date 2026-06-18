@@ -1,0 +1,90 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t46_tex_4__gen_009
+% SZS output start Proof for t46_tex_4__gen_009
+fof(f6,negated_conjecture,(
+  ~r1_tarski(k2_tex_4(esk4_0,esk5_0),k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))),
+  file('t46_tex_4__gen_009',i_0_17)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (r2_hidden(esk1_2(X0,X1),X0) | r1_tarski(X0,X1)) )),
+  file('t46_tex_4__gen_009',i_0_2)).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(esk1_2(X0,X1),X1) | r1_tarski(X0,X1)) )),
+  file('t46_tex_4__gen_009',i_0_1)).
+fof(f35,axiom,(
+  ( ! [X0] : (~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) )),
+  file('t46_tex_4__gen_009',t46_tex_4__gen_007)).
+fof(f36,plain,(
+  ( ! [X0] : (t46_tex_4__gen_007 <=> ~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) )),
+  inference(claim_definition,[],[f35])).
+fof(f47,plain,(
+  ! [X0] : (t46_tex_4__gen_007 <=> ~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0))))),
+  inference(closure,[],[f36])).
+fof(f65,plain,(
+  ! [X0] : ((t46_tex_4__gen_007 | r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) & (~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0))) | ~t46_tex_4__gen_007))),
+  inference(nnf_transformation,[],[f47])).
+fof(f88,plain,(
+  ( ! [X0] : (~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0))) | ~t46_tex_4__gen_007) )),
+  inference(cnf_transformation,[],[f65])).
+fof(f89,plain,(
+  ( ! [X0] : (t46_tex_4__gen_007 | r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) )),
+  inference(cnf_transformation,[],[f65])).
+fof(f120,definition,(
+  spl0_7 <=> t46_tex_4__gen_007),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f124,definition,(
+  spl0_8 <=> ! [X0] : ~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_8])],[avatar_definition])).
+fof(f125,plain,(
+  ( ! [X0] : (~r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) ) | ~spl0_8),
+  inference(avatar_component_clause,[],[f124])).
+fof(f126,plain,(
+  ~spl0_7 | spl0_8),
+  inference(avatar_split_clause,[],[f88,f124,f120])).
+fof(f128,definition,(
+  spl0_9 <=> ! [X0] : r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f129,plain,(
+  ( ! [X0] : (r1_tarski(X0,k1_setfam_1(a_2_9_tex_4(esk4_0,esk5_0)))) ) | ~spl0_9),
+  inference(avatar_component_clause,[],[f128])).
+fof(f130,plain,(
+  spl0_9 | spl0_7),
+  inference(avatar_split_clause,[],[f89,f120,f128])).
+fof(f220,plain,(
+  ( ! [X0] : (r1_tarski(X0,X0) | r1_tarski(X0,X0)) )),
+  inference(resolution,[],[f18,f12])).
+fof(f221,plain,(
+  ( ! [X0] : (r1_tarski(X0,X0)) )),
+  inference(duplicate_literal_removal,[],[f220])).
+fof(f227,plain,(
+  $false | ~spl0_8),
+  inference(resolution,[],[f221,f125])).
+fof(f228,plain,(
+  ~spl0_8),
+  inference(avatar_contradiction_clause,[],[f227])).
+fof(f229,plain,(
+  $false | ~spl0_9),
+  inference(backward_subsumption_resolution,[],[f6,f129])).
+fof(f230,plain,(
+  ~spl0_9),
+  inference(avatar_contradiction_clause,[],[f229])).
+cnf(s10, plain, ~spl0_7 | spl0_8, inference(sat_conversion,[],[f126])).
+cnf(s12, plain, spl0_7 | spl0_9, inference(sat_conversion,[],[f130])).
+cnf(s91, plain, ~spl0_8, inference(sat_conversion,[],[f228])).
+cnf(s94, plain, ~spl0_9, inference(sat_conversion,[],[f230])).
+cnf(s95, plain, spl0_7, inference(rat,[],[s12,s94])).
+cnf(s96, plain, $false, inference(rat,[],[s10,s91,s95])).
+fof(f231,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s96])).
+% SZS output end Proof for t46_tex_4__gen_009
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.162 s
+% Peak memory usage: 146 MB
+% Instructions burned: 894 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,84 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t17_taxonom2__gen_010
+% SZS output start Proof for t17_taxonom2__gen_010
+fof(f3,negated_conjecture,(
+  r2_hidden(esk18_0,esk17_0)),
+  file('t17_taxonom2__gen_010',i_0_65)).
+fof(f10,negated_conjecture,(
+  ~r2_hidden(k1_xboole_0,esk17_0)),
+  file('t17_taxonom2__gen_010',i_0_67)).
+fof(f99,axiom,(
+  ( ! [X0,X1] : (X0 = k1_xboole_0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0)) )),
+  file('t17_taxonom2__gen_010',t17_taxonom2__gen_005)).
+fof(f100,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = X0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0)) )),
+  inference(reorient_equations,[],[f99])).
+fof(f101,plain,(
+  ( ! [X0,X1] : (t17_taxonom2__gen_005 <=> (X0 = k1_xboole_0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0))) )),
+  inference(claim_definition,[],[f100])).
+fof(f119,plain,(
+  ! [X1,X0] : (t17_taxonom2__gen_005 <=> (X0 = k1_xboole_0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0)))),
+  inference(closure,[],[f101])).
+fof(f133,plain,(
+  ! [X1,X0] : ((t17_taxonom2__gen_005 | (k1_xboole_0 != X0 & r2_hidden(X1,esk17_0) & r2_hidden(X0,esk17_0))) & ((X0 = k1_xboole_0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0)) | ~t17_taxonom2__gen_005))),
+  inference(nnf_transformation,[],[f119])).
+fof(f134,plain,(
+  ! [X1,X0] : ((t17_taxonom2__gen_005 | (k1_xboole_0 != X0 & r2_hidden(X1,esk17_0) & r2_hidden(X0,esk17_0))) & (X0 = k1_xboole_0 | ~r2_hidden(X1,esk17_0) | ~r2_hidden(X0,esk17_0) | ~t17_taxonom2__gen_005))),
+  inference(flattening,[],[f133])).
+fof(f135,plain,(
+  ! [X0,X1] : ((t17_taxonom2__gen_005 | (k1_xboole_0 != X1 & r2_hidden(X0,esk17_0) & r2_hidden(X1,esk17_0))) & (k1_xboole_0 = X1 | ~r2_hidden(X0,esk17_0) | ~r2_hidden(X1,esk17_0) | ~t17_taxonom2__gen_005))),
+  inference(rectify,[],[f134])).
+fof(f160,plain,(
+  ( ! [X0,X1] : (k1_xboole_0 = X1 | ~r2_hidden(X0,esk17_0) | ~r2_hidden(X1,esk17_0) | ~t17_taxonom2__gen_005) )),
+  inference(cnf_transformation,[],[f135])).
+fof(f163,plain,(
+  ( ! [X1] : (t17_taxonom2__gen_005 | k1_xboole_0 != X1) )),
+  inference(cnf_transformation,[],[f135])).
+fof(f190,plain,(
+  t17_taxonom2__gen_005),
+  inference(equality_resolution,[],[f163])).
+fof(f193,plain,(
+  ( ! [X1] : (k1_xboole_0 = X1 | ~r2_hidden(X1,esk17_0) | ~t17_taxonom2__gen_005) )),
+  inference(condensation,[],[f160])).
+fof(f269,definition,(
+  spl0_18 <=> ! [X1] : (k1_xboole_0 = X1 | ~r2_hidden(X1,esk17_0))),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f270,plain,(
+  ( ! [X1] : (~r2_hidden(X1,esk17_0) | k1_xboole_0 = X1) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f269])).
+fof(f283,plain,(
+  ( ! [X0] : (k1_xboole_0 = X0 | ~r2_hidden(X0,esk17_0)) )),
+  inference(global_subsumption,[],[f190,f193])).
+fof(f329,plain,(
+  spl0_18),
+  inference(avatar_split_clause,[],[f283,f269])).
+fof(f332,plain,(
+  k1_xboole_0 = esk18_0 | ~spl0_18),
+  inference(resolution,[],[f3,f270])).
+fof(f334,plain,(
+  r2_hidden(k1_xboole_0,esk17_0) | ~spl0_18),
+  inference(backward_demodulation,[],[f3,f332])).
+fof(f337,plain,(
+  $false | ~spl0_18),
+  inference(forward_subsumption_resolution,[],[f334,f10])).
+fof(f338,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f337])).
+cnf(s138, plain, spl0_18, inference(sat_conversion,[],[f329])).
+cnf(s161, plain, ~spl0_18, inference(sat_conversion,[],[f338])).
+cnf(s163, plain, $false, inference(rat,[],[s138,s161])).
+fof(f340,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s163])).
+% SZS output end Proof for t17_taxonom2__gen_010
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.209 s
+% Peak memory usage: 146 MB
+% Instructions burned: 917 (million)
+% ------------------------------
+% ------------------------------

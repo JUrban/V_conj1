@@ -1,0 +1,223 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t7_pnproc_1__gen_006
+% SZS output start Proof for t7_pnproc_1__gen_006
+fof(f1,negated_conjecture,(
+  v1_relat_1(esk3_0)),
+  file('t7_pnproc_1__gen_006',i_0_36)).
+fof(f2,negated_conjecture,(
+  v1_funct_1(esk3_0)),
+  file('t7_pnproc_1__gen_006',i_0_35)).
+fof(f3,negated_conjecture,(
+  v2_finseq_1(esk3_0)),
+  file('t7_pnproc_1__gen_006',i_0_34)).
+fof(f7,negated_conjecture,(
+  k3_finseq_1(k15_finseq_1(esk3_0)) != k5_card_1(esk3_0)),
+  file('t7_pnproc_1__gen_006',i_0_33)).
+fof(f8,axiom,(
+  ( ! [X0] : (k1_card_1(X0) = k5_card_1(X0) | ~v1_finset_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_25)).
+fof(f9,axiom,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v2_finseq_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_2)).
+fof(f15,axiom,(
+  ( ! [X0] : (k3_finseq_1(X0) = k1_card_1(X0) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v1_finseq_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_24)).
+fof(f16,plain,(
+  ( ! [X0] : (k1_card_1(X0) = k3_finseq_1(X0) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v1_finseq_1(X0)) )),
+  inference(reorient_equations,[],[f15])).
+fof(f18,axiom,(
+  ( ! [X0] : (v1_relat_1(k15_finseq_1(X0)) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v2_finseq_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_22)).
+fof(f19,axiom,(
+  ( ! [X0] : (v1_funct_1(k15_finseq_1(X0)) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v2_finseq_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_21)).
+fof(f21,axiom,(
+  ( ! [X0] : (v1_finseq_1(k15_finseq_1(X0)) | ~v1_relat_1(X0) | ~v1_funct_1(X0) | ~v2_finseq_1(X0)) )),
+  file('t7_pnproc_1__gen_006',i_0_20)).
+fof(f41,axiom,(
+  ( ! [X0] : (k1_card_1(k15_finseq_1(esk3_0)) = k1_card_1(X0)) )),
+  file('t7_pnproc_1__gen_006',t7_pnproc_1__gen_002)).
+fof(f42,plain,(
+  ( ! [X0] : (k1_card_1(X0) = k1_card_1(k15_finseq_1(esk3_0))) )),
+  inference(reorient_equations,[],[f41])).
+fof(f43,plain,(
+  ( ! [X0] : (t7_pnproc_1__gen_002 <=> k1_card_1(k15_finseq_1(esk3_0)) = k1_card_1(X0)) )),
+  inference(claim_definition,[],[f42])).
+fof(f55,plain,(
+  ! [X0] : (t7_pnproc_1__gen_002 <=> k1_card_1(k15_finseq_1(esk3_0)) = k1_card_1(X0))),
+  inference(closure,[],[f43])).
+fof(f62,plain,(
+  ! [X0] : ((t7_pnproc_1__gen_002 | k1_card_1(X0) != k1_card_1(k15_finseq_1(esk3_0))) & (k1_card_1(k15_finseq_1(esk3_0)) = k1_card_1(X0) | ~t7_pnproc_1__gen_002))),
+  inference(nnf_transformation,[],[f55])).
+fof(f74,plain,(
+  ( ! [X0] : (k1_card_1(X0) = k1_card_1(k15_finseq_1(esk3_0)) | ~t7_pnproc_1__gen_002) )),
+  inference(cnf_transformation,[],[f62])).
+fof(f75,plain,(
+  ( ! [X0] : (t7_pnproc_1__gen_002 | k1_card_1(X0) != k1_card_1(k15_finseq_1(esk3_0))) )),
+  inference(cnf_transformation,[],[f62])).
+fof(f168,definition,(
+  spl0_16 <=> t7_pnproc_1__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f172,definition,(
+  spl0_17 <=> ! [X0] : k1_card_1(X0) = k1_card_1(k15_finseq_1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f173,plain,(
+  ( ! [X0] : (k1_card_1(X0) = k1_card_1(k15_finseq_1(esk3_0))) ) | ~spl0_17),
+  inference(avatar_component_clause,[],[f172])).
+fof(f174,plain,(
+  ~spl0_16 | spl0_17),
+  inference(avatar_split_clause,[],[f74,f172,f168])).
+fof(f176,definition,(
+  spl0_18 <=> ! [X0] : k1_card_1(X0) != k1_card_1(k15_finseq_1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f177,plain,(
+  ( ! [X0] : (k1_card_1(X0) != k1_card_1(k15_finseq_1(esk3_0))) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f176])).
+fof(f178,plain,(
+  spl0_18 | spl0_16),
+  inference(avatar_split_clause,[],[f75,f168,f176])).
+fof(f379,plain,(
+  ( ! [X0,X1] : (k1_card_1(X0) = k1_card_1(X1)) ) | ~spl0_17),
+  inference(superposition,[],[f173,f173])).
+fof(f437,plain,(
+  k3_finseq_1(k15_finseq_1(esk3_0)) != k1_card_1(esk3_0) | ~v1_finset_1(esk3_0)),
+  inference(superposition,[],[f7,f8])).
+fof(f439,definition,(
+  spl0_23 <=> v1_finset_1(esk3_0)),
+  introduced(definition,[new_symbols(naming,[spl0_23])],[avatar_definition])).
+fof(f441,plain,(
+  ~v1_finset_1(esk3_0) | spl0_23),
+  inference(avatar_component_clause,[],[f439])).
+fof(f443,definition,(
+  spl0_24 <=> k3_finseq_1(k15_finseq_1(esk3_0)) = k1_card_1(esk3_0)),
+  introduced(definition,[new_symbols(naming,[spl0_24])],[avatar_definition])).
+fof(f445,plain,(
+  k3_finseq_1(k15_finseq_1(esk3_0)) != k1_card_1(esk3_0) | spl0_24),
+  inference(avatar_component_clause,[],[f443])).
+fof(f446,plain,(
+  ~spl0_23 | ~spl0_24),
+  inference(avatar_split_clause,[],[f437,f443,f439])).
+fof(f504,definition,(
+  spl0_25 <=> v1_finseq_1(k15_finseq_1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f505,plain,(
+  v1_finseq_1(k15_finseq_1(esk3_0)) | ~spl0_25),
+  inference(avatar_component_clause,[],[f504])).
+fof(f506,plain,(
+  ~v1_finseq_1(k15_finseq_1(esk3_0)) | spl0_25),
+  inference(avatar_component_clause,[],[f504])).
+fof(f508,definition,(
+  spl0_26 <=> v1_relat_1(k15_finseq_1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_26])],[avatar_definition])).
+fof(f509,plain,(
+  v1_relat_1(k15_finseq_1(esk3_0)) | ~spl0_26),
+  inference(avatar_component_clause,[],[f508])).
+fof(f510,plain,(
+  ~v1_relat_1(k15_finseq_1(esk3_0)) | spl0_26),
+  inference(avatar_component_clause,[],[f508])).
+fof(f538,plain,(
+  ~v1_relat_1(esk3_0) | ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_23),
+  inference(resolution,[],[f9,f441])).
+fof(f539,plain,(
+  ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_23),
+  inference(forward_subsumption_resolution,[],[f538,f1])).
+fof(f540,plain,(
+  ~v2_finseq_1(esk3_0) | spl0_23),
+  inference(forward_subsumption_resolution,[],[f539,f2])).
+fof(f541,plain,(
+  $false | spl0_23),
+  inference(forward_subsumption_resolution,[],[f540,f3])).
+fof(f542,plain,(
+  spl0_23),
+  inference(avatar_contradiction_clause,[],[f541])).
+fof(f544,plain,(
+  k1_card_1(k15_finseq_1(esk3_0)) != k1_card_1(esk3_0) | ~v1_relat_1(k15_finseq_1(esk3_0)) | ~v1_funct_1(k15_finseq_1(esk3_0)) | ~v1_finseq_1(k15_finseq_1(esk3_0)) | spl0_24),
+  inference(superposition,[],[f445,f16])).
+fof(f545,plain,(
+  ~v1_relat_1(k15_finseq_1(esk3_0)) | ~v1_funct_1(k15_finseq_1(esk3_0)) | ~v1_finseq_1(k15_finseq_1(esk3_0)) | (~spl0_17 | spl0_24)),
+  inference(forward_subsumption_resolution,[],[f544,f379])).
+fof(f546,plain,(
+  ~v1_funct_1(k15_finseq_1(esk3_0)) | ~v1_finseq_1(k15_finseq_1(esk3_0)) | (~spl0_17 | spl0_24 | ~spl0_26)),
+  inference(forward_subsumption_resolution,[],[f545,f509])).
+fof(f547,plain,(
+  ~v1_funct_1(k15_finseq_1(esk3_0)) | (~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26)),
+  inference(forward_subsumption_resolution,[],[f546,f505])).
+fof(f579,plain,(
+  ~v1_relat_1(esk3_0) | ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | (~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26)),
+  inference(resolution,[],[f547,f19])).
+fof(f580,plain,(
+  ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | (~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26)),
+  inference(forward_subsumption_resolution,[],[f579,f1])).
+fof(f581,plain,(
+  ~v2_finseq_1(esk3_0) | (~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26)),
+  inference(forward_subsumption_resolution,[],[f580,f2])).
+fof(f582,plain,(
+  $false | (~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26)),
+  inference(forward_subsumption_resolution,[],[f581,f3])).
+fof(f583,plain,(
+  ~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26),
+  inference(avatar_contradiction_clause,[],[f582])).
+fof(f584,plain,(
+  ~v1_relat_1(esk3_0) | ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_26),
+  inference(resolution,[],[f510,f18])).
+fof(f585,plain,(
+  ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_26),
+  inference(forward_subsumption_resolution,[],[f584,f1])).
+fof(f586,plain,(
+  ~v2_finseq_1(esk3_0) | spl0_26),
+  inference(forward_subsumption_resolution,[],[f585,f2])).
+fof(f587,plain,(
+  $false | spl0_26),
+  inference(forward_subsumption_resolution,[],[f586,f3])).
+fof(f588,plain,(
+  spl0_26),
+  inference(avatar_contradiction_clause,[],[f587])).
+fof(f589,plain,(
+  ~v1_relat_1(esk3_0) | ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_25),
+  inference(resolution,[],[f506,f21])).
+fof(f590,plain,(
+  ~v1_funct_1(esk3_0) | ~v2_finseq_1(esk3_0) | spl0_25),
+  inference(forward_subsumption_resolution,[],[f589,f1])).
+fof(f591,plain,(
+  ~v2_finseq_1(esk3_0) | spl0_25),
+  inference(forward_subsumption_resolution,[],[f590,f2])).
+fof(f592,plain,(
+  $false | spl0_25),
+  inference(forward_subsumption_resolution,[],[f591,f3])).
+fof(f593,plain,(
+  spl0_25),
+  inference(avatar_contradiction_clause,[],[f592])).
+fof(f596,plain,(
+  $false | ~spl0_18),
+  inference(equality_resolution,[],[f177])).
+fof(f597,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f596])).
+cnf(s42, plain, ~spl0_16 | spl0_17, inference(sat_conversion,[],[f174])).
+cnf(s44, plain, spl0_16 | spl0_18, inference(sat_conversion,[],[f178])).
+cnf(s221, plain, ~spl0_23 | ~spl0_24, inference(sat_conversion,[],[f446])).
+cnf(s282, plain, spl0_23, inference(sat_conversion,[],[f542])).
+cnf(s301, plain, ~spl0_17 | spl0_24 | ~spl0_25 | ~spl0_26, inference(sat_conversion,[],[f583])).
+cnf(s303, plain, spl0_26, inference(sat_conversion,[],[f588])).
+cnf(s306, plain, spl0_25, inference(sat_conversion,[],[f593])).
+cnf(s327, plain, ~spl0_18, inference(sat_conversion,[],[f597])).
+cnf(s329, plain, ~spl0_17 | spl0_24, inference(rat,[],[s301,s303,s306])).
+cnf(s331, plain, ~spl0_24, inference(rat,[],[s221,s282])).
+cnf(s332, plain, ~spl0_17, inference(rat,[],[s329,s331])).
+cnf(s333, plain, spl0_16, inference(rat,[],[s44,s327])).
+cnf(s334, plain, $false, inference(rat,[],[s42,s332,s333])).
+fof(f598,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s334])).
+% SZS output end Proof for t7_pnproc_1__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.179 s
+% Peak memory usage: 146 MB
+% Instructions burned: 960 (million)
+% ------------------------------
+% ------------------------------

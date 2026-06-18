@@ -1,0 +1,219 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t6_kurato_1__gen_008
+% SZS output start Proof for t6_kurato_1__gen_008
+fof(f5,negated_conjecture,(
+  r2_hidden(esk5_0,k2_kurato_1(esk3_0,esk4_0))),
+  file('t6_kurato_1__gen_008',i_0_30)).
+fof(f7,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X1 != k2_xboole_0(X2,X3) | ~r2_hidden(X0,X3)) )),
+  file('t6_kurato_1__gen_008',i_0_5)).
+fof(f8,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | k2_xboole_0(X2,X3) != X1 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f7])).
+fof(f18,negated_conjecture,(
+  ~r2_hidden(k2_pre_topc(esk3_0,esk5_0),k2_kurato_1(esk3_0,esk4_0)) | ~r2_hidden(k3_subset_1(u1_struct_0(esk3_0),esk5_0),k2_kurato_1(esk3_0,esk4_0))),
+  file('t6_kurato_1__gen_008',i_0_29)).
+fof(f39,axiom,(
+  ( ! [X2,X3,X0,X1,X8,X6,X7,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k5_enumset1(X2,X3,X4,X5,X6,X7,X8)) )),
+  file('t6_kurato_1__gen_008',i_0_22)).
+fof(f40,plain,(
+  ( ! [X2,X3,X0,X1,X8,X6,X7,X4,X5] : (r2_hidden(X0,X1) | X0 != X2 | k5_enumset1(X2,X3,X4,X5,X6,X7,X8) != X1) )),
+  inference(reorient_equations,[],[f39])).
+fof(f41,axiom,(
+  ( ! [X2,X3,X0,X1,X8,X6,X7,X4,X5] : (X0 = X1 | X0 = X2 | X0 = X3 | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | X8 != k5_enumset1(X7,X6,X5,X4,X3,X2,X1) | ~r2_hidden(X0,X8)) )),
+  file('t6_kurato_1__gen_008',i_0_23)).
+fof(f42,plain,(
+  ( ! [X2,X3,X0,X1,X8,X6,X7,X4,X5] : (X0 = X1 | X0 = X2 | X0 = X3 | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | k5_enumset1(X7,X6,X5,X4,X3,X2,X1) != X8 | ~r2_hidden(X0,X8)) )),
+  inference(reorient_equations,[],[f41])).
+fof(f60,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,k2_xboole_0(X1,X2))) )),
+  file('t6_kurato_1__gen_008',t6_kurato_1__gen_001)).
+fof(f61,plain,(
+  ( ! [X2,X0,X1] : (t6_kurato_1__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,k2_xboole_0(X1,X2)))) )),
+  inference(claim_definition,[],[f60])).
+fof(f62,axiom,(
+  ( ! [X2,X3,X0,X1,X6,X4,X5] : (r2_hidden(X0,X1) | k5_enumset1(X2,X3,X4,X5,X6,X2,X1) != k5_enumset1(X2,X3,X4,X5,X6,X0,X2)) )),
+  file('t6_kurato_1__gen_008',t6_kurato_1__gen_002)).
+fof(f63,plain,(
+  ( ! [X2,X3,X0,X1,X6,X4,X5] : (t6_kurato_1__gen_002 <=> (r2_hidden(X0,X1) | k5_enumset1(X2,X3,X4,X5,X6,X2,X1) != k5_enumset1(X2,X3,X4,X5,X6,X0,X2))) )),
+  inference(claim_definition,[],[f62])).
+fof(f76,plain,(
+  ! [X2,X1,X0] : (t6_kurato_1__gen_001 <=> (r2_hidden(X0,X1) | ~r2_hidden(X0,k2_xboole_0(X1,X2))))),
+  inference(closure,[],[f61])).
+fof(f77,plain,(
+  ! [X6,X5,X4,X3,X2,X1,X0] : (t6_kurato_1__gen_002 <=> (r2_hidden(X0,X1) | k5_enumset1(X2,X3,X4,X5,X6,X2,X1) != k5_enumset1(X2,X3,X4,X5,X6,X0,X2)))),
+  inference(closure,[],[f63])).
+fof(f84,plain,(
+  ! [X2,X1,X0] : ((t6_kurato_1__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,k2_xboole_0(X1,X2)))) & ((r2_hidden(X0,X1) | ~r2_hidden(X0,k2_xboole_0(X1,X2))) | ~t6_kurato_1__gen_001))),
+  inference(nnf_transformation,[],[f76])).
+fof(f85,plain,(
+  ! [X2,X1,X0] : ((t6_kurato_1__gen_001 | (~r2_hidden(X0,X1) & r2_hidden(X0,k2_xboole_0(X1,X2)))) & (r2_hidden(X0,X1) | ~r2_hidden(X0,k2_xboole_0(X1,X2)) | ~t6_kurato_1__gen_001))),
+  inference(flattening,[],[f84])).
+fof(f86,plain,(
+  ! [X0,X1,X2] : ((t6_kurato_1__gen_001 | (~r2_hidden(X2,X1) & r2_hidden(X2,k2_xboole_0(X1,X0)))) & (r2_hidden(X2,X1) | ~r2_hidden(X2,k2_xboole_0(X1,X0)) | ~t6_kurato_1__gen_001))),
+  inference(rectify,[],[f85])).
+fof(f87,plain,(
+  ! [X6,X5,X4,X3,X2,X1,X0] : ((t6_kurato_1__gen_002 | (~r2_hidden(X0,X1) & k5_enumset1(X2,X3,X4,X5,X6,X2,X1) = k5_enumset1(X2,X3,X4,X5,X6,X0,X2))) & ((r2_hidden(X0,X1) | k5_enumset1(X2,X3,X4,X5,X6,X2,X1) != k5_enumset1(X2,X3,X4,X5,X6,X0,X2)) | ~t6_kurato_1__gen_002))),
+  inference(nnf_transformation,[],[f77])).
+fof(f88,plain,(
+  ! [X6,X5,X4,X3,X2,X1,X0] : ((t6_kurato_1__gen_002 | (~r2_hidden(X0,X1) & k5_enumset1(X2,X3,X4,X5,X6,X2,X1) = k5_enumset1(X2,X3,X4,X5,X6,X0,X2))) & (r2_hidden(X0,X1) | k5_enumset1(X2,X3,X4,X5,X6,X2,X1) != k5_enumset1(X2,X3,X4,X5,X6,X0,X2) | ~t6_kurato_1__gen_002))),
+  inference(flattening,[],[f87])).
+fof(f89,plain,(
+  ! [X0,X1,X2,X3,X4,X5,X6] : ((t6_kurato_1__gen_002 | (~r2_hidden(X6,X5) & k5_enumset1(X4,X3,X2,X1,X0,X4,X5) = k5_enumset1(X4,X3,X2,X1,X0,X6,X4))) & (r2_hidden(X6,X5) | k5_enumset1(X4,X3,X2,X1,X0,X4,X5) != k5_enumset1(X4,X3,X2,X1,X0,X6,X4) | ~t6_kurato_1__gen_002))),
+  inference(rectify,[],[f88])).
+fof(f106,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,k2_xboole_0(X1,X0)) | ~t6_kurato_1__gen_001) )),
+  inference(cnf_transformation,[],[f86])).
+fof(f108,plain,(
+  ( ! [X2,X1] : (t6_kurato_1__gen_001 | ~r2_hidden(X2,X1)) )),
+  inference(cnf_transformation,[],[f86])).
+fof(f109,plain,(
+  ( ! [X2,X3,X0,X1,X6,X4,X5] : (r2_hidden(X6,X5) | k5_enumset1(X4,X3,X2,X1,X0,X4,X5) != k5_enumset1(X4,X3,X2,X1,X0,X6,X4) | ~t6_kurato_1__gen_002) )),
+  inference(cnf_transformation,[],[f89])).
+fof(f111,plain,(
+  ( ! [X6,X5] : (t6_kurato_1__gen_002 | ~r2_hidden(X6,X5)) )),
+  inference(cnf_transformation,[],[f89])).
+fof(f138,plain,(
+  ( ! [X2,X3,X0] : (r2_hidden(X0,k2_xboole_0(X2,X3)) | ~r2_hidden(X0,X3)) )),
+  inference(equality_resolution,[],[f8])).
+fof(f153,plain,(
+  ( ! [X2,X3,X1,X8,X6,X7,X4,X5] : (r2_hidden(X2,X1) | k5_enumset1(X2,X3,X4,X5,X6,X7,X8) != X1) )),
+  inference(equality_resolution,[],[f40])).
+fof(f154,plain,(
+  ( ! [X2,X3,X8,X6,X7,X4,X5] : (r2_hidden(X2,k5_enumset1(X2,X3,X4,X5,X6,X7,X8))) )),
+  inference(equality_resolution,[],[f153])).
+fof(f155,plain,(
+  ( ! [X2,X3,X0,X1,X6,X7,X4,X5] : (~r2_hidden(X0,k5_enumset1(X7,X6,X5,X4,X3,X2,X1)) | X0 = X2 | X0 = X3 | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | X0 = X1) )),
+  inference(equality_resolution,[],[f42])).
+fof(f275,definition,(
+  spl0_28 <=> ! [X2,X0] : ~r2_hidden(X2,X0)),
+  introduced(definition,[new_symbols(naming,[spl0_28])],[avatar_definition])).
+fof(f276,plain,(
+  ( ! [X2,X0] : (~r2_hidden(X2,X0)) ) | ~spl0_28),
+  inference(avatar_component_clause,[],[f275])).
+fof(f280,definition,(
+  spl0_29 <=> t6_kurato_1__gen_002),
+  introduced(definition,[new_symbols(naming,[spl0_29])],[avatar_definition])).
+fof(f284,definition,(
+  spl0_30 <=> ! [X5,X3,X4,X2,X0,X6,X1] : (r2_hidden(X6,X5) | k5_enumset1(X4,X3,X2,X1,X0,X4,X5) != k5_enumset1(X4,X3,X2,X1,X0,X6,X4))),
+  introduced(definition,[new_symbols(naming,[spl0_30])],[avatar_definition])).
+fof(f285,plain,(
+  ( ! [X2,X3,X0,X1,X6,X4,X5] : (k5_enumset1(X4,X3,X2,X1,X0,X4,X5) != k5_enumset1(X4,X3,X2,X1,X0,X6,X4) | r2_hidden(X6,X5)) ) | ~spl0_30),
+  inference(avatar_component_clause,[],[f284])).
+fof(f286,plain,(
+  ~spl0_29 | spl0_30),
+  inference(avatar_split_clause,[],[f109,f284,f280])).
+fof(f291,plain,(
+  spl0_28 | spl0_29),
+  inference(avatar_split_clause,[],[f111,f280,f275])).
+fof(f293,definition,(
+  spl0_32 <=> t6_kurato_1__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_32])],[avatar_definition])).
+fof(f297,definition,(
+  spl0_33 <=> ! [X2,X0,X1] : (r2_hidden(X2,X1) | ~r2_hidden(X2,k2_xboole_0(X1,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_33])],[avatar_definition])).
+fof(f298,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X2,k2_xboole_0(X1,X0)) | r2_hidden(X2,X1)) ) | ~spl0_33),
+  inference(avatar_component_clause,[],[f297])).
+fof(f299,plain,(
+  ~spl0_32 | spl0_33),
+  inference(avatar_split_clause,[],[f106,f297,f293])).
+fof(f301,plain,(
+  spl0_28 | spl0_32),
+  inference(avatar_split_clause,[],[f108,f293,f275])).
+fof(f303,definition,(
+  spl0_34 <=> r2_hidden(k3_subset_1(u1_struct_0(esk3_0),esk5_0),k2_kurato_1(esk3_0,esk4_0))),
+  introduced(definition,[new_symbols(naming,[spl0_34])],[avatar_definition])).
+fof(f305,plain,(
+  ~r2_hidden(k3_subset_1(u1_struct_0(esk3_0),esk5_0),k2_kurato_1(esk3_0,esk4_0)) | spl0_34),
+  inference(avatar_component_clause,[],[f303])).
+fof(f307,definition,(
+  spl0_35 <=> r2_hidden(k2_pre_topc(esk3_0,esk5_0),k2_kurato_1(esk3_0,esk4_0))),
+  introduced(definition,[new_symbols(naming,[spl0_35])],[avatar_definition])).
+fof(f309,plain,(
+  ~r2_hidden(k2_pre_topc(esk3_0,esk5_0),k2_kurato_1(esk3_0,esk4_0)) | spl0_35),
+  inference(avatar_component_clause,[],[f307])).
+fof(f310,plain,(
+  ~spl0_34 | ~spl0_35),
+  inference(avatar_split_clause,[],[f18,f307,f303])).
+fof(f332,plain,(
+  $false | ~spl0_28),
+  inference(backward_subsumption_resolution,[],[f5,f276])).
+fof(f345,plain,(
+  ~spl0_28),
+  inference(avatar_contradiction_clause,[],[f332])).
+fof(f434,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | ~r2_hidden(X0,X2)) ) | ~spl0_33),
+  inference(resolution,[],[f298,f138])).
+fof(f447,plain,(
+  ( ! [X2,X3,X0,X1,X8,X6,X7,X4,X5] : (~r2_hidden(X0,X1) | X0 = X2 | X0 = X3 | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(resolution,[],[f434,f155])).
+fof(f450,plain,(
+  ( ! [X0] : (~r2_hidden(k2_pre_topc(esk3_0,esk5_0),X0)) ) | (~spl0_33 | spl0_35)),
+  inference(resolution,[],[f434,f309])).
+fof(f452,plain,(
+  ( ! [X3,X0,X1,X8,X6,X7,X4,X5] : (~r2_hidden(X0,X1) | X0 = X3 | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f447])).
+fof(f453,plain,(
+  ( ! [X0,X1,X8,X6,X7,X4,X5] : (~r2_hidden(X0,X1) | X0 = X4 | X0 = X5 | X0 = X6 | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f452])).
+fof(f454,plain,(
+  ( ! [X0,X1,X8,X6,X7,X5] : (~r2_hidden(X0,X1) | X0 = X5 | X0 = X6 | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f453])).
+fof(f455,plain,(
+  ( ! [X0,X1,X8,X6,X7] : (~r2_hidden(X0,X1) | X0 = X6 | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f454])).
+fof(f456,plain,(
+  ( ! [X0,X1,X8,X7] : (~r2_hidden(X0,X1) | X0 = X7 | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f455])).
+fof(f457,plain,(
+  ( ! [X0,X1,X8] : (~r2_hidden(X0,X1) | X0 = X8) ) | ~spl0_33),
+  inference(condensation,[],[f456])).
+fof(f509,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_33),
+  inference(resolution,[],[f457,f154])).
+fof(f523,plain,(
+  ( ! [X6,X5] : (r2_hidden(X6,X5)) ) | (~spl0_30 | ~spl0_33)),
+  inference(backward_subsumption_resolution,[],[f285,f509])).
+fof(f532,plain,(
+  $false | (~spl0_30 | ~spl0_33 | spl0_35)),
+  inference(backward_subsumption_resolution,[],[f450,f523])).
+fof(f543,plain,(
+  ~spl0_30 | ~spl0_33 | spl0_35),
+  inference(avatar_contradiction_clause,[],[f532])).
+fof(f544,plain,(
+  $false | (~spl0_30 | ~spl0_33 | spl0_34)),
+  inference(forward_subsumption_resolution,[],[f305,f523])).
+fof(f545,plain,(
+  ~spl0_30 | ~spl0_33 | spl0_34),
+  inference(avatar_contradiction_clause,[],[f544])).
+cnf(s54, plain, ~spl0_29 | spl0_30, inference(sat_conversion,[],[f286])).
+cnf(s58, plain, spl0_28 | spl0_29, inference(sat_conversion,[],[f291])).
+cnf(s60, plain, ~spl0_32 | spl0_33, inference(sat_conversion,[],[f299])).
+cnf(s64, plain, spl0_28 | spl0_32, inference(sat_conversion,[],[f301])).
+cnf(s87, plain, ~spl0_34 | ~spl0_35, inference(sat_conversion,[],[f310])).
+cnf(s125, plain, ~spl0_28, inference(sat_conversion,[],[f345])).
+cnf(s229, plain, ~spl0_30 | ~spl0_33 | spl0_35, inference(sat_conversion,[],[f543])).
+cnf(s230, plain, ~spl0_30 | ~spl0_33 | spl0_34, inference(sat_conversion,[],[f545])).
+cnf(s231, plain, spl0_32, inference(rat,[],[s64,s125])).
+cnf(s232, plain, spl0_33, inference(rat,[],[s60,s231])).
+cnf(s233, plain, spl0_29, inference(rat,[],[s58,s125])).
+cnf(s234, plain, spl0_30, inference(rat,[],[s54,s233])).
+cnf(s235, plain, spl0_34, inference(rat,[],[s230,s232,s234])).
+cnf(s236, plain, spl0_35, inference(rat,[],[s229,s232,s234])).
+cnf(s237, plain, $false, inference(rat,[],[s87,s236,s235])).
+fof(f546,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s237])).
+% SZS output end Proof for t6_kurato_1__gen_008
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.218 s
+% Peak memory usage: 146 MB
+% Instructions burned: 952 (million)
+% ------------------------------
+% ------------------------------

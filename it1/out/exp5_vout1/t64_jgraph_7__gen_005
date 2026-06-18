@@ -1,0 +1,138 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t64_jgraph_7__gen_005
+% SZS output start Proof for t64_jgraph_7__gen_005
+fof(f9,negated_conjecture,(
+  v1_xreal_0(esk4_0)),
+  file('t64_jgraph_7__gen_005',i_0_145)).
+fof(f10,negated_conjecture,(
+  v1_xreal_0(esk5_0)),
+  file('t64_jgraph_7__gen_005',i_0_144)).
+fof(f57,negated_conjecture,(
+  ~r1_xxreal_0(esk5_0,esk4_0)),
+  file('t64_jgraph_7__gen_005',i_0_129)).
+fof(f63,axiom,(
+  ( ! [X0] : (v1_xxreal_0(X0) | ~v1_xreal_0(X0)) )),
+  file('t64_jgraph_7__gen_005',i_0_11)).
+fof(f84,axiom,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X0) | ~v1_xxreal_0(X1) | ~v1_xxreal_0(X0)) )),
+  file('t64_jgraph_7__gen_005',i_0_83)).
+fof(f97,axiom,(
+  ( ! [X0,X1] : (v1_xreal_0(k6_xcmplx_0(X0,X1)) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) )),
+  file('t64_jgraph_7__gen_005',i_0_55)).
+fof(f128,axiom,(
+  ( ! [X0,X1] : (~r1_xxreal_0(k6_xcmplx_0(X0,X1),k6_numbers) | ~v1_xreal_0(X0) | ~v1_xreal_0(X1) | r1_xxreal_0(X0,X1)) )),
+  file('t64_jgraph_7__gen_005',i_0_113)).
+fof(f168,axiom,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)) )),
+  file('t64_jgraph_7__gen_005',t64_jgraph_7__gen_001)).
+fof(f169,plain,(
+  ( ! [X0] : (t64_jgraph_7__gen_001 <=> (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0))) )),
+  inference(claim_definition,[],[f168])).
+fof(f178,plain,(
+  ! [X0] : (t64_jgraph_7__gen_001 <=> (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)))),
+  inference(closure,[],[f169])).
+fof(f183,plain,(
+  ! [X0] : ((t64_jgraph_7__gen_001 | (~r1_xxreal_0(X0,k6_numbers) & ~r1_xxreal_0(X0,k6_numbers) & v1_xreal_0(X0))) & ((r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)) | ~t64_jgraph_7__gen_001))),
+  inference(nnf_transformation,[],[f178])).
+fof(f184,plain,(
+  ! [X0] : ((t64_jgraph_7__gen_001 | (~r1_xxreal_0(X0,k6_numbers) & ~r1_xxreal_0(X0,k6_numbers) & v1_xreal_0(X0))) & (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0) | ~t64_jgraph_7__gen_001))),
+  inference(flattening,[],[f183])).
+fof(f197,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0) | ~t64_jgraph_7__gen_001) )),
+  inference(cnf_transformation,[],[f184])).
+fof(f198,plain,(
+  ( ! [X0] : (t64_jgraph_7__gen_001 | v1_xreal_0(X0)) )),
+  inference(cnf_transformation,[],[f184])).
+fof(f200,plain,(
+  ( ! [X0] : (t64_jgraph_7__gen_001 | ~r1_xxreal_0(X0,k6_numbers)) )),
+  inference(cnf_transformation,[],[f184])).
+fof(f227,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0) | ~t64_jgraph_7__gen_001) )),
+  inference(duplicate_literal_removal,[],[f197])).
+fof(f228,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,X0) | ~v1_xxreal_0(X0)) )),
+  inference(condensation,[],[f84])).
+fof(f238,definition,(
+  spl0_3 <=> ! [X1] : v1_xreal_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f239,plain,(
+  ( ! [X1] : (v1_xreal_0(X1)) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f238])).
+fof(f247,definition,(
+  spl0_5 <=> ! [X1] : ~r1_xxreal_0(X1,k6_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f248,plain,(
+  ( ! [X1] : (~r1_xxreal_0(X1,k6_numbers)) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f247])).
+fof(f255,definition,(
+  spl0_7 <=> ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0))),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f256,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,k6_numbers) | ~v1_xreal_0(X0)) ) | ~spl0_7),
+  inference(avatar_component_clause,[],[f255])).
+fof(f301,definition,(
+  spl0_16 <=> t64_jgraph_7__gen_001),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f304,plain,(
+  ~spl0_16 | spl0_7),
+  inference(avatar_split_clause,[],[f227,f255,f301])).
+fof(f305,plain,(
+  spl0_3 | spl0_16),
+  inference(avatar_split_clause,[],[f198,f301,f238])).
+fof(f307,plain,(
+  spl0_5 | spl0_16),
+  inference(avatar_split_clause,[],[f200,f301,f247])).
+fof(f347,plain,(
+  ( ! [X0] : (v1_xxreal_0(X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f63,f239])).
+fof(f576,plain,(
+  ( ! [X0,X1] : (~v1_xreal_0(X0) | ~v1_xreal_0(X1) | r1_xxreal_0(X0,X1) | ~v1_xreal_0(k6_xcmplx_0(X0,X1))) ) | ~spl0_7),
+  inference(resolution,[],[f128,f256])).
+fof(f577,plain,(
+  ( ! [X0,X1] : (r1_xxreal_0(X0,X1) | ~v1_xreal_0(X1) | ~v1_xreal_0(X0)) ) | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f576,f97])).
+fof(f578,plain,(
+  ~v1_xreal_0(esk4_0) | ~v1_xreal_0(esk5_0) | ~spl0_7),
+  inference(resolution,[],[f577,f57])).
+fof(f585,plain,(
+  ~v1_xreal_0(esk5_0) | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f578,f9])).
+fof(f586,plain,(
+  $false | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f585,f10])).
+fof(f587,plain,(
+  ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f586])).
+fof(f621,plain,(
+  ( ! [X0] : (r1_xxreal_0(X0,X0)) ) | ~spl0_3),
+  inference(backward_subsumption_resolution,[],[f228,f347])).
+fof(f1072,plain,(
+  $false | (~spl0_3 | ~spl0_5)),
+  inference(resolution,[],[f621,f248])).
+fof(f1077,plain,(
+  ~spl0_3 | ~spl0_5),
+  inference(avatar_contradiction_clause,[],[f1072])).
+cnf(s47, plain, spl0_7 | ~spl0_16, inference(sat_conversion,[],[f304])).
+cnf(s49, plain, spl0_3 | spl0_16, inference(sat_conversion,[],[f305])).
+cnf(s53, plain, spl0_5 | spl0_16, inference(sat_conversion,[],[f307])).
+cnf(s391, plain, ~spl0_7, inference(sat_conversion,[],[f587])).
+cnf(s634, plain, ~spl0_3 | ~spl0_5, inference(sat_conversion,[],[f1077])).
+cnf(s636, plain, ~spl0_16, inference(rat,[],[s47,s391])).
+cnf(s637, plain, spl0_5, inference(rat,[],[s53,s636])).
+cnf(s638, plain, spl0_3, inference(rat,[],[s49,s636])).
+cnf(s639, plain, $false, inference(rat,[],[s634,s637,s638])).
+fof(f1078,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s639])).
+% SZS output end Proof for t64_jgraph_7__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.226 s
+% Peak memory usage: 148 MB
+% Instructions burned: 1106 (million)
+% ------------------------------
+% ------------------------------

@@ -1,0 +1,182 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t43_convex4__gen_001
+% SZS output start Proof for t43_convex4__gen_001
+fof(f1,negated_conjecture,(
+  v1_xreal_0(esk2_0)),
+  file('t43_convex4__gen_001',unknown)).
+fof(f2,negated_conjecture,(
+  v1_xcmplx_0(esk3_0)),
+  file('t43_convex4__gen_001',unknown)).
+fof(f3,negated_conjecture,(
+  k4_complex1(k3_xcmplx_0(esk2_0,esk3_0)) != k4_real_1(esk2_0,k4_complex1(esk3_0))),
+  file('t43_convex4__gen_001',unknown)).
+fof(f4,axiom,(
+  ( ! [X0] : (v1_xcmplx_0(X0) | ~v1_xreal_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f5,axiom,(
+  ( ! [X0] : (k1_complex1(X0) = k3_complex1(X0) | ~v1_xcmplx_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f6,axiom,(
+  ( ! [X0] : (k4_complex1(X0) = k2_complex1(X0) | ~v1_xcmplx_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f7,axiom,(
+  ( ! [X0] : (v1_xreal_0(k2_complex1(X0)) | ~v1_xcmplx_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f8,axiom,(
+  ( ! [X0] : (r2_hidden(X0,k1_numbers) | ~v1_xreal_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f9,axiom,(
+  ( ! [X0] : (~r2_hidden(X0,k1_numbers) | v1_xreal_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f10,axiom,(
+  ( ! [X0] : (m1_subset_1(k3_complex1(X0),k1_numbers) | ~v1_xcmplx_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f11,axiom,(
+  ( ! [X0] : (m1_subset_1(k4_complex1(X0),k1_numbers) | ~v1_xcmplx_0(X0)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f14,axiom,(
+  ( ! [X0,X1] : (X0 = X1 | X0 != k1_complex1(X1) | ~v1_xcmplx_0(X1) | ~r2_hidden(X1,k1_numbers)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f15,plain,(
+  ( ! [X0,X1] : (X0 = X1 | k1_complex1(X1) != X0 | ~v1_xcmplx_0(X1) | ~r2_hidden(X1,k1_numbers)) )),
+  inference(reorient_equations,[],[f14])).
+fof(f18,axiom,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,X1) = k8_real_1(X0,X1) | ~v1_xreal_0(X1) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f19,axiom,(
+  ( ! [X0,X1] : (k4_real_1(X0,X1) = k3_xcmplx_0(X0,X1) | ~v1_xreal_0(X0) | ~m1_subset_1(X1,k1_numbers)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f20,plain,(
+  ( ! [X0,X1] : (k3_xcmplx_0(X0,X1) = k4_real_1(X0,X1) | ~v1_xreal_0(X0) | ~m1_subset_1(X1,k1_numbers)) )),
+  inference(reorient_equations,[],[f19])).
+fof(f26,axiom,(
+  ( ! [X0,X1] : (k4_complex1(k3_xcmplx_0(X0,X1)) = k8_real_1(X0,k4_complex1(X1)) | ~v1_xcmplx_0(X1) | ~m1_subset_1(X0,k1_numbers)) )),
+  file('t43_convex4__gen_001',unknown)).
+fof(f47,plain,(
+  ( ! [X1] : (k1_complex1(X1) = X1 | ~v1_xcmplx_0(X1) | ~r2_hidden(X1,k1_numbers)) )),
+  inference(equality_resolution,[],[f15])).
+fof(f204,plain,(
+  ( ! [X1] : (k1_complex1(X1) = X1 | ~r2_hidden(X1,k1_numbers)) )),
+  inference(global_subsumption,[],[f47,f4,f9])).
+fof(f213,plain,(
+  k4_complex1(k3_xcmplx_0(esk2_0,esk3_0)) != k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) | ~v1_xreal_0(esk2_0) | ~m1_subset_1(k4_complex1(esk3_0),k1_numbers)),
+  inference(superposition,[],[f3,f20])).
+fof(f214,plain,(
+  k4_complex1(k3_xcmplx_0(esk2_0,esk3_0)) != k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) | ~m1_subset_1(k4_complex1(esk3_0),k1_numbers)),
+  inference(forward_subsumption_resolution,[],[f213,f1])).
+fof(f216,definition,(
+  spl0_8 <=> m1_subset_1(k4_complex1(esk3_0),k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_8])],[avatar_definition])).
+fof(f218,plain,(
+  ~m1_subset_1(k4_complex1(esk3_0),k1_numbers) | spl0_8),
+  inference(avatar_component_clause,[],[f216])).
+fof(f220,definition,(
+  spl0_9 <=> k4_complex1(k3_xcmplx_0(esk2_0,esk3_0)) = k3_xcmplx_0(esk2_0,k4_complex1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_9])],[avatar_definition])).
+fof(f222,plain,(
+  k4_complex1(k3_xcmplx_0(esk2_0,esk3_0)) != k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) | spl0_9),
+  inference(avatar_component_clause,[],[f220])).
+fof(f223,plain,(
+  ~spl0_8 | ~spl0_9),
+  inference(avatar_split_clause,[],[f214,f220,f216])).
+fof(f227,plain,(
+  ~v1_xcmplx_0(esk3_0) | spl0_8),
+  inference(resolution,[],[f11,f218])).
+fof(f229,plain,(
+  $false | spl0_8),
+  inference(forward_subsumption_resolution,[],[f227,f2])).
+fof(f230,plain,(
+  spl0_8),
+  inference(avatar_contradiction_clause,[],[f229])).
+fof(f232,plain,(
+  k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) != k8_real_1(esk2_0,k4_complex1(esk3_0)) | ~v1_xcmplx_0(esk3_0) | ~m1_subset_1(esk2_0,k1_numbers) | spl0_9),
+  inference(superposition,[],[f222,f26])).
+fof(f233,plain,(
+  k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) != k8_real_1(esk2_0,k4_complex1(esk3_0)) | ~m1_subset_1(esk2_0,k1_numbers) | spl0_9),
+  inference(forward_subsumption_resolution,[],[f232,f2])).
+fof(f235,definition,(
+  spl0_10 <=> m1_subset_1(esk2_0,k1_numbers)),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f236,plain,(
+  m1_subset_1(esk2_0,k1_numbers) | ~spl0_10),
+  inference(avatar_component_clause,[],[f235])).
+fof(f237,plain,(
+  ~m1_subset_1(esk2_0,k1_numbers) | spl0_10),
+  inference(avatar_component_clause,[],[f235])).
+fof(f248,definition,(
+  spl0_13 <=> k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) = k8_real_1(esk2_0,k4_complex1(esk3_0))),
+  introduced(definition,[new_symbols(naming,[spl0_13])],[avatar_definition])).
+fof(f250,plain,(
+  k3_xcmplx_0(esk2_0,k4_complex1(esk3_0)) != k8_real_1(esk2_0,k4_complex1(esk3_0)) | spl0_13),
+  inference(avatar_component_clause,[],[f248])).
+fof(f251,plain,(
+  ~spl0_10 | ~spl0_13 | spl0_9),
+  inference(avatar_split_clause,[],[f233,f220,f248,f235])).
+fof(f275,plain,(
+  ( ! [X0] : (m1_subset_1(k1_complex1(X0),k1_numbers) | ~v1_xcmplx_0(X0) | ~v1_xcmplx_0(X0)) )),
+  inference(superposition,[],[f10,f5])).
+fof(f276,plain,(
+  ( ! [X0] : (m1_subset_1(k1_complex1(X0),k1_numbers) | ~v1_xcmplx_0(X0)) )),
+  inference(duplicate_literal_removal,[],[f275])).
+fof(f289,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers) | ~v1_xcmplx_0(X0) | ~r2_hidden(X0,k1_numbers)) )),
+  inference(superposition,[],[f276,f204])).
+fof(f290,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_numbers) | ~r2_hidden(X0,k1_numbers)) )),
+  inference(global_subsumption,[],[f289,f4,f9])).
+fof(f328,plain,(
+  ~r2_hidden(esk2_0,k1_numbers) | spl0_10),
+  inference(resolution,[],[f290,f237])).
+fof(f330,plain,(
+  ~v1_xreal_0(esk2_0) | spl0_10),
+  inference(resolution,[],[f328,f8])).
+fof(f331,plain,(
+  $false | spl0_10),
+  inference(forward_subsumption_resolution,[],[f330,f1])).
+fof(f332,plain,(
+  spl0_10),
+  inference(avatar_contradiction_clause,[],[f331])).
+fof(f343,plain,(
+  k8_real_1(esk2_0,k4_complex1(esk3_0)) != k8_real_1(esk2_0,k4_complex1(esk3_0)) | ~v1_xreal_0(k4_complex1(esk3_0)) | ~m1_subset_1(esk2_0,k1_numbers) | spl0_13),
+  inference(superposition,[],[f250,f18])).
+fof(f344,plain,(
+  ~v1_xreal_0(k4_complex1(esk3_0)) | ~m1_subset_1(esk2_0,k1_numbers) | spl0_13),
+  inference(trivial_inequality_removal,[],[f343])).
+fof(f345,plain,(
+  ~v1_xreal_0(k4_complex1(esk3_0)) | (~spl0_10 | spl0_13)),
+  inference(forward_subsumption_resolution,[],[f344,f236])).
+fof(f347,plain,(
+  ~v1_xreal_0(k2_complex1(esk3_0)) | ~v1_xcmplx_0(esk3_0) | (~spl0_10 | spl0_13)),
+  inference(superposition,[],[f345,f6])).
+fof(f348,plain,(
+  ~v1_xcmplx_0(esk3_0) | (~spl0_10 | spl0_13)),
+  inference(forward_subsumption_resolution,[],[f347,f7])).
+fof(f349,plain,(
+  $false | (~spl0_10 | spl0_13)),
+  inference(forward_subsumption_resolution,[],[f348,f2])).
+fof(f350,plain,(
+  ~spl0_10 | spl0_13),
+  inference(avatar_contradiction_clause,[],[f349])).
+cnf(s137, plain, ~spl0_8 | ~spl0_9, inference(sat_conversion,[],[f223])).
+cnf(s141, plain, spl0_8, inference(sat_conversion,[],[f230])).
+cnf(s147, plain, spl0_9 | ~spl0_10 | ~spl0_13, inference(sat_conversion,[],[f251])).
+cnf(s188, plain, spl0_10, inference(sat_conversion,[],[f332])).
+cnf(s196, plain, ~spl0_10 | spl0_13, inference(sat_conversion,[],[f350])).
+cnf(s197, plain, spl0_13, inference(rat,[],[s196,s188])).
+cnf(s198, plain, spl0_9, inference(rat,[],[s147,s197,s188])).
+cnf(s199, plain, $false, inference(rat,[],[s137,s198,s141])).
+fof(f351,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s199])).
+% SZS output end Proof for t43_convex4__gen_001
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.202 s
+% Peak memory usage: 146 MB
+% Instructions burned: 969 (million)
+% ------------------------------
+% ------------------------------

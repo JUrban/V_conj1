@@ -1,0 +1,129 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t34_topgen_2__gen_005
+% SZS output start Proof for t34_topgen_2__gen_005
+fof(f1,axiom,(
+  ( ! [X0] : (v1_card_1(k1_card_1(X0))) )),
+  file('t34_topgen_2__gen_005',i_0_6)).
+fof(f4,axiom,(
+  ( ! [X0,X1] : (l1_pre_topc(k5_topgen_2(X0,X1))) )),
+  file('t34_topgen_2__gen_005',i_0_7)).
+fof(f8,negated_conjecture,(
+  ~v1_finset_1(esk4_0)),
+  file('t34_topgen_2__gen_005',i_0_25)).
+fof(f9,negated_conjecture,(
+  k2_waybel23(k5_topgen_2(esk4_0,esk5_0)) != k1_card_1(esk4_0)),
+  file('t34_topgen_2__gen_005',i_0_24)).
+fof(f10,axiom,(
+  ( ! [X0] : (v3_ordinal1(X0) | ~v1_card_1(X0)) )),
+  file('t34_topgen_2__gen_005',i_0_1)).
+fof(f12,axiom,(
+  ( ! [X0,X1] : (r1_tarski(X0,X1) | X0 != X1) )),
+  file('t34_topgen_2__gen_005',i_0_5)).
+fof(f13,axiom,(
+  ( ! [X0] : (k1_card_1(esk3_1(X0)) = k2_waybel23(X0) | ~l1_pre_topc(X0)) )),
+  file('t34_topgen_2__gen_005',i_0_20)).
+fof(f16,axiom,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | X0 = X1 | ~r1_tarski(X0,X1)) )),
+  file('t34_topgen_2__gen_005',i_0_3)).
+fof(f34,axiom,(
+  ( ! [X0,X1] : (v1_finset_1(X0) | ~v3_ordinal1(k1_card_1(X0)) | ~r1_tarski(X1,k1_card_1(X0))) )),
+  file('t34_topgen_2__gen_005',t34_topgen_2__gen_005)).
+fof(f35,plain,(
+  ( ! [X0,X1] : (t34_topgen_2__gen_005 <=> (v1_finset_1(X0) | ~v3_ordinal1(k1_card_1(X0)) | ~r1_tarski(X1,k1_card_1(X0)))) )),
+  inference(claim_definition,[],[f34])).
+fof(f40,plain,(
+  ! [X1,X0] : (t34_topgen_2__gen_005 <=> (v1_finset_1(X0) | ~v3_ordinal1(k1_card_1(X0)) | ~r1_tarski(X1,k1_card_1(X0))))),
+  inference(closure,[],[f35])).
+fof(f53,plain,(
+  ! [X1,X0] : ((t34_topgen_2__gen_005 | (~v1_finset_1(X0) & v3_ordinal1(k1_card_1(X0)) & r1_tarski(X1,k1_card_1(X0)))) & ((v1_finset_1(X0) | ~v3_ordinal1(k1_card_1(X0)) | ~r1_tarski(X1,k1_card_1(X0))) | ~t34_topgen_2__gen_005))),
+  inference(nnf_transformation,[],[f40])).
+fof(f54,plain,(
+  ! [X1,X0] : ((t34_topgen_2__gen_005 | (~v1_finset_1(X0) & v3_ordinal1(k1_card_1(X0)) & r1_tarski(X1,k1_card_1(X0)))) & (v1_finset_1(X0) | ~v3_ordinal1(k1_card_1(X0)) | ~r1_tarski(X1,k1_card_1(X0)) | ~t34_topgen_2__gen_005))),
+  inference(flattening,[],[f53])).
+fof(f55,plain,(
+  ! [X0,X1] : ((t34_topgen_2__gen_005 | (~v1_finset_1(X1) & v3_ordinal1(k1_card_1(X1)) & r1_tarski(X0,k1_card_1(X1)))) & (v1_finset_1(X1) | ~v3_ordinal1(k1_card_1(X1)) | ~r1_tarski(X0,k1_card_1(X1)) | ~t34_topgen_2__gen_005))),
+  inference(rectify,[],[f54])).
+fof(f70,plain,(
+  ( ! [X0,X1] : (v1_finset_1(X1) | ~v3_ordinal1(k1_card_1(X1)) | ~r1_tarski(X0,k1_card_1(X1)) | ~t34_topgen_2__gen_005) )),
+  inference(cnf_transformation,[],[f55])).
+fof(f71,plain,(
+  ( ! [X0,X1] : (t34_topgen_2__gen_005 | r1_tarski(X0,k1_card_1(X1))) )),
+  inference(cnf_transformation,[],[f55])).
+fof(f75,plain,(
+  ( ! [X1] : (r1_tarski(X1,X1)) )),
+  inference(equality_resolution,[],[f12])).
+fof(f78,definition,(
+  spl0_1 <=> t34_topgen_2__gen_005),
+  introduced(definition,[new_symbols(naming,[spl0_1])],[avatar_definition])).
+fof(f82,definition,(
+  spl0_2 <=> ! [X0,X1] : (v1_finset_1(X1) | ~r1_tarski(X0,k1_card_1(X1)) | ~v3_ordinal1(k1_card_1(X1)))),
+  introduced(definition,[new_symbols(naming,[spl0_2])],[avatar_definition])).
+fof(f83,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X0,k1_card_1(X1)) | v1_finset_1(X1) | ~v3_ordinal1(k1_card_1(X1))) ) | ~spl0_2),
+  inference(avatar_component_clause,[],[f82])).
+fof(f84,plain,(
+  ~spl0_1 | spl0_2),
+  inference(avatar_split_clause,[],[f70,f82,f78])).
+fof(f86,definition,(
+  spl0_3 <=> ! [X0,X1] : r1_tarski(X0,k1_card_1(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_3])],[avatar_definition])).
+fof(f87,plain,(
+  ( ! [X0,X1] : (r1_tarski(X0,k1_card_1(X1))) ) | ~spl0_3),
+  inference(avatar_component_clause,[],[f86])).
+fof(f88,plain,(
+  spl0_3 | spl0_1),
+  inference(avatar_split_clause,[],[f71,f78,f86])).
+fof(f176,plain,(
+  ~r1_tarski(k2_waybel23(k5_topgen_2(esk4_0,esk5_0)),k1_card_1(esk4_0)) | ~r1_tarski(k1_card_1(esk4_0),k2_waybel23(k5_topgen_2(esk4_0,esk5_0)))),
+  inference(extensionality_resolution,[],[f16,f9])).
+fof(f180,plain,(
+  ~r1_tarski(k1_card_1(esk4_0),k2_waybel23(k5_topgen_2(esk4_0,esk5_0))) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f176,f87])).
+fof(f183,plain,(
+  ~r1_tarski(k1_card_1(esk4_0),k1_card_1(esk3_1(k5_topgen_2(esk4_0,esk5_0)))) | ~l1_pre_topc(k5_topgen_2(esk4_0,esk5_0)) | ~spl0_3),
+  inference(superposition,[],[f180,f13])).
+fof(f186,plain,(
+  ~l1_pre_topc(k5_topgen_2(esk4_0,esk5_0)) | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f183,f87])).
+fof(f187,plain,(
+  $false | ~spl0_3),
+  inference(forward_subsumption_resolution,[],[f186,f4])).
+fof(f188,plain,(
+  ~spl0_3),
+  inference(avatar_contradiction_clause,[],[f187])).
+fof(f217,plain,(
+  ( ! [X0] : (~v3_ordinal1(k1_card_1(X0)) | v1_finset_1(X0)) ) | ~spl0_2),
+  inference(resolution,[],[f83,f75])).
+fof(f225,plain,(
+  ( ! [X0] : (v1_finset_1(X0) | ~v1_card_1(k1_card_1(X0))) ) | ~spl0_2),
+  inference(resolution,[],[f217,f10])).
+fof(f226,plain,(
+  ( ! [X0] : (v1_finset_1(X0)) ) | ~spl0_2),
+  inference(forward_subsumption_resolution,[],[f225,f1])).
+fof(f227,plain,(
+  $false | ~spl0_2),
+  inference(backward_subsumption_resolution,[],[f8,f226])).
+fof(f228,plain,(
+  ~spl0_2),
+  inference(avatar_contradiction_clause,[],[f227])).
+cnf(s2, plain, ~spl0_1 | spl0_2, inference(sat_conversion,[],[f84])).
+cnf(s4, plain, spl0_1 | spl0_3, inference(sat_conversion,[],[f88])).
+cnf(s85, plain, ~spl0_3, inference(sat_conversion,[],[f188])).
+cnf(s113, plain, ~spl0_2, inference(sat_conversion,[],[f228])).
+cnf(s118, plain, spl0_1, inference(rat,[],[s4,s85])).
+cnf(s119, plain, $false, inference(rat,[],[s2,s113,s118])).
+fof(f229,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s119])).
+% SZS output end Proof for t34_topgen_2__gen_005
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.179 s
+% Peak memory usage: 146 MB
+% Instructions burned: 899 (million)
+% ------------------------------
+% ------------------------------

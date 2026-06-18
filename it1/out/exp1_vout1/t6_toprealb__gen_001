@@ -1,0 +1,149 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t6_toprealb__gen_001
+% SZS output start Proof for t6_toprealb__gen_001
+fof(f1,axiom,(
+  k3_topmetr = k2_topalg_2),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f2,axiom,(
+  u1_struct_0(k3_topmetr) = k1_numbers),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f3,axiom,(
+  l1_pre_topc(k3_topmetr)),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f4,axiom,(
+  v1_pre_topc(k3_topmetr)),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f9,negated_conjecture,(
+  k1_relset_1(k1_numbers,esk1_0) = k1_numbers),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f10,plain,(
+  k1_numbers = k1_relset_1(k1_numbers,esk1_0)),
+  inference(reorient_equations,[],[f9])).
+fof(f11,axiom,(
+  m1_pre_topc(k2_topalg_2,k3_topmetr)),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f14,negated_conjecture,(
+  k1_pre_topc(k2_topalg_2,k5_toprealb(k1_relset_1(k1_numbers,esk1_0))) != k2_topalg_2),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f15,plain,(
+  k2_topalg_2 != k1_pre_topc(k2_topalg_2,k5_toprealb(k1_relset_1(k1_numbers,esk1_0)))),
+  inference(reorient_equations,[],[f14])).
+fof(f16,axiom,(
+  ( ! [X0] : (l1_struct_0(X0) | ~l1_pre_topc(X0)) )),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f17,axiom,(
+  ( ! [X0] : (k2_struct_0(X0) = u1_struct_0(X0) | ~l1_struct_0(X0)) )),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f18,axiom,(
+  ( ! [X0] : (k5_toprealb(X0) = X0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_numbers))) )),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f19,axiom,(
+  ( ! [X0] : (m1_subset_1(k2_struct_0(X0),k1_zfmisc_1(u1_struct_0(X0))) | ~l1_struct_0(X0)) )),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f20,axiom,(
+  ( ! [X2,X0,X1] : (X0 = k1_pre_topc(X1,X2) | k2_struct_0(X0) != X2 | ~l1_pre_topc(X1) | ~v1_pre_topc(X0) | ~m1_pre_topc(X0,X1) | ~m1_subset_1(X2,k1_zfmisc_1(u1_struct_0(X1)))) )),
+  file('t6_toprealb__gen_001',unknown)).
+fof(f21,plain,(
+  ( ! [X2,X0,X1] : (k1_pre_topc(X1,X2) = X0 | k2_struct_0(X0) != X2 | ~l1_pre_topc(X1) | ~v1_pre_topc(X0) | ~m1_pre_topc(X0,X1) | ~m1_subset_1(X2,k1_zfmisc_1(u1_struct_0(X1)))) )),
+  inference(reorient_equations,[],[f20])).
+fof(f33,plain,(
+  ( ! [X0,X1] : (~m1_subset_1(k2_struct_0(X0),k1_zfmisc_1(u1_struct_0(X1))) | ~l1_pre_topc(X1) | ~v1_pre_topc(X0) | ~m1_pre_topc(X0,X1) | k1_pre_topc(X1,k2_struct_0(X0)) = X0) )),
+  inference(equality_resolution,[],[f21])).
+fof(f59,plain,(
+  k2_topalg_2 != k1_pre_topc(k2_topalg_2,k5_toprealb(k1_numbers))),
+  inference(backward_demodulation,[],[f15,f10])).
+fof(f62,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_zfmisc_1(u1_struct_0(k3_topmetr))) | k5_toprealb(X0) = X0) )),
+  inference(backward_demodulation,[],[f18,f2])).
+fof(f63,plain,(
+  m1_pre_topc(k3_topmetr,k3_topmetr)),
+  inference(backward_demodulation,[],[f11,f1])).
+fof(f64,plain,(
+  k2_topalg_2 != k1_pre_topc(k2_topalg_2,k5_toprealb(u1_struct_0(k3_topmetr)))),
+  inference(forward_demodulation,[],[f59,f2])).
+fof(f65,plain,(
+  k3_topmetr != k1_pre_topc(k3_topmetr,k5_toprealb(u1_struct_0(k3_topmetr)))),
+  inference(forward_demodulation,[],[f64,f1])).
+fof(f69,plain,(
+  ~l1_struct_0(k3_topmetr) | k2_struct_0(k3_topmetr) = k5_toprealb(k2_struct_0(k3_topmetr))),
+  inference(resolution,[],[f19,f62])).
+fof(f71,definition,(
+  spl0_6 <=> k2_struct_0(k3_topmetr) = k5_toprealb(k2_struct_0(k3_topmetr))),
+  introduced(definition,[new_symbols(naming,[spl0_6])],[avatar_definition])).
+fof(f73,plain,(
+  k2_struct_0(k3_topmetr) = k5_toprealb(k2_struct_0(k3_topmetr)) | ~spl0_6),
+  inference(avatar_component_clause,[],[f71])).
+fof(f75,definition,(
+  spl0_7 <=> l1_struct_0(k3_topmetr)),
+  introduced(definition,[new_symbols(naming,[spl0_7])],[avatar_definition])).
+fof(f76,plain,(
+  l1_struct_0(k3_topmetr) | ~spl0_7),
+  inference(avatar_component_clause,[],[f75])).
+fof(f77,plain,(
+  ~l1_struct_0(k3_topmetr) | spl0_7),
+  inference(avatar_component_clause,[],[f75])).
+fof(f78,plain,(
+  spl0_6 | ~spl0_7),
+  inference(avatar_split_clause,[],[f69,f75,f71])).
+fof(f80,plain,(
+  ( ! [X0] : (~l1_pre_topc(X0) | ~v1_pre_topc(X0) | ~m1_pre_topc(X0,X0) | k1_pre_topc(X0,k2_struct_0(X0)) = X0 | ~l1_struct_0(X0)) )),
+  inference(resolution,[],[f33,f19])).
+fof(f81,plain,(
+  ( ! [X0] : (k1_pre_topc(X0,k2_struct_0(X0)) = X0 | ~v1_pre_topc(X0) | ~m1_pre_topc(X0,X0) | ~l1_pre_topc(X0)) )),
+  inference(forward_subsumption_resolution,[],[f80,f16])).
+fof(f87,plain,(
+  k3_topmetr != k1_pre_topc(k3_topmetr,k5_toprealb(k2_struct_0(k3_topmetr))) | ~l1_struct_0(k3_topmetr)),
+  inference(superposition,[],[f65,f17])).
+fof(f145,plain,(
+  ~l1_pre_topc(k3_topmetr) | spl0_7),
+  inference(resolution,[],[f77,f16])).
+fof(f146,plain,(
+  $false | spl0_7),
+  inference(forward_subsumption_resolution,[],[f145,f3])).
+fof(f147,plain,(
+  spl0_7),
+  inference(avatar_contradiction_clause,[],[f146])).
+fof(f152,plain,(
+  k3_topmetr != k1_pre_topc(k3_topmetr,k5_toprealb(k2_struct_0(k3_topmetr))) | ~spl0_7),
+  inference(forward_subsumption_resolution,[],[f87,f76])).
+fof(f162,plain,(
+  k3_topmetr != k1_pre_topc(k3_topmetr,k2_struct_0(k3_topmetr)) | (~spl0_6 | ~spl0_7)),
+  inference(forward_demodulation,[],[f152,f73])).
+fof(f239,plain,(
+  k3_topmetr != k3_topmetr | ~v1_pre_topc(k3_topmetr) | ~m1_pre_topc(k3_topmetr,k3_topmetr) | ~l1_pre_topc(k3_topmetr) | (~spl0_6 | ~spl0_7)),
+  inference(superposition,[],[f162,f81])).
+fof(f243,plain,(
+  ~v1_pre_topc(k3_topmetr) | ~m1_pre_topc(k3_topmetr,k3_topmetr) | ~l1_pre_topc(k3_topmetr) | (~spl0_6 | ~spl0_7)),
+  inference(trivial_inequality_removal,[],[f239])).
+fof(f244,plain,(
+  ~m1_pre_topc(k3_topmetr,k3_topmetr) | ~l1_pre_topc(k3_topmetr) | (~spl0_6 | ~spl0_7)),
+  inference(forward_subsumption_resolution,[],[f243,f4])).
+fof(f245,plain,(
+  ~l1_pre_topc(k3_topmetr) | (~spl0_6 | ~spl0_7)),
+  inference(forward_subsumption_resolution,[],[f244,f63])).
+fof(f246,plain,(
+  $false | (~spl0_6 | ~spl0_7)),
+  inference(forward_subsumption_resolution,[],[f245,f3])).
+fof(f247,plain,(
+  ~spl0_6 | ~spl0_7),
+  inference(avatar_contradiction_clause,[],[f246])).
+cnf(s31, plain, spl0_6 | ~spl0_7, inference(sat_conversion,[],[f78])).
+cnf(s53, plain, spl0_7, inference(sat_conversion,[],[f147])).
+cnf(s78, plain, ~spl0_6 | ~spl0_7, inference(sat_conversion,[],[f247])).
+cnf(s79, plain, ~spl0_6, inference(rat,[],[s78,s53])).
+cnf(s81, plain, $false, inference(rat,[],[s31,s53,s79])).
+fof(f248,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s81])).
+% SZS output end Proof for t6_toprealb__gen_001
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.154 s
+% Peak memory usage: 146 MB
+% Instructions burned: 915 (million)
+% ------------------------------
+% ------------------------------

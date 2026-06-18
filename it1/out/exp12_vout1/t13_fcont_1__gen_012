@@ -1,0 +1,105 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t13_fcont_1__gen_012
+% SZS output start Proof for t13_fcont_1__gen_012
+fof(f2,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t13_fcont_1__gen_012',i_0_51)).
+fof(f6,axiom,(
+  v1_xboole_0(o_0_0_xboole_0)),
+  file('t13_fcont_1__gen_012',i_0_35)).
+fof(f8,axiom,(
+  m1_subset_1(k5_numbers,k1_zfmisc_1(k1_numbers))),
+  file('t13_fcont_1__gen_012',i_0_30)).
+fof(f14,axiom,(
+  ~v1_xboole_0(k4_ordinal1)),
+  file('t13_fcont_1__gen_012',i_0_45)).
+fof(f28,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(X1)) | r1_tarski(X0,X1)) )),
+  file('t13_fcont_1__gen_012',i_0_67)).
+fof(f106,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | ~r1_tarski(X0,X1)) )),
+  file('t13_fcont_1__gen_012',t13_fcont_1__gen_009)).
+fof(f107,plain,(
+  ( ! [X0,X1] : (t13_fcont_1__gen_009 <=> (v1_xboole_0(X0) | ~r1_tarski(X0,X1))) )),
+  inference(claim_definition,[],[f106])).
+fof(f123,plain,(
+  ! [X1,X0] : (t13_fcont_1__gen_009 <=> (v1_xboole_0(X0) | ~r1_tarski(X0,X1)))),
+  inference(closure,[],[f107])).
+fof(f151,plain,(
+  ! [X1,X0] : ((t13_fcont_1__gen_009 | (~v1_xboole_0(X0) & r1_tarski(X0,X1))) & ((v1_xboole_0(X0) | ~r1_tarski(X0,X1)) | ~t13_fcont_1__gen_009))),
+  inference(nnf_transformation,[],[f123])).
+fof(f152,plain,(
+  ! [X1,X0] : ((t13_fcont_1__gen_009 | (~v1_xboole_0(X0) & r1_tarski(X0,X1))) & (v1_xboole_0(X0) | ~r1_tarski(X0,X1) | ~t13_fcont_1__gen_009))),
+  inference(flattening,[],[f151])).
+fof(f153,plain,(
+  ! [X0,X1] : ((t13_fcont_1__gen_009 | (~v1_xboole_0(X1) & r1_tarski(X1,X0))) & (v1_xboole_0(X1) | ~r1_tarski(X1,X0) | ~t13_fcont_1__gen_009))),
+  inference(rectify,[],[f152])).
+fof(f192,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | ~r1_tarski(X1,X0) | ~t13_fcont_1__gen_009) )),
+  inference(cnf_transformation,[],[f153])).
+fof(f194,plain,(
+  ( ! [X1] : (t13_fcont_1__gen_009 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f153])).
+fof(f280,definition,(
+  spl0_17 <=> t13_fcont_1__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_17])],[avatar_definition])).
+fof(f284,definition,(
+  spl0_18 <=> ! [X0,X1] : (v1_xboole_0(X1) | ~r1_tarski(X1,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_18])],[avatar_definition])).
+fof(f285,plain,(
+  ( ! [X0,X1] : (~r1_tarski(X1,X0) | v1_xboole_0(X1)) ) | ~spl0_18),
+  inference(avatar_component_clause,[],[f284])).
+fof(f286,plain,(
+  ~spl0_17 | spl0_18),
+  inference(avatar_split_clause,[],[f192,f284,f280])).
+fof(f292,definition,(
+  spl0_20 <=> ! [X1] : ~v1_xboole_0(X1)),
+  introduced(definition,[new_symbols(naming,[spl0_20])],[avatar_definition])).
+fof(f293,plain,(
+  ( ! [X1] : (~v1_xboole_0(X1)) ) | ~spl0_20),
+  inference(avatar_component_clause,[],[f292])).
+fof(f294,plain,(
+  spl0_20 | spl0_17),
+  inference(avatar_split_clause,[],[f194,f280,f292])).
+fof(f472,plain,(
+  m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(backward_demodulation,[],[f8,f2])).
+fof(f2610,plain,(
+  $false | ~spl0_20),
+  inference(backward_subsumption_resolution,[],[f6,f293])).
+fof(f2618,plain,(
+  ~spl0_20),
+  inference(avatar_contradiction_clause,[],[f2610])).
+fof(f4147,plain,(
+  r1_tarski(k4_ordinal1,k1_numbers)),
+  inference(resolution,[],[f28,f472])).
+fof(f6282,plain,(
+  v1_xboole_0(k4_ordinal1) | ~spl0_18),
+  inference(resolution,[],[f4147,f285])).
+fof(f6283,plain,(
+  $false | ~spl0_18),
+  inference(forward_subsumption_resolution,[],[f6282,f14])).
+fof(f6284,plain,(
+  ~spl0_18),
+  inference(avatar_contradiction_clause,[],[f6283])).
+cnf(s28, plain, ~spl0_17 | spl0_18, inference(sat_conversion,[],[f286])).
+cnf(s32, plain, spl0_17 | spl0_20, inference(sat_conversion,[],[f294])).
+cnf(s1028, plain, ~spl0_20, inference(sat_conversion,[],[f2618])).
+cnf(s2246, plain, ~spl0_18, inference(sat_conversion,[],[f6284])).
+cnf(s2253, plain, spl0_17, inference(rat,[],[s32,s1028])).
+cnf(s2254, plain, $false, inference(rat,[],[s28,s2246,s2253])).
+fof(f6285,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s2254])).
+% SZS output end Proof for t13_fcont_1__gen_012
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.433 s
+% Peak memory usage: 158 MB
+% Instructions burned: 2570 (million)
+% ------------------------------
+% ------------------------------

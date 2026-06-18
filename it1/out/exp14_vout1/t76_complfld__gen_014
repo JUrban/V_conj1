@@ -1,0 +1,135 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t76_complfld__gen_014
+% SZS output start Proof for t76_complfld__gen_014
+fof(f1,axiom,(
+  k5_numbers = k4_ordinal1),
+  file('t76_complfld__gen_014',i_0_68)).
+fof(f9,axiom,(
+  v1_xboole_0(np__0)),
+  file('t76_complfld__gen_014',i_0_80)).
+fof(f31,axiom,(
+  m1_subset_1(k5_numbers,k1_zfmisc_1(k1_numbers))),
+  file('t76_complfld__gen_014',i_0_27)).
+fof(f33,negated_conjecture,(
+  m2_subset_1(esk6_0,k1_numbers,k5_numbers)),
+  file('t76_complfld__gen_014',i_0_99)).
+fof(f38,axiom,(
+  ~v1_xboole_0(k4_ordinal1)),
+  file('t76_complfld__gen_014',i_0_60)).
+fof(f39,axiom,(
+  ~v1_xboole_0(k1_numbers)),
+  file('t76_complfld__gen_014',i_0_42)).
+fof(f40,negated_conjecture,(
+  ~v1_xboole_0(esk6_0)),
+  file('t76_complfld__gen_014',i_0_100)).
+fof(f63,axiom,(
+  ( ! [X0] : (~m1_subset_1(X0,k4_ordinal1) | v7_ordinal1(X0)) )),
+  file('t76_complfld__gen_014',i_0_9)).
+fof(f83,axiom,(
+  ( ! [X2,X0,X1] : (~m2_subset_1(X2,X1,X0) | v1_xboole_0(X1) | m1_subset_1(X2,X0) | v1_xboole_0(X0) | ~m1_subset_1(X0,k1_zfmisc_1(X1))) )),
+  file('t76_complfld__gen_014',i_0_72)).
+fof(f135,axiom,(
+  ( ! [X0,X1] : (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)) )),
+  file('t76_complfld__gen_014',t76_complfld__gen_009)).
+fof(f136,plain,(
+  ( ! [X0,X1] : (t76_complfld__gen_009 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0))) )),
+  inference(claim_definition,[],[f135])).
+fof(f155,plain,(
+  ! [X1,X0] : (t76_complfld__gen_009 <=> (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)))),
+  inference(closure,[],[f136])).
+fof(f180,plain,(
+  ! [X1,X0] : ((t76_complfld__gen_009 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & v7_ordinal1(X0))) & ((v1_xboole_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0)) | ~t76_complfld__gen_009))),
+  inference(nnf_transformation,[],[f155])).
+fof(f181,plain,(
+  ! [X1,X0] : ((t76_complfld__gen_009 | (~v1_xboole_0(X0) & ~v1_xboole_0(X1) & v7_ordinal1(X0))) & (v1_xboole_0(X0) | v1_xboole_0(X1) | ~v7_ordinal1(X0) | ~t76_complfld__gen_009))),
+  inference(flattening,[],[f180])).
+fof(f182,plain,(
+  ! [X0,X1] : ((t76_complfld__gen_009 | (~v1_xboole_0(X1) & ~v1_xboole_0(X0) & v7_ordinal1(X1))) & (v1_xboole_0(X1) | v1_xboole_0(X0) | ~v7_ordinal1(X1) | ~t76_complfld__gen_009))),
+  inference(rectify,[],[f181])).
+fof(f229,plain,(
+  ( ! [X0,X1] : (v1_xboole_0(X1) | v1_xboole_0(X0) | ~v7_ordinal1(X1) | ~t76_complfld__gen_009) )),
+  inference(cnf_transformation,[],[f182])).
+fof(f232,plain,(
+  ( ! [X1] : (t76_complfld__gen_009 | ~v1_xboole_0(X1)) )),
+  inference(cnf_transformation,[],[f182])).
+fof(f269,plain,(
+  ( ! [X1] : (v1_xboole_0(X1) | ~v7_ordinal1(X1) | ~t76_complfld__gen_009) )),
+  inference(condensation,[],[f229])).
+fof(f319,definition,(
+  spl0_12 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f320,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f319])).
+fof(f331,definition,(
+  spl0_15 <=> ! [X1] : (v1_xboole_0(X1) | ~v7_ordinal1(X1))),
+  introduced(definition,[new_symbols(naming,[spl0_15])],[avatar_definition])).
+fof(f332,plain,(
+  ( ! [X1] : (~v7_ordinal1(X1) | v1_xboole_0(X1)) ) | ~spl0_15),
+  inference(avatar_component_clause,[],[f331])).
+fof(f381,definition,(
+  spl0_25 <=> t76_complfld__gen_009),
+  introduced(definition,[new_symbols(naming,[spl0_25])],[avatar_definition])).
+fof(f384,plain,(
+  ~spl0_25 | spl0_15),
+  inference(avatar_split_clause,[],[f269,f331,f381])).
+fof(f387,plain,(
+  spl0_12 | spl0_25),
+  inference(avatar_split_clause,[],[f232,f381,f319])).
+fof(f502,plain,(
+  m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(backward_demodulation,[],[f31,f1])).
+fof(f504,plain,(
+  m2_subset_1(esk6_0,k1_numbers,k4_ordinal1)),
+  inference(backward_demodulation,[],[f33,f1])).
+fof(f594,plain,(
+  $false | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f9,f320])).
+fof(f597,plain,(
+  ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f594])).
+fof(f883,plain,(
+  v1_xboole_0(k1_numbers) | m1_subset_1(esk6_0,k4_ordinal1) | v1_xboole_0(k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(resolution,[],[f83,f504])).
+fof(f886,plain,(
+  m1_subset_1(esk6_0,k4_ordinal1) | v1_xboole_0(k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(forward_subsumption_resolution,[],[f883,f39])).
+fof(f887,plain,(
+  m1_subset_1(esk6_0,k4_ordinal1) | ~m1_subset_1(k4_ordinal1,k1_zfmisc_1(k1_numbers))),
+  inference(forward_subsumption_resolution,[],[f886,f38])).
+fof(f888,plain,(
+  m1_subset_1(esk6_0,k4_ordinal1)),
+  inference(forward_subsumption_resolution,[],[f887,f502])).
+fof(f1105,plain,(
+  v7_ordinal1(esk6_0)),
+  inference(resolution,[],[f888,f63])).
+fof(f1106,plain,(
+  v1_xboole_0(esk6_0) | ~spl0_15),
+  inference(resolution,[],[f1105,f332])).
+fof(f1107,plain,(
+  $false | ~spl0_15),
+  inference(forward_subsumption_resolution,[],[f1106,f40])).
+fof(f1108,plain,(
+  ~spl0_15),
+  inference(avatar_contradiction_clause,[],[f1107])).
+cnf(s64, plain, spl0_15 | ~spl0_25, inference(sat_conversion,[],[f384])).
+cnf(s70, plain, spl0_12 | spl0_25, inference(sat_conversion,[],[f387])).
+cnf(s249, plain, ~spl0_12, inference(sat_conversion,[],[f597])).
+cnf(s502, plain, ~spl0_15, inference(sat_conversion,[],[f1108])).
+cnf(s511, plain, spl0_25, inference(rat,[],[s70,s249])).
+cnf(s512, plain, $false, inference(rat,[],[s64,s511,s502])).
+fof(f1109,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s512])).
+% SZS output end Proof for t76_complfld__gen_014
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.180 s
+% Peak memory usage: 147 MB
+% Instructions burned: 1085 (million)
+% ------------------------------
+% ------------------------------

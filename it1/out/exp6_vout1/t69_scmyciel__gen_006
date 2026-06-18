@@ -1,0 +1,132 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t69_scmyciel__gen_006
+% SZS output start Proof for t69_scmyciel__gen_006
+fof(f4,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t69_scmyciel__gen_006',i_0_64)).
+fof(f22,axiom,(
+  ( ! [X0] : (m1_subset_1(esk7_1(X0),X0)) )),
+  file('t69_scmyciel__gen_006',i_0_55)).
+fof(f32,negated_conjecture,(
+  k10_scmyciel(k5_scmyciel(esk15_0)) != k5_card_1(esk15_0)),
+  file('t69_scmyciel__gen_006',i_0_108)).
+fof(f43,axiom,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1) | ~v1_xboole_0(X0)) )),
+  file('t69_scmyciel__gen_006',i_0_107)).
+fof(f57,axiom,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k1_tarski(X2)) )),
+  file('t69_scmyciel__gen_006',i_0_27)).
+fof(f58,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k1_tarski(X2) != X1) )),
+  inference(reorient_equations,[],[f57])).
+fof(f63,axiom,(
+  ( ! [X0,X1] : (~r2_hidden(X1,X0) | ~v1_xboole_0(X0)) )),
+  file('t69_scmyciel__gen_006',i_0_101)).
+fof(f73,axiom,(
+  ( ! [X0,X1] : (~m1_subset_1(X0,k1_zfmisc_1(X1)) | ~v1_xboole_0(X1) | v1_xboole_0(X0)) )),
+  file('t69_scmyciel__gen_006',i_0_6)).
+fof(f128,axiom,(
+  ( ! [X0] : (k1_tarski(X0) = k1_xboole_0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))) )),
+  file('t69_scmyciel__gen_006',t69_scmyciel__gen_004)).
+fof(f129,plain,(
+  ( ! [X0] : (k1_xboole_0 = k1_tarski(X0) | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))) )),
+  inference(reorient_equations,[],[f128])).
+fof(f130,plain,(
+  ( ! [X0] : (t69_scmyciel__gen_004 <=> (k1_tarski(X0) = k1_xboole_0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)))) )),
+  inference(claim_definition,[],[f129])).
+fof(f138,plain,(
+  ! [X0] : (t69_scmyciel__gen_004 <=> (k1_tarski(X0) = k1_xboole_0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))))),
+  inference(closure,[],[f130])).
+fof(f147,plain,(
+  ! [X0] : ((t69_scmyciel__gen_004 | (k1_xboole_0 != k1_tarski(X0) & m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)))) & ((k1_tarski(X0) = k1_xboole_0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))) | ~t69_scmyciel__gen_004))),
+  inference(nnf_transformation,[],[f138])).
+fof(f148,plain,(
+  ! [X0] : ((t69_scmyciel__gen_004 | (k1_xboole_0 != k1_tarski(X0) & m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)))) & (k1_tarski(X0) = k1_xboole_0 | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)) | ~t69_scmyciel__gen_004))),
+  inference(flattening,[],[f147])).
+fof(f164,plain,(
+  ( ! [X0] : (k1_xboole_0 = k1_tarski(X0) | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)) | ~t69_scmyciel__gen_004) )),
+  inference(cnf_transformation,[],[f148])).
+fof(f165,plain,(
+  ( ! [X0] : (t69_scmyciel__gen_004 | m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))) )),
+  inference(cnf_transformation,[],[f148])).
+fof(f176,plain,(
+  ( ! [X2,X1] : (r2_hidden(X2,X1) | k1_tarski(X2) != X1) )),
+  inference(equality_resolution,[],[f58])).
+fof(f177,plain,(
+  ( ! [X2] : (r2_hidden(X2,k1_tarski(X2))) )),
+  inference(equality_resolution,[],[f176])).
+fof(f230,definition,(
+  spl0_10 <=> t69_scmyciel__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f234,definition,(
+  spl0_11 <=> ! [X0] : (k1_xboole_0 = k1_tarski(X0) | ~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)))),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f235,plain,(
+  ( ! [X0] : (~m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0)) | k1_xboole_0 = k1_tarski(X0)) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f234])).
+fof(f236,plain,(
+  ~spl0_10 | spl0_11),
+  inference(avatar_split_clause,[],[f164,f234,f230])).
+fof(f238,definition,(
+  spl0_12 <=> ! [X0] : m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f239,plain,(
+  ( ! [X0] : (m1_subset_1(X0,k1_zfmisc_1(k1_xboole_0))) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f238])).
+fof(f240,plain,(
+  spl0_12 | spl0_10),
+  inference(avatar_split_clause,[],[f165,f230,f238])).
+fof(f407,plain,(
+  ( ! [X0] : (~v1_xboole_0(k1_tarski(X0))) )),
+  inference(resolution,[],[f63,f177])).
+fof(f1128,plain,(
+  ( ! [X0] : (~v1_xboole_0(k1_xboole_0) | v1_xboole_0(X0)) ) | ~spl0_12),
+  inference(resolution,[],[f239,f73])).
+fof(f1148,plain,(
+  ( ! [X0] : (v1_xboole_0(X0)) ) | ~spl0_12),
+  inference(forward_subsumption_resolution,[],[f1128,f4])).
+fof(f1172,plain,(
+  ( ! [X0,X1] : (X0 = X1 | ~v1_xboole_0(X1)) ) | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f43,f1148])).
+fof(f1253,plain,(
+  ( ! [X0,X1] : (X0 = X1) ) | ~spl0_12),
+  inference(forward_subsumption_resolution,[],[f1172,f1148])).
+fof(f1264,plain,(
+  $false | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f32,f1253])).
+fof(f1268,plain,(
+  ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f1264])).
+fof(f7324,plain,(
+  k1_xboole_0 = k1_tarski(esk7_1(k1_zfmisc_1(k1_xboole_0))) | ~spl0_11),
+  inference(resolution,[],[f22,f235])).
+fof(f7663,plain,(
+  ~v1_xboole_0(k1_xboole_0) | ~spl0_11),
+  inference(superposition,[],[f407,f7324])).
+fof(f7707,plain,(
+  $false | ~spl0_11),
+  inference(forward_subsumption_resolution,[],[f7663,f4])).
+fof(f7708,plain,(
+  ~spl0_11),
+  inference(avatar_contradiction_clause,[],[f7707])).
+cnf(s20, plain, ~spl0_10 | spl0_11, inference(sat_conversion,[],[f236])).
+cnf(s22, plain, spl0_10 | spl0_12, inference(sat_conversion,[],[f240])).
+cnf(s613, plain, ~spl0_12, inference(sat_conversion,[],[f1268])).
+cnf(s2436, plain, ~spl0_11, inference(sat_conversion,[],[f7708])).
+cnf(s2460, plain, spl0_10, inference(rat,[],[s22,s613])).
+cnf(s2461, plain, $false, inference(rat,[],[s20,s2436,s2460])).
+fof(f7711,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s2461])).
+% SZS output end Proof for t69_scmyciel__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.432 s
+% Peak memory usage: 158 MB
+% Instructions burned: 2531 (million)
+% ------------------------------
+% ------------------------------

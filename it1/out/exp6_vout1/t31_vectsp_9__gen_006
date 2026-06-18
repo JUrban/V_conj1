@@ -1,0 +1,149 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Unsatisfiable for t31_vectsp_9__gen_006
+% SZS output start Proof for t31_vectsp_9__gen_006
+fof(f3,axiom,(
+  v1_xboole_0(k1_xboole_0)),
+  file('t31_vectsp_9__gen_006',i_0_63)).
+fof(f72,axiom,(
+  ( ! [X0,X1] : (~v1_xboole_0(X0) | ~r2_hidden(X1,X0)) )),
+  file('t31_vectsp_9__gen_006',i_0_28)).
+fof(f80,axiom,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | X1 != k2_tarski(X3,X2)) )),
+  file('t31_vectsp_9__gen_006',i_0_32)).
+fof(f81,plain,(
+  ( ! [X2,X3,X0,X1] : (r2_hidden(X0,X1) | X0 != X2 | k2_tarski(X3,X2) != X1) )),
+  inference(reorient_equations,[],[f80])).
+fof(f88,axiom,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | X3 != k2_tarski(X2,X1) | ~r2_hidden(X0,X3)) )),
+  file('t31_vectsp_9__gen_006',i_0_34)).
+fof(f89,plain,(
+  ( ! [X2,X3,X0,X1] : (X0 = X1 | X0 = X2 | k2_tarski(X2,X1) != X3 | ~r2_hidden(X0,X3)) )),
+  inference(reorient_equations,[],[f88])).
+fof(f154,axiom,(
+  ( ! [X2,X0,X1] : (k2_tarski(X0,X1) = X0 | ~r2_hidden(X1,k2_tarski(X0,X2))) )),
+  file('t31_vectsp_9__gen_006',t31_vectsp_9__gen_004)).
+fof(f155,plain,(
+  ( ! [X2,X0,X1] : (t31_vectsp_9__gen_004 <=> (k2_tarski(X0,X1) = X0 | ~r2_hidden(X1,k2_tarski(X0,X2)))) )),
+  inference(claim_definition,[],[f154])).
+fof(f163,plain,(
+  ! [X2,X1,X0] : (t31_vectsp_9__gen_004 <=> (k2_tarski(X0,X1) = X0 | ~r2_hidden(X1,k2_tarski(X0,X2))))),
+  inference(closure,[],[f155])).
+fof(f174,plain,(
+  ! [X2,X1,X0] : ((t31_vectsp_9__gen_004 | (k2_tarski(X0,X1) != X0 & r2_hidden(X1,k2_tarski(X0,X2)))) & ((k2_tarski(X0,X1) = X0 | ~r2_hidden(X1,k2_tarski(X0,X2))) | ~t31_vectsp_9__gen_004))),
+  inference(nnf_transformation,[],[f163])).
+fof(f175,plain,(
+  ! [X2,X1,X0] : ((t31_vectsp_9__gen_004 | (k2_tarski(X0,X1) != X0 & r2_hidden(X1,k2_tarski(X0,X2)))) & (k2_tarski(X0,X1) = X0 | ~r2_hidden(X1,k2_tarski(X0,X2)) | ~t31_vectsp_9__gen_004))),
+  inference(flattening,[],[f174])).
+fof(f176,plain,(
+  ! [X0,X1,X2] : ((t31_vectsp_9__gen_004 | (k2_tarski(X2,X1) != X2 & r2_hidden(X1,k2_tarski(X2,X0)))) & (k2_tarski(X2,X1) = X2 | ~r2_hidden(X1,k2_tarski(X2,X0)) | ~t31_vectsp_9__gen_004))),
+  inference(rectify,[],[f175])).
+fof(f192,plain,(
+  ( ! [X2,X0,X1] : (k2_tarski(X2,X1) = X2 | ~r2_hidden(X1,k2_tarski(X2,X0)) | ~t31_vectsp_9__gen_004) )),
+  inference(cnf_transformation,[],[f176])).
+fof(f193,plain,(
+  ( ! [X2,X0,X1] : (t31_vectsp_9__gen_004 | r2_hidden(X1,k2_tarski(X2,X0))) )),
+  inference(cnf_transformation,[],[f176])).
+fof(f194,plain,(
+  ( ! [X2,X1] : (t31_vectsp_9__gen_004 | k2_tarski(X2,X1) != X2) )),
+  inference(cnf_transformation,[],[f176])).
+fof(f207,plain,(
+  ( ! [X2,X3,X1] : (r2_hidden(X2,X1) | k2_tarski(X3,X2) != X1) )),
+  inference(equality_resolution,[],[f81])).
+fof(f208,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,k2_tarski(X3,X2))) )),
+  inference(equality_resolution,[],[f207])).
+fof(f211,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X0 = X2 | ~r2_hidden(X0,k2_tarski(X2,X1))) )),
+  inference(equality_resolution,[],[f89])).
+fof(f244,definition,(
+  spl0_5 <=> ! [X0,X1] : k2_tarski(X1,X0) != X1),
+  introduced(definition,[new_symbols(naming,[spl0_5])],[avatar_definition])).
+fof(f245,plain,(
+  ( ! [X0,X1] : (k2_tarski(X1,X0) != X1) ) | ~spl0_5),
+  inference(avatar_component_clause,[],[f244])).
+fof(f264,definition,(
+  spl0_10 <=> t31_vectsp_9__gen_004),
+  introduced(definition,[new_symbols(naming,[spl0_10])],[avatar_definition])).
+fof(f268,definition,(
+  spl0_11 <=> ! [X2,X0,X1] : (k2_tarski(X2,X1) = X2 | ~r2_hidden(X1,k2_tarski(X2,X0)))),
+  introduced(definition,[new_symbols(naming,[spl0_11])],[avatar_definition])).
+fof(f269,plain,(
+  ( ! [X2,X0,X1] : (~r2_hidden(X1,k2_tarski(X2,X0)) | k2_tarski(X2,X1) = X2) ) | ~spl0_11),
+  inference(avatar_component_clause,[],[f268])).
+fof(f270,plain,(
+  ~spl0_10 | spl0_11),
+  inference(avatar_split_clause,[],[f192,f268,f264])).
+fof(f272,definition,(
+  spl0_12 <=> ! [X2,X0,X1] : r2_hidden(X1,k2_tarski(X2,X0))),
+  introduced(definition,[new_symbols(naming,[spl0_12])],[avatar_definition])).
+fof(f273,plain,(
+  ( ! [X2,X0,X1] : (r2_hidden(X1,k2_tarski(X2,X0))) ) | ~spl0_12),
+  inference(avatar_component_clause,[],[f272])).
+fof(f274,plain,(
+  spl0_12 | spl0_10),
+  inference(avatar_split_clause,[],[f193,f264,f272])).
+fof(f275,plain,(
+  spl0_5 | spl0_10),
+  inference(avatar_split_clause,[],[f194,f264,f244])).
+fof(f289,definition,(
+  spl0_16 <=> ! [X0] : ~v1_xboole_0(X0)),
+  introduced(definition,[new_symbols(naming,[spl0_16])],[avatar_definition])).
+fof(f290,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_16),
+  inference(avatar_component_clause,[],[f289])).
+fof(f395,plain,(
+  ( ! [X2,X0,X1] : (X0 = X1 | X0 = X2) ) | ~spl0_12),
+  inference(backward_subsumption_resolution,[],[f211,f273])).
+fof(f396,plain,(
+  ( ! [X2,X0] : (X0 = X2) ) | ~spl0_12),
+  inference(condensation,[],[f395])).
+fof(f404,plain,(
+  $false | (~spl0_5 | ~spl0_12)),
+  inference(backward_subsumption_resolution,[],[f245,f396])).
+fof(f412,plain,(
+  ~spl0_5 | ~spl0_12),
+  inference(avatar_contradiction_clause,[],[f404])).
+fof(f488,plain,(
+  $false | ~spl0_16),
+  inference(backward_subsumption_resolution,[],[f3,f290])).
+fof(f490,plain,(
+  ~spl0_16),
+  inference(avatar_contradiction_clause,[],[f488])).
+fof(f507,plain,(
+  ( ! [X0,X1] : (k2_tarski(X0,X1) = X0) ) | ~spl0_11),
+  inference(resolution,[],[f208,f269])).
+fof(f512,plain,(
+  ( ! [X2,X3] : (r2_hidden(X2,X3)) ) | ~spl0_11),
+  inference(backward_demodulation,[],[f208,f507])).
+fof(f528,plain,(
+  ( ! [X0] : (~v1_xboole_0(X0)) ) | ~spl0_11),
+  inference(backward_subsumption_resolution,[],[f72,f512])).
+fof(f549,plain,(
+  spl0_16 | ~spl0_11),
+  inference(avatar_split_clause,[],[f528,f268,f289])).
+cnf(s16, plain, ~spl0_10 | spl0_11, inference(sat_conversion,[],[f270])).
+cnf(s18, plain, spl0_10 | spl0_12, inference(sat_conversion,[],[f274])).
+cnf(s20, plain, spl0_5 | spl0_10, inference(sat_conversion,[],[f275])).
+cnf(s189, plain, ~spl0_5 | ~spl0_12, inference(sat_conversion,[],[f412])).
+cnf(s248, plain, ~spl0_16, inference(sat_conversion,[],[f490])).
+cnf(s306, plain, ~spl0_11 | spl0_16, inference(sat_conversion,[],[f549])).
+cnf(s322, plain, ~spl0_11, inference(rat,[],[s306,s248])).
+cnf(s327, plain, ~spl0_10, inference(rat,[],[s16,s322])).
+cnf(s328, plain, spl0_5, inference(rat,[],[s20,s327])).
+cnf(s329, plain, spl0_12, inference(rat,[],[s18,s327])).
+cnf(s331, plain, $false, inference(rat,[],[s189,s329,s328])).
+fof(f571,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s331])).
+% SZS output end Proof for t31_vectsp_9__gen_006
+% ------------------------------
+% Version: Vampire 5.0.1 (Release build, commit 1b9f22200 on 2026-04-29 16:18:29 +0200)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 z3-4.8.4-9178-g3c47fd96c
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.165 s
+% Peak memory usage: 147 MB
+% Instructions burned: 965 (million)
+% ------------------------------
+% ------------------------------
